@@ -202,12 +202,12 @@ export default function HomePage() {
                 <span>{siteContent.hero.trustPill}</span>
               </div>
 
-              {/* Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center lg:text-left">
-                <span className="block">
+              {/* Headline (Locked to exactly 2 lines on desktop, responsive & centered on mobile) */}
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] xl:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center lg:text-left">
+                <span className="block lg:whitespace-nowrap">
                   {siteContent.hero.titleLine1}
                 </span>
-                <span className="block text-emerald-800 mt-1 sm:mt-1.5">
+                <span className="block text-emerald-800 mt-1 sm:mt-1.5 lg:whitespace-nowrap">
                   {siteContent.hero.titleHighlight}
                 </span>
               </h1>
