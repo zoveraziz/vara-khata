@@ -251,12 +251,12 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: High-Impact Custom Visual Card */}
-            <div className="lg:col-span-5 relative flex items-center justify-center pt-4 lg:pt-0">
-              <div className="relative w-full max-w-md sm:max-w-lg lg:max-w-none">
+            {/* Right Column: Seamless High-Impact Visual (No Box Border, Blends into Background) */}
+            <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end pt-4 lg:pt-0">
+              <div className="relative w-full max-w-lg lg:max-w-none">
                 
-                {/* Floating Badge 1 (Top Left): 5th of Month Automated Collection */}
-                <div className="absolute -top-3.5 -left-2 sm:-top-5 sm:-left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3 animate-in fade-in duration-300">
+                {/* Floating Badge 1 (Top Left): 5th of Month Automated Reminder */}
+                <div className="absolute -top-3.5 left-2 sm:-top-5 sm:left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black shrink-0">
                     <Calendar className="w-5 h-5 text-emerald-700" />
                   </div>
@@ -269,27 +269,34 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Main Visual Image Box */}
-                <div className="relative rounded-3xl overflow-hidden border border-slate-200/90 shadow-xl bg-gradient-to-br from-emerald-50/60 via-white to-slate-50 p-2 sm:p-2.5 group">
-                  <div className="relative rounded-2xl overflow-hidden shadow-inner bg-slate-100 aspect-[4/3] sm:aspect-[4/3]">
-                    <img
-                      src="/hero-landlord-building.jpg"
-                      alt="ভাড়া খাতা - আধুনিক প্রপার্টি ম্যানেজমেন্ট ও স্মার্ট বাড়িওয়ালা"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                      width={1200}
-                      height={896}
-                    />
-                    
-                    {/* Floating Pill on image bottom-left */}
-                    <div className="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur-md text-white px-3 py-1.5 rounded-xl shadow-md flex items-center gap-2 border border-slate-700/80">
-                      <MessageCircle className="w-4 h-4 text-emerald-400" />
-                      <span className="text-[11px] font-bold">হোয়াটসঅ্যাপে রসিদ সেন্ড</span>
-                    </div>
+                {/* Main Visual Image (Seamless Left Blur/Fade into Hero Background, No Border Box) */}
+                <div className="relative w-full overflow-hidden select-none">
+                  {/* Left Blur/Fade Overlay seamlessly dissolving into #f8fafc */}
+                  <div className="absolute inset-y-0 left-0 w-24 sm:w-36 bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/60 to-transparent z-10 pointer-events-none" />
+                  
+                  {/* Top Subtle Fade */}
+                  <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#f8fafc]/70 to-transparent z-10 pointer-events-none" />
+
+                  {/* Bottom Subtle Fade */}
+                  <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#f8fafc]/70 to-transparent z-10 pointer-events-none" />
+
+                  <img
+                    src="/hero-landlord-building-seamless.png"
+                    alt="ভাড়া খাতা - আধুনিক প্রপার্টি ম্যানেজমেন্ট ও স্মার্ট বাড়িওয়ালা"
+                    className="w-full h-auto object-cover"
+                    width={1200}
+                    height={896}
+                  />
+                  
+                  {/* Floating Pill on image bottom-left */}
+                  <div className="absolute bottom-4 left-8 sm:left-12 z-20 bg-slate-900/90 backdrop-blur-md text-white px-3.5 py-2 rounded-xl shadow-md flex items-center gap-2 border border-slate-700/80">
+                    <MessageCircle className="w-4 h-4 text-emerald-400" />
+                    <span className="text-[11px] font-bold">হোয়াটসঅ্যাপে রসিদ সেন্ড</span>
                   </div>
                 </div>
 
                 {/* Floating Badge 2 (Bottom Right): Total Rent Collection */}
-                <div className="absolute -bottom-3.5 -right-2 sm:-bottom-5 sm:-right-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3 animate-in fade-in duration-300">
+                <div className="absolute -bottom-3.5 right-2 sm:-bottom-5 sm:right-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-800 text-white flex items-center justify-center font-black text-base shrink-0 shadow-xs">
                     ৳
                   </div>
