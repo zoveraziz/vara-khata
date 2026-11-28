@@ -191,10 +191,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Main Hero Split Grid: Left Content (7 cols), Right Visual (5 cols) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12 lg:mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center mb-10 lg:mb-14">
             
             {/* Left Column: Headlines, Trust Marks & Action Buttons */}
-            <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
               
               {/* Eyebrow Pill */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold shadow-2xs">
@@ -203,7 +203,7 @@ export default function HomePage() {
               </div>
 
               {/* Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.24] text-slate-900">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900">
                 {siteContent.hero.titleLine1}{' '}
                 <span className="text-emerald-800 block sm:inline">
                   {siteContent.hero.titleHighlight}
@@ -216,10 +216,10 @@ export default function HomePage() {
               </p>
 
               {/* CTAs */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
                 <Link
                   href="/register"
-                  className="w-full sm:w-auto px-6 sm:px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group"
+                  className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group whitespace-nowrap"
                 >
                   <span>{siteContent.hero.primaryCta}</span>
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -227,7 +227,7 @@ export default function HomePage() {
 
                 <Link
                   href="/dashboard"
-                  className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-emerald-950 bg-emerald-50/90 hover:bg-emerald-100/90 border-2 border-emerald-600/80 shadow-xs hover:border-emerald-700 transition-all flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-emerald-950 bg-emerald-50/90 hover:bg-emerald-100/90 border-2 border-emerald-600/80 shadow-xs hover:border-emerald-700 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <Sparkles className="w-5 h-5 text-emerald-700" />
                   <span>{siteContent.hero.secondaryCta}</span>
@@ -235,7 +235,7 @@ export default function HomePage() {
               </div>
 
               {/* Micro Trust Checklist below CTAs */}
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-5 text-xs font-bold text-slate-600">
+              <div className="pt-1.5 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-5 text-xs font-bold text-slate-600">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                   <span>কোনো ক্রেডিট কার্ড লাগে না</span>
@@ -251,12 +251,12 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Seamless High-Impact Visual (No Box Border, Blends into Background) */}
-            <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end pt-4 lg:pt-0">
+            {/* Right Column: Seamless High-Impact Visual (Tighter Gap, No Box Border) */}
+            <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-start lg:-ml-4 pt-4 lg:pt-0">
               <div className="relative w-full max-w-lg lg:max-w-none">
                 
                 {/* Floating Badge 1 (Top Left): 5th of Month Automated Reminder */}
-                <div className="absolute -top-3.5 left-2 sm:-top-5 sm:left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3">
+                <div className="absolute -top-3 left-2 sm:-top-5 sm:left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black shrink-0">
                     <Calendar className="w-5 h-5 text-emerald-700" />
                   </div>
@@ -271,14 +271,14 @@ export default function HomePage() {
 
                 {/* Main Visual Image (Seamless Left Blur/Fade into Hero Background, No Border Box) */}
                 <div className="relative w-full overflow-hidden select-none">
-                  {/* Left Blur/Fade Overlay seamlessly dissolving into #f8fafc */}
-                  <div className="absolute inset-y-0 left-0 w-24 sm:w-36 bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/60 to-transparent z-10 pointer-events-none" />
+                  {/* Tighter Left Blur/Fade Overlay seamlessly dissolving into #f8fafc */}
+                  <div className="absolute inset-y-0 left-0 w-12 sm:w-20 bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/50 to-transparent z-10 pointer-events-none" />
                   
                   {/* Top Subtle Fade */}
-                  <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#f8fafc]/70 to-transparent z-10 pointer-events-none" />
+                  <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#f8fafc]/60 to-transparent z-10 pointer-events-none" />
 
                   {/* Bottom Subtle Fade */}
-                  <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#f8fafc]/70 to-transparent z-10 pointer-events-none" />
+                  <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#f8fafc]/60 to-transparent z-10 pointer-events-none" />
 
                   <img
                     src="/hero-landlord-building-seamless.png"
@@ -289,14 +289,14 @@ export default function HomePage() {
                   />
                   
                   {/* Floating Pill on image bottom-left */}
-                  <div className="absolute bottom-4 left-8 sm:left-12 z-20 bg-slate-900/90 backdrop-blur-md text-white px-3.5 py-2 rounded-xl shadow-md flex items-center gap-2 border border-slate-700/80">
+                  <div className="absolute bottom-4 left-6 sm:left-10 z-20 bg-slate-900/90 backdrop-blur-md text-white px-3.5 py-2 rounded-xl shadow-md flex items-center gap-2 border border-slate-700/80">
                     <MessageCircle className="w-4 h-4 text-emerald-400" />
                     <span className="text-[11px] font-bold">হোয়াটসঅ্যাপে রসিদ সেন্ড</span>
                   </div>
                 </div>
 
                 {/* Floating Badge 2 (Bottom Right): Total Rent Collection */}
-                <div className="absolute -bottom-3.5 right-2 sm:-bottom-5 sm:right-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3">
+                <div className="absolute -bottom-3 right-2 sm:-bottom-5 sm:right-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-800 text-white flex items-center justify-center font-black text-base shrink-0 shadow-xs">
                     ৳
                   </div>
