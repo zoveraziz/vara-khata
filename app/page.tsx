@@ -194,7 +194,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center mb-10 lg:mb-14">
             
             {/* Left Column: Headlines, Trust Marks & Action Buttons */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center">
               
               {/* Eyebrow Pill */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold shadow-2xs">
@@ -213,12 +213,12 @@ export default function HomePage() {
               </h1>
 
               {/* Subtitle */}
-              <p className="text-sm sm:text-base lg:text-lg text-slate-700 leading-relaxed max-w-2xl font-medium">
+              <p className="text-sm sm:text-base lg:text-lg text-slate-700 leading-relaxed max-w-2xl font-medium mx-auto text-center">
                 {siteContent.hero.subtitle}
               </p>
 
-              {/* CTAs */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              {/* CTAs (Center-aligned) */}
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/register"
                   className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group whitespace-nowrap"
@@ -234,22 +234,6 @@ export default function HomePage() {
                   <Sparkles className="w-5 h-5 text-emerald-700" />
                   <span>{siteContent.hero.secondaryCta}</span>
                 </Link>
-              </div>
-
-              {/* Micro Trust Checklist below CTAs */}
-              <div className="pt-1.5 flex flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-5 text-xs font-bold text-slate-600">
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                  <span>কোনো ক্রেডিট কার্ড লাগে না</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                  <span>৩টি ইউনিট সম্পূর্ণ ফ্রি</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
-                  <span>১ মিনিটে রেডি</span>
-                </div>
               </div>
             </div>
 
