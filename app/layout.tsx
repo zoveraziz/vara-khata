@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Script from 'next/script';
 import { Hind_Siliguri } from 'next/font/google';
@@ -14,9 +14,28 @@ const hindSiliguri = Hind_Siliguri({
   variable: '--font-hind-siliguri',
 });
 
+export const viewport: Viewport = {
+  themeColor: '#0F4A34',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: 'ভাড়া খাতা - বাড়িওয়ালাদের স্মার্ট রেন্ট ম্যানেজমেন্ট',
   description: 'খাতা-কলম ছাড়াই বাড়ি ও ফ্ল্যাটের মাসিক ভাড়া, বকেয়া, সাব-মিটার বিল ও ভাড়াটিয়া পুলিশ ভেরিফিকেশন ফরম পরিচালনা করুন।',
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({

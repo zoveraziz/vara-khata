@@ -1,0 +1,77 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Rounded Background Container for Dark & Light Mode Visibility -->
+  <rect width="100" height="100" rx="22" fill="#FFFFFF"/>
+  <rect width="100" height="100" rx="22" stroke="#E2E8F0" stroke-width="3"/>
+
+  <!-- Chimney -->
+  <path
+    d="M68 23 V13 H77 V30"
+    stroke="#0F4A34"
+    stroke-width="5.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- House Roof -->
+  <path
+    d="M15 40 L50 12 L85 40"
+    stroke="#0F4A34"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- 4 Golden Window Panes -->
+  <rect x="41.5" y="23" width="7" height="7" rx="1.5" fill="#C29B63" />
+  <rect x="51.5" y="23" width="7" height="7" rx="1.5" fill="#C29B63" />
+  <rect x="41.5" y="33" width="7" height="7" rx="1.5" fill="#C29B63" />
+  <rect x="51.5" y="33" width="7" height="7" rx="1.5" fill="#C29B63" />
+
+  <!-- Open Ledger / Khata at Base -->
+  <!-- Left Page -->
+  <path
+    d="M50 86 C37 83 23 86 16 88 V52 C23 49 37 46 50 49 Z"
+    fill="#FFFFFF"
+    stroke="#0F4A34"
+    stroke-width="5.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Right Page -->
+  <path
+    d="M50 86 C63 83 77 86 84 88 V52 C77 49 63 46 50 49 Z"
+    fill="#FFFFFF"
+    stroke="#0F4A34"
+    stroke-width="5.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Center Dashed Spine -->
+  <line
+    x1="50"
+    y1="49"
+    x2="50"
+    y2="86"
+    stroke="#0F4A34"
+    stroke-width="3.2"
+    stroke-dasharray="2.5 3"
+  />
+
+  <!-- Left Page Taka Symbol '৳' -->
+  <text
+    x="33"
+    y="74"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-weight="900"
+    font-size="24"
+    fill="#0F4A34"
+    text-anchor="middle"
+  >
+    ৳
+  </text>
+
+  <!-- Right Page Accounting Ledger Lines -->
+  <line x1="57" y1="59" x2="76" y2="59" stroke="#C29B63" stroke-width="3.8" stroke-linecap="round" />
+  <line x1="57" y1="68" x2="76" y2="68" stroke="#C29B63" stroke-width="3.8" stroke-linecap="round" />
+  <line x1="57" y1="77" x2="70" y2="77" stroke="#C29B63" stroke-width="3.8" stroke-linecap="round" />
+</svg>

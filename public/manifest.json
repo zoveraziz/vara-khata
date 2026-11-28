@@ -1,0 +1,26 @@
+{
+  "name": "ভাড়া খাতা - বাড়িওয়ালাদের স্মার্ট রেন্ট ম্যানেজমেন্ট",
+  "short_name": "ভাড়া খাতা",
+  "description": "খাতা-কলম ছাড়াই বাড়ি ও ফ্ল্যাটের মাসিক ভাড়া, বকেয়া ও হিসাব পরিচালনা করুন।",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F4A34",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
