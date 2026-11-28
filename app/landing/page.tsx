@@ -20,7 +20,6 @@ import {
   X,
   Mail,
   Globe,
-  Calendar,
 } from 'lucide-react';
 import { useSiteContent } from '@/context/SiteContentContext';
 import BrandLogo from '@/components/BrandLogo';
@@ -237,64 +236,16 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Seamless High-Impact Visual (Tighter Gap, No Box Border) */}
-            <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-start lg:-ml-4 pt-4 lg:pt-0">
-              <div className="relative w-full max-w-lg lg:max-w-none">
-                
-                {/* Floating Badge 1 (Top Left): 5th of Month Automated Reminder */}
-                <div className="absolute -top-3 left-2 sm:-top-5 sm:left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black shrink-0">
-                    <Calendar className="w-5 h-5 text-emerald-700" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      <p className="text-[10px] sm:text-[11px] font-bold text-emerald-800">৫ তারিখ • অটো রিমাইন্ডার</p>
-                    </div>
-                    <p className="text-xs sm:text-sm font-black text-slate-900">ভাড়ার রসিদ রেডি ✓</p>
-                  </div>
-                </div>
-
-                {/* Main Visual Image (Seamless Left Blur/Fade into Hero Background, No Border Box) */}
-                <div className="relative w-full overflow-hidden select-none">
-                  {/* Tighter Left Blur/Fade Overlay seamlessly dissolving into #f8fafc */}
-                  <div className="absolute inset-y-0 left-0 w-12 sm:w-20 bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/50 to-transparent z-10 pointer-events-none" />
-                  
-                  {/* Top Subtle Fade */}
-                  <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#f8fafc]/60 to-transparent z-10 pointer-events-none" />
-
-                  {/* Bottom Subtle Fade */}
-                  <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#f8fafc]/60 to-transparent z-10 pointer-events-none" />
-
-                  <img
-                    src="/hero-landlord-building-seamless.png"
-                    alt="ভাড়া খাতা - আধুনিক প্রপার্টি ম্যানেজমেন্ট ও স্মার্ট বাড়িওয়ালা"
-                    className="w-full h-auto object-cover"
-                    width={1200}
-                    height={896}
-                  />
-                  
-                  {/* Floating Pill on image bottom-left */}
-                  <div className="absolute bottom-4 left-6 sm:left-10 z-20 bg-slate-900/90 backdrop-blur-md text-white px-3.5 py-2 rounded-xl shadow-md flex items-center gap-2 border border-slate-700/80">
-                    <MessageCircle className="w-4 h-4 text-emerald-400" />
-                    <span className="text-[11px] font-bold">হোয়াটসঅ্যাপে রসিদ সেন্ড</span>
-                  </div>
-                </div>
-
-                {/* Floating Badge 2 (Bottom Right): Total Rent Collection */}
-                <div className="absolute -bottom-3 right-2 sm:-bottom-5 sm:right-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-slate-200/90 shadow-lg flex items-center gap-3">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-800 text-white flex items-center justify-center font-black text-base shrink-0 shadow-xs">
-                    ৳
-                  </div>
-                  <div>
-                    <p className="text-[10px] sm:text-[11px] font-bold text-slate-500">মাসিক ভাড়া আদায়</p>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-sm sm:text-base font-black text-slate-900">৳ ১,৮৫,০০০</span>
-                      <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md border border-emerald-200/60">১০০% পেইড</span>
-                    </div>
-                  </div>
-                </div>
-
+            {/* Right Column: Unified Seamless Visual (100% Locked Proportions matching m1 on Mobile & Desktop) */}
+            <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-start lg:-ml-4 pt-2 lg:pt-0">
+              <div className="relative w-full max-w-lg lg:max-w-none select-none">
+                <img
+                  src="/hero-landlord-building-seamless.png"
+                  alt="ভাড়া খাতা - আধুনিক প্রপার্টি ম্যানেজমেন্ট ও স্মার্ট বাড়িওয়ালা"
+                  className="w-full h-auto object-contain rounded-2xl"
+                  width={1084}
+                  height={924}
+                />
               </div>
             </div>
 
