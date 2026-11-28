@@ -471,25 +471,25 @@ export default function HomePage() {
                       আপনার <strong className="text-slate-900">ফ্ল্যাট ১-এ (বাড়ি নং ১২, ধানমন্ডি)</strong> এর চলতি <strong className="text-slate-900">জুন ২০২৬</strong> মাসের ভাড়ার বিবরণী প্রস্তুত হয়েছে:
                     </p>
                     <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5 font-mono text-xs">
-                      <div className="flex justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-slate-600">মাসিক মূল বাড়িভাড়া:</span>
-                        <span className="font-bold text-slate-900">৳ ১৮,০০০</span>
+                        <span className="font-bold text-slate-900 whitespace-nowrap shrink-0 text-right">৳ ১৮,০০০</span>
                       </div>
-                      <div className="flex justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-slate-600">সাব-মিটার বিদ্যুৎ (১২০ ইউনিট):</span>
-                        <span className="font-bold text-emerald-800">৳ ১,২০০</span>
+                        <span className="font-bold text-emerald-800 whitespace-nowrap shrink-0 text-right">৳ ১,২০০</span>
                       </div>
-                      <div className="flex justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-slate-600">গ্যাস বিল:</span>
-                        <span className="font-bold text-slate-900">৳ ১,০৮০</span>
+                        <span className="font-bold text-slate-900 whitespace-nowrap shrink-0 text-right">৳ ১,০৮০</span>
                       </div>
-                      <div className="flex justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-slate-600">সার্ভিস চার্জ / দারোয়ান:</span>
-                        <span className="font-bold text-slate-900">৳ ১,৫০০</span>
+                        <span className="font-bold text-slate-900 whitespace-nowrap shrink-0 text-right">৳ ১,৫০০</span>
                       </div>
-                      <div className="border-t border-slate-200 pt-1.5 flex justify-between text-sm font-bold">
+                      <div className="border-t border-slate-200 pt-1.5 flex items-center justify-between gap-2 text-sm font-bold">
                         <span className="text-slate-900">সর্বমোট প্রদেয়:</span>
-                        <span className="text-emerald-800">৳ ২১,৭৮০</span>
+                        <span className="text-emerald-800 whitespace-nowrap shrink-0 text-right">৳ ২১,৭৮০</span>
                       </div>
                     </div>
                     <p className="text-[11px] text-slate-600 font-medium">
