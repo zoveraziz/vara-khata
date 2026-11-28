@@ -70,7 +70,7 @@ export default function HomePage() {
             {/* Tab 1: সুবিধাসমূহ */}
             <Link
               href="#features"
-              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center shadow-2xs hover:border-slate-400"
+              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-950 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center shadow-2xs hover:border-slate-400"
             >
               সুবিধাসমূহ
             </Link>
@@ -78,7 +78,7 @@ export default function HomePage() {
             {/* Tab 2: প্যাকেজ */}
             <Link
               href="#pricing"
-              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center shadow-2xs hover:border-slate-400"
+              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-950 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center shadow-2xs hover:border-slate-400"
             >
               প্যাকেজ
             </Link>
@@ -86,7 +86,7 @@ export default function HomePage() {
             {/* Tab 3: প্রশ্নোত্তর */}
             <Link
               href="#faq"
-              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center shadow-2xs hover:border-slate-400"
+              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-950 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center shadow-2xs hover:border-slate-400"
             >
               প্রশ্নোত্তর
             </Link>
@@ -94,7 +94,7 @@ export default function HomePage() {
             {/* Tab 4: Language Switcher Tab */}
             <button
               onClick={toggleLanguage}
-              className="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center gap-1.5 shadow-2xs hover:border-slate-400 cursor-pointer"
+              className="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-950 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center gap-1.5 shadow-2xs hover:border-slate-400 cursor-pointer"
               title="ভাষা পরিবর্তন / Translate (বাংলা / English)"
             >
               <Globe className="w-4 h-4 text-emerald-700" />
@@ -137,7 +137,7 @@ export default function HomePage() {
             <Link
               href="#features"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center justify-center shadow-2xs hover:border-slate-400"
+              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-950 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center justify-center shadow-2xs hover:border-slate-400"
             >
               সুবিধাসমূহ
             </Link>
@@ -146,7 +146,7 @@ export default function HomePage() {
             <Link
               href="#pricing"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center justify-center shadow-2xs hover:border-slate-400"
+              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-950 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center justify-center shadow-2xs hover:border-slate-400"
             >
               প্যাকেজ
             </Link>
@@ -155,7 +155,7 @@ export default function HomePage() {
             <Link
               href="#faq"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center justify-center shadow-2xs hover:border-slate-400"
+              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-950 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center justify-center shadow-2xs hover:border-slate-400"
             >
               প্রশ্নোত্তর
             </Link>
@@ -166,7 +166,7 @@ export default function HomePage() {
                 toggleLanguage();
                 setMobileMenuOpen(false);
               }}
-              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center justify-center gap-1.5 shadow-2xs hover:border-slate-400 cursor-pointer"
+              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-950 bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center justify-center gap-1.5 shadow-2xs hover:border-slate-400 cursor-pointer"
             >
               <Globe className="w-4 h-4 text-emerald-700" />
               <span>{lang === 'bn' ? 'বাং | EN' : 'EN | বাং'}</span>

@@ -297,12 +297,12 @@ export default function Navbar() {
                     href={item.href}
                     className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all border shadow-2xs ${
                       isActive
-                        ? 'bg-white text-emerald-900 border-emerald-500 shadow-sm font-black ring-1 ring-emerald-500/40'
-                        : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-50 hover:text-slate-950 hover:border-slate-300 font-bold'
+                        ? 'bg-white text-emerald-950 border-2 border-emerald-600 shadow-sm font-black ring-1 ring-emerald-500/40'
+                        : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50 hover:text-black hover:border-slate-400 font-bold'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-700' : 'text-slate-700'}`} />
-                    <span className="whitespace-nowrap">{item.name}</span>
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-700' : 'text-slate-950'}`} />
+                    <span className="whitespace-nowrap text-slate-950">{item.name}</span>
                   </Link>
                 );
               })}
@@ -315,7 +315,7 @@ export default function Navbar() {
           <div className="md:hidden border-b border-slate-200/90 bg-slate-100/95 backdrop-blur-md px-4 py-4 space-y-3 shadow-xl animate-in slide-in-from-top-2 duration-150">
             {/* Property Selector in a Rounded Box */}
             <div className="bg-white border border-slate-300 rounded-2xl p-3 flex items-center justify-between shadow-2xs">
-              <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-slate-950 flex items-center gap-1.5">
                 <span className="text-base">🏢</span>
                 <span>সক্রিয় বাড়ি:</span>
               </span>
@@ -334,7 +334,7 @@ export default function Navbar() {
                   }
                   setActivePropertyId(e.target.value);
                 }}
-                className="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:outline-none max-w-[170px] truncate"
+                className="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-950 focus:outline-none max-w-[170px] truncate"
               >
                 {properties.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -347,8 +347,8 @@ export default function Navbar() {
               </select>
             </div>
 
-            {/* Navigation Items: Sized to Content matching Homepage Tabs */}
-            <div className="flex flex-wrap gap-2 pt-1">
+            {/* Navigation Items: One below another (vertical list) sized to text */}
+            <div className="flex flex-col items-start gap-2 pt-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = pathname === item.href;
@@ -357,16 +357,18 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border shadow-2xs whitespace-nowrap ${
+                    className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border shadow-2xs whitespace-nowrap ${
                       isActive
                         ? 'bg-emerald-50 text-emerald-950 border-2 border-emerald-600 font-black shadow-xs ring-1 ring-emerald-500/20'
-                        : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50 hover:border-slate-400 font-bold'
+                        : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50 hover:text-black hover:border-slate-400 font-bold'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-700' : 'text-slate-600'}`} />
-                    <span>{item.name}</span>
+                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-700' : 'text-slate-950'}`} />
+                    <span className="text-slate-950 font-bold">{item.name}</span>
                     {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
+                      <span className="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-md font-bold ml-1.5">
+                        সক্রিয়
+                      </span>
                     )}
                   </Link>
                 );
@@ -376,7 +378,7 @@ export default function Navbar() {
             {/* Bottom Actions: User Role & Logout in a Rounded Box */}
             <div className="pt-1">
               <div className="bg-white border border-slate-300 rounded-2xl p-3 flex items-center justify-between shadow-2xs">
-                <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                <span className="text-xs font-bold text-slate-950 flex items-center gap-1.5">
                   <span className="text-sm">{isOwner ? '👑' : '👔'}</span>
                   <span>{isOwner ? 'মালিক মোড' : 'ম্যানেজার মোড'}</span>
                 </span>
