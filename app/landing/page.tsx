@@ -194,7 +194,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center mb-10 lg:mb-14">
             
             {/* Left Column: Headlines, Trust Marks & Action Buttons */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
               
               {/* Eyebrow Pill */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold shadow-2xs">
@@ -202,8 +202,8 @@ export default function HomePage() {
                 <span>{siteContent.hero.trustPill}</span>
               </div>
 
-              {/* Headline (Center-aligned between both lines) */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center">
+              {/* Headline */}
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center lg:text-left">
                 <span className="block">
                   {siteContent.hero.titleLine1}
                 </span>
@@ -213,12 +213,12 @@ export default function HomePage() {
               </h1>
 
               {/* Subtitle (Calibrated to complete in exactly 2 balanced lines on desktop) */}
-              <p className="text-xs sm:text-sm lg:text-[15px] text-slate-800 leading-relaxed max-w-2xl lg:max-w-3xl font-semibold mx-auto text-center">
+              <p className="text-xs sm:text-sm lg:text-[15px] text-slate-800 leading-relaxed max-w-2xl lg:max-w-3xl font-semibold mx-auto lg:mx-0 text-center lg:text-left">
                 {siteContent.hero.subtitle}
               </p>
 
-              {/* CTAs (Center-aligned) */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              {/* CTAs */}
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
                 <Link
                   href="/register"
                   className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group whitespace-nowrap"
