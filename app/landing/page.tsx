@@ -193,7 +193,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-4 items-center mb-10 md:mb-14">
             
             {/* Left Column: Headlines, Trust Marks & Action Buttons */}
-            <div className="md:col-span-7 space-y-4 sm:space-y-5 text-center md:text-left">
+            <div className="md:col-span-7 relative z-20 space-y-4 sm:space-y-5 text-center md:text-left">
               
               {/* Eyebrow Pill */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold shadow-2xs">
@@ -216,28 +216,28 @@ export default function HomePage() {
                 {siteContent.hero.subtitle}
               </p>
 
-              {/* CTAs */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
+              {/* CTAs (Compact, Punchy & Cleanly Padded to Prevent Overlap) */}
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-2.5 sm:gap-3">
                 <Link
                   href="/register"
-                  className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group whitespace-nowrap"
+                  className="w-full sm:w-auto px-4 sm:px-5 md:px-4 lg:px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm md:text-sm lg:text-base text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group whitespace-nowrap"
                 >
                   <span>{siteContent.hero.primaryCta}</span>
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
                 <Link
                   href="/dashboard"
-                  className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-emerald-950 bg-emerald-50/90 hover:bg-emerald-100/90 border-2 border-emerald-600/80 shadow-xs hover:border-emerald-700 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                  className="w-full sm:w-auto px-4 sm:px-5 md:px-4 lg:px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm md:text-sm lg:text-base text-emerald-950 bg-emerald-50/90 hover:bg-emerald-100/90 border-2 border-emerald-600/80 shadow-xs hover:border-emerald-700 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                 >
-                  <Sparkles className="w-5 h-5 text-emerald-700" />
+                  <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700" />
                   <span>{siteContent.hero.secondaryCta}</span>
                 </Link>
               </div>
             </div>
 
             {/* Right Column: Unified Seamless Visual (100% Locked Proportions matching m1 on Mobile & Desktop) */}
-            <div className="md:col-span-5 relative flex items-center justify-center md:justify-start md:-ml-4 pt-2 md:pt-0">
+            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-start pt-2 md:pt-0">
               <div className="relative w-full max-w-lg lg:max-w-none select-none">
                 <img
                   src="/hero-landlord-building-seamless.png"
