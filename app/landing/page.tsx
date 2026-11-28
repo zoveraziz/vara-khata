@@ -204,8 +204,10 @@ export default function HomePage() {
 
               {/* Headline */}
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900">
-                {siteContent.hero.titleLine1}{' '}
-                <span className="text-emerald-800 block sm:inline">
+                <span className="block">
+                  {siteContent.hero.titleLine1}
+                </span>
+                <span className="block text-emerald-800 mt-1 sm:mt-1.5">
                   {siteContent.hero.titleHighlight}
                 </span>
               </h1>
