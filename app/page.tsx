@@ -66,7 +66,7 @@ export default function HomePage() {
           </Link>
 
           {/* Desktop Right-Aligned Tabs Group */}
-          <div className="hidden lg:flex items-center gap-2 sm:gap-2.5 ml-auto">
+          <div className="hidden md:flex items-center gap-2 sm:gap-2.5 ml-auto">
             {/* Tab 1: সুবিধাসমূহ */}
             <Link
               href="#features"
@@ -111,8 +111,8 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Medium Screens (md) & Mobile Actions */}
-          <div className="lg:hidden flex items-center gap-2">
+          {/* Medium Screens & Mobile Actions */}
+          <div className="md:hidden flex items-center gap-2">
             <Link
               href="/login"
               className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 transition-all shadow-sm flex items-center gap-1"
@@ -132,7 +132,7 @@ export default function HomePage() {
 
         {/* Mobile Dropdown Panel */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 bg-white/98 backdrop-blur-md px-4 py-4 space-y-2.5 shadow-xl animate-in slide-in-from-top-2 duration-150">
+          <div className="md:hidden border-t border-slate-200 bg-white/98 backdrop-blur-md px-4 py-4 space-y-2.5 shadow-xl animate-in slide-in-from-top-2 duration-150">
             {/* Tab 1: সুবিধাসমূহ */}
             <Link
               href="#features"
@@ -186,14 +186,14 @@ export default function HomePage() {
       </header>
 
       {/* 2. Hero Section (Eye-friendly, Calm & High Contrast Text) */}
-      <section className="relative pt-8 sm:pt-10 lg:pt-10 pb-16 lg:pb-24 overflow-hidden z-10">
+      <section className="relative pt-8 sm:pt-10 md:pt-10 pb-16 md:pb-24 overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Main Hero Split Grid: Left Content (7 cols), Right Visual (5 cols) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center mb-10 lg:mb-14">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-4 items-center mb-10 md:mb-14">
             
             {/* Left Column: Headlines, Trust Marks & Action Buttons */}
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
+            <div className="md:col-span-7 space-y-4 sm:space-y-5 text-center md:text-left">
               
               {/* Eyebrow Pill */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold shadow-2xs">
@@ -202,22 +202,22 @@ export default function HomePage() {
               </div>
 
               {/* Headline (Locked to exactly 2 lines on desktop, responsive & centered on mobile) */}
-              <h1 className="text-3xl sm:text-4xl lg:text-[2.5rem] xl:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center lg:text-left">
-                <span className="block lg:whitespace-nowrap">
+              <h1 className="text-3xl sm:text-4xl md:text-[2.2rem] lg:text-[2.5rem] xl:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center md:text-left">
+                <span className="block md:whitespace-nowrap">
                   {siteContent.hero.titleLine1}
                 </span>
-                <span className="block text-emerald-800 mt-1 sm:mt-1.5 lg:whitespace-nowrap">
+                <span className="block text-emerald-800 mt-1 sm:mt-1.5 md:whitespace-nowrap">
                   {siteContent.hero.titleHighlight}
                 </span>
               </h1>
 
               {/* Subtitle (Calibrated to complete in exactly 2 balanced lines on desktop) */}
-              <p className="text-xs sm:text-sm lg:text-[15px] text-slate-800 leading-relaxed max-w-2xl lg:max-w-3xl font-semibold mx-auto lg:mx-0 text-center lg:text-left">
+              <p className="text-xs sm:text-sm md:text-[15px] text-slate-800 leading-relaxed max-w-2xl md:max-w-3xl font-semibold mx-auto md:mx-0 text-center md:text-left">
                 {siteContent.hero.subtitle}
               </p>
 
               {/* CTAs */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
                 <Link
                   href="/register"
                   className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group whitespace-nowrap"
@@ -237,7 +237,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Column: Unified Seamless Visual (100% Locked Proportions matching m1 on Mobile & Desktop) */}
-            <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-start lg:-ml-4 pt-2 lg:pt-0">
+            <div className="md:col-span-5 relative flex items-center justify-center md:justify-start md:-ml-4 pt-2 md:pt-0">
               <div className="relative w-full max-w-lg lg:max-w-none select-none">
                 <img
                   src="/hero-landlord-building-seamless.png"

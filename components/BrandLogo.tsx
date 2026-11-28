@@ -150,7 +150,7 @@ export default function BrandLogo({
               isDark ? 'text-emerald-300' : 'text-emerald-800'
             }`}
           >
-            {isEnglish ? 'Smart Property Management' : 'স্মার্ট প্রপার্টি ম্যানেজমেন্ট'}
+            {isEnglish ? 'Smart Rent Management' : 'স্মার্ট রেন্ট ম্যানেজমেন্ট'}
           </p>
         )}
       </div>

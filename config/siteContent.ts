@@ -30,7 +30,7 @@ export const siteContent = {
 
   // ৩. হিরো সেকশন (Hero Section)
   hero: {
-    trustPill: 'বাংলাদেশের প্রথম স্মার্ট রেন্ট ও প্রপার্টি ম্যানেজমেন্ট প্ল্যাটফর্ম',
+    trustPill: 'স্মার্ট রেন্ট ম্যানেজমেন্ট প্ল্যাটফর্ম',
     titleLine1: 'হাতে লেখা খাতার দিন শেষ',
     titleHighlight: 'স্মার্ট বাড়িওয়ালার শুরু',
     subtitle:
