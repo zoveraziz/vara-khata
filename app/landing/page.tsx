@@ -213,7 +213,7 @@ export default function HomePage() {
               </h1>
 
               {/* Subtitle */}
-              <p className="text-sm sm:text-base lg:text-lg text-slate-700 leading-relaxed max-w-2xl font-medium mx-auto text-center">
+              <p className="text-sm sm:text-base lg:text-lg text-slate-800 leading-relaxed max-w-2xl font-semibold mx-auto text-center">
                 {siteContent.hero.subtitle}
               </p>
 
