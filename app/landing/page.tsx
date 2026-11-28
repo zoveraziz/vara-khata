@@ -187,7 +187,7 @@ export default function HomePage() {
       </header>
 
       {/* 2. Hero Section (Eye-friendly, Calm & High Contrast Text) */}
-      <section className="relative pt-12 pb-16 lg:pt-20 lg:pb-28 overflow-hidden z-10">
+      <section className="relative pt-8 sm:pt-10 lg:pt-10 pb-16 lg:pb-24 overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Main Hero Split Grid: Left Content (7 cols), Right Visual (5 cols) */}
