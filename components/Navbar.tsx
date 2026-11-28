@@ -284,6 +284,44 @@ export default function Navbar() {
           </div>
         </div>
 
+        {/* Mobile Dedicated Sticky Bar: 'সক্রিয় বাড়ি' directly below navbar, frozen with header */}
+        <div className="sm:hidden border-b border-slate-200/90 bg-white/95 backdrop-blur-md px-4 py-2 flex items-center justify-between shadow-2xs">
+          <span className="text-xs font-bold text-slate-950 flex items-center gap-1.5">
+            <span className="text-sm">🏢</span>
+            <span>সক্রিয় বাড়ি:</span>
+          </span>
+          <div className="flex items-center gap-2">
+            <select
+              value={activePropertyId}
+              onChange={(e) => {
+                if (e.target.value === '__add_new__') {
+                  const check = canPerformAction('add_property');
+                  if (!check.allowed) {
+                    triggerSubscriptionPrompt(check.reason || 'নতুন বাড়ি যোগ করতে প্যাকেজ সক্রিয় করুন।');
+                    return;
+                  }
+                  setShowAddPropertyModal(true);
+                  return;
+                }
+                setActivePropertyId(e.target.value);
+              }}
+              className="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-bold text-slate-950 focus:outline-none max-w-[170px] truncate shadow-2xs"
+            >
+              {properties.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+              {isOwner && (
+                <option value="__add_new__">+ নতুন বাড়ি যুক্ত করুন</option>
+              )}
+            </select>
+            <span className="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-md font-bold shrink-0">
+              {occupiedCount}/{propertyFlats.length} ভাড়া
+            </span>
+          </div>
+        </div>
+
         {/* Row 2: Dedicated Navigation Tab Bar */}
         <div className="bg-slate-100/90 border-b border-slate-200 py-2.5 hidden md:block">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -313,42 +351,8 @@ export default function Navbar() {
         {/* Mobile Navigation Dropdown Drawer (Rounded Card Box Style matching Homepage Tabs) */}
         {mobileMenuOpen && (
           <div className="md:hidden border-b border-slate-200/90 bg-slate-100/95 backdrop-blur-md px-4 py-4 space-y-3 shadow-xl animate-in slide-in-from-top-2 duration-150">
-            {/* Property Selector in a Rounded Box */}
-            <div className="bg-white border border-slate-300 rounded-2xl p-3 flex items-center justify-between shadow-2xs">
-              <span className="text-xs font-bold text-slate-950 flex items-center gap-1.5">
-                <span className="text-base">🏢</span>
-                <span>সক্রিয় বাড়ি:</span>
-              </span>
-              <select
-                value={activePropertyId}
-                onChange={(e) => {
-                  if (e.target.value === '__add_new__') {
-                    setMobileMenuOpen(false);
-                    const check = canPerformAction('add_property');
-                    if (!check.allowed) {
-                      triggerSubscriptionPrompt(check.reason || 'নতুন বাড়ি যোগ করতে প্যাকেজ সক্রিয় করুন।');
-                      return;
-                    }
-                    setShowAddPropertyModal(true);
-                    return;
-                  }
-                  setActivePropertyId(e.target.value);
-                }}
-                className="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-950 focus:outline-none max-w-[170px] truncate"
-              >
-                {properties.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-                {isOwner && (
-                  <option value="__add_new__">+ নতুন বাড়ি যুক্ত করুন</option>
-                )}
-              </select>
-            </div>
-
-            {/* Navigation Items: One below another (vertical list) sized to text */}
-            <div className="flex flex-col items-start gap-2 pt-1">
+            {/* Navigation Items: Each in an Individual Long Rounded Card Box */}
+            <div className="space-y-2">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = pathname === item.href;
@@ -357,16 +361,18 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border shadow-2xs whitespace-nowrap ${
+                    className={`w-full px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center justify-between border shadow-2xs ${
                       isActive
                         ? 'bg-emerald-50 text-emerald-950 border-2 border-emerald-600 font-black shadow-xs ring-1 ring-emerald-500/20'
-                        : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50 hover:text-black hover:border-slate-400 font-bold'
+                        : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50 hover:border-slate-400 font-bold'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-700' : 'text-slate-950'}`} />
-                    <span className="text-slate-950 font-bold">{item.name}</span>
+                    <div className="flex items-center gap-3">
+                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-700' : 'text-slate-950'}`} />
+                      <span className="text-slate-950 font-bold">{item.name}</span>
+                    </div>
                     {isActive && (
-                      <span className="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-md font-bold ml-1.5">
+                      <span className="text-[11px] font-bold text-emerald-900 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300">
                         সক্রিয়
                       </span>
                     )}
