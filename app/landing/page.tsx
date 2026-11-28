@@ -202,8 +202,8 @@ export default function HomePage() {
                 <span>{siteContent.hero.trustPill}</span>
               </div>
 
-              {/* Headline */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900">
+              {/* Headline (Center-aligned between both lines) */}
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center">
                 <span className="block">
                   {siteContent.hero.titleLine1}
                 </span>
