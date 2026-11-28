@@ -212,8 +212,8 @@ export default function HomePage() {
                 </span>
               </h1>
 
-              {/* Subtitle */}
-              <p className="text-sm sm:text-base lg:text-lg text-slate-800 leading-relaxed max-w-2xl font-semibold mx-auto text-center">
+              {/* Subtitle (Calibrated to complete in exactly 2 balanced lines on desktop) */}
+              <p className="text-xs sm:text-sm lg:text-[15px] text-slate-800 leading-relaxed max-w-2xl lg:max-w-3xl font-semibold mx-auto text-center">
                 {siteContent.hero.subtitle}
               </p>
 
