@@ -15,13 +15,9 @@ import {
   Trash2,
   Edit2,
   Home,
-  Bed,
-  Bath,
-  DoorOpen,
   Phone,
   Printer,
   UserPlus,
-  Utensils,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -223,22 +219,18 @@ export default function FlatsPage() {
                   </span>
                 </div>
 
-                {/* Flat Details Specs Bar (Bedrooms, Attached/Common Baths, Dining, Balconies) */}
-                <div className="mt-4 p-2.5 bg-slate-50 border border-slate-200/80 rounded-2xl grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                {/* Flat Details Specs Bar (Locked 2x2 Clean Typography Grid for all screens) */}
+                <div className="mt-4 p-2.5 bg-slate-50 border border-slate-200/80 rounded-2xl grid grid-cols-2 gap-2 text-center text-xs">
                   {/* Bed */}
-                  <div className="bg-white py-1.5 px-1 rounded-xl border border-slate-200/60 shadow-2xs">
-                    <span className="text-slate-600 flex items-center justify-center gap-1 text-[11px] font-bold">
-                      <Bed className="w-3.5 h-3.5 text-indigo-600" /> বেডরুম
-                    </span>
+                  <div className="bg-white py-2 px-2 rounded-xl border border-slate-200/60 shadow-2xs">
+                    <span className="text-slate-600 block text-[11px] font-bold">বেডরুম</span>
                     <strong className="text-slate-950 font-black text-sm block mt-0.5">{flat.bedrooms} টি</strong>
                   </div>
 
                   {/* Bath (Attached + Common) */}
-                  <div className="bg-white py-1.5 px-1 rounded-xl border border-slate-200/60 shadow-2xs">
-                    <span className="text-slate-600 flex items-center justify-center gap-1 text-[11px] font-bold">
-                      <Bath className="w-3.5 h-3.5 text-sky-600" /> বাথরুম
-                    </span>
-                    <strong className="text-slate-950 font-bold text-[11px] block mt-0.5 whitespace-nowrap">
+                  <div className="bg-white py-2 px-2 rounded-xl border border-slate-200/60 shadow-2xs">
+                    <span className="text-slate-600 block text-[11px] font-bold">বাথরুম</span>
+                    <strong className="text-slate-950 font-bold text-xs block mt-0.5 whitespace-nowrap">
                       {flat.attachedBaths !== undefined ? `${flat.attachedBaths} অ্যাটাচড` : '১ অ্যাটাচড'}
                       {' • '}
                       {flat.commonBaths !== undefined ? `${flat.commonBaths} কমন` : '১ কমন'}
@@ -246,11 +238,9 @@ export default function FlatsPage() {
                   </div>
 
                   {/* Dining Space */}
-                  <div className="bg-white py-1.5 px-1 rounded-xl border border-slate-200/60 shadow-2xs">
-                    <span className="text-slate-600 flex items-center justify-center gap-1 text-[11px] font-bold">
-                      <Utensils className="w-3.5 h-3.5 text-amber-600" /> ডাইনিং
-                    </span>
-                    <strong className="text-slate-950 font-bold text-[11px] block mt-0.5 whitespace-nowrap">
+                  <div className="bg-white py-2 px-2 rounded-xl border border-slate-200/60 shadow-2xs">
+                    <span className="text-slate-600 block text-[11px] font-bold">ডাইনিং</span>
+                    <strong className="text-slate-950 font-bold text-xs block mt-0.5 whitespace-nowrap">
                       {flat.diningSpace === 'dining'
                         ? 'আলাদা ডাইনিং'
                         : flat.diningSpace === 'none'
@@ -260,10 +250,8 @@ export default function FlatsPage() {
                   </div>
 
                   {/* Balcony */}
-                  <div className="bg-white py-1.5 px-1 rounded-xl border border-slate-200/60 shadow-2xs">
-                    <span className="text-slate-600 flex items-center justify-center gap-1 text-[11px] font-bold">
-                      <DoorOpen className="w-3.5 h-3.5 text-emerald-600" /> বারান্দা
-                    </span>
+                  <div className="bg-white py-2 px-2 rounded-xl border border-slate-200/60 shadow-2xs">
+                    <span className="text-slate-600 block text-[11px] font-bold">বারান্দা</span>
                     <strong className="text-slate-950 font-black text-sm block mt-0.5">{flat.balconies} টি</strong>
                   </div>
                 </div>
@@ -320,23 +308,21 @@ export default function FlatsPage() {
                       <div className="text-xs text-slate-700 font-medium">{tenant.occupation}</div>
                     </div>
                   ) : (
-                    <div className="p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/90">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <Link
-                          href={`/tenants/new?flatId=${flat.id}`}
-                          className="w-full py-2 px-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-black shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95"
-                        >
-                          <UserPlus className="w-3.5 h-3.5" />
-                          <span>ভাড়াটিয়া বসান</span>
-                        </Link>
-                        <Link
-                          href={`/to-let?flatId=${flat.id}`}
-                          className="w-full py-2 px-3 rounded-xl bg-white hover:bg-amber-100/60 text-amber-950 border border-amber-300 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs active:scale-95"
-                        >
-                          <Printer className="w-3.5 h-3.5 text-amber-800" />
-                          <span>টু-লেট পোস্টার</span>
-                        </Link>
-                      </div>
+                    <div className="p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/90 space-y-2">
+                      <Link
+                        href={`/tenants/new?flatId=${flat.id}`}
+                        className="w-full py-2.5 px-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-black shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95"
+                      >
+                        <UserPlus className="w-3.5 h-3.5" />
+                        <span>ভাড়াটিয়া বসান</span>
+                      </Link>
+                      <Link
+                        href={`/to-let?flatId=${flat.id}`}
+                        className="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-amber-100/60 text-amber-950 border border-amber-300 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs active:scale-95"
+                      >
+                        <Printer className="w-3.5 h-3.5 text-amber-800" />
+                        <span>টু-লেট পোস্টার</span>
+                      </Link>
                     </div>
                   )}
                 </div>
