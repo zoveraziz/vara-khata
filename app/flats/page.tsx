@@ -220,27 +220,26 @@ export default function FlatsPage() {
                   </div>
                 </div>
 
-                {/* Financial & Meter */}
-                <div className="mt-4 space-y-2 text-xs">
-                  {/* Highlighted Rent Banner */}
-                  <div className="flex justify-between items-center bg-emerald-50/90 border border-emerald-200/90 rounded-xl px-3 py-2 shadow-2xs">
-                    <span className="text-emerald-950 font-bold text-xs">মূল বাড়িভাড়া:</span>
+                {/* Financial & Meter (Unified Single Card) */}
+                <div className="mt-4 p-3 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2 text-xs">
+                  <div className="flex justify-between items-center">
+                    <span className="text-slate-700 font-bold text-xs">মূল বাড়িভাড়া:</span>
                     <strong className="text-emerald-800 font-black text-base">
                       ৳ {flat.rent.toLocaleString()}
                     </strong>
                   </div>
 
-                  <div className="flex justify-between items-center px-1 text-xs">
-                    <span className="text-slate-700 font-medium">গ্যাস + পানি + সার্ভিস:</span>
+                  <div className="flex justify-between items-center pt-2 border-t border-slate-200/70">
+                    <span className="text-slate-600 font-medium">গ্যাস + পানি + সার্ভিস:</span>
                     <span className="text-slate-950 font-bold">৳ {flat.gasBill + flat.waterBill + flat.serviceCharge}</span>
                   </div>
 
-                  <div className="flex justify-between items-center bg-slate-50 border border-slate-200/70 rounded-xl py-1.5 px-2.5 text-xs">
-                    <span className="text-slate-700 font-medium flex items-center gap-1">
+                  <div className="flex justify-between items-center pt-2 border-t border-slate-200/70">
+                    <span className="text-slate-600 font-medium flex items-center gap-1">
                       <Zap className="w-3.5 h-3.5 text-amber-600 fill-amber-500" /> সাব-মিটার:
                     </span>
                     <span className="font-mono text-slate-950 font-bold text-[11px]">
-                      {flat.meterNo} <span className="text-slate-600 font-normal">(রিডিং: {flat.lastMeterReading})</span>
+                      {flat.meterNo} <span className="text-slate-500 font-normal">(রিডিং: {flat.lastMeterReading})</span>
                     </span>
                   </div>
                 </div>
