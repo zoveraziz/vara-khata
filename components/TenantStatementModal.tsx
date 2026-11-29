@@ -77,29 +77,29 @@ export default function TenantStatementModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto print:p-0 print:bg-white">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full p-6 text-gray-900 border border-gray-100 my-6 print:shadow-none print:border-none print:m-0 print:p-0">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-hidden print:p-0 print:bg-white print:static">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col text-slate-900 border border-slate-300 animate-in fade-in zoom-in-95 duration-150 print:max-h-none print:h-auto print:shadow-none print:border-none print:m-0 print:p-0">
         
-        {/* Top Header & Actions (Hidden in Print) */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-4 border-b border-gray-200 print:hidden">
+        {/* Pinned Top Header & Actions (Never hidden on scroll) */}
+        <div className="shrink-0 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 rounded-t-2xl print:hidden">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center justify-center font-bold">
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900 leading-tight">
+              <h3 className="text-sm sm:text-base font-black text-slate-950 leading-tight">
                 ভাড়াটিয়ার ভাড়ার স্টেটমেন্ট ও পেমেন্ট হিস্ট্রি
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-700 font-bold">
                 {tenant.name} — {flat?.name} ({property?.name})
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button
               onClick={handlePrint}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition"
+              className="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               <span>স্টেটমেন্ট প্রিন্ট / PDF</span>
@@ -109,23 +109,25 @@ export default function TenantStatementModal({
               href={buildWhatsAppStatementUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold transition shadow"
+              className="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold transition shadow-xs"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp-এ পাঠান</span>
+              <span>WhatsApp</span>
             </a>
 
             <button
               onClick={onClose}
-              className="p-2 text-gray-400 hover:text-gray-600 rounded-xl hover:bg-gray-100"
+              className="p-1.5 sm:p-2 text-slate-500 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl transition cursor-pointer"
+              title="বন্ধ করুন"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Printable Statement Document Content */}
-        <div className="p-4 sm:p-6 bg-white border border-gray-200 rounded-2xl mt-4 print:border-none print:p-0">
+        {/* Scrollable Statement Document Content Container */}
+        <div className="overflow-y-auto p-3 sm:p-6 print:overflow-visible print:p-0">
+          <div className="p-4 sm:p-6 bg-white border border-slate-300 rounded-2xl print:border-none print:p-0 shadow-2xs">
           
           {/* Document Letterhead */}
           <div className="text-center pb-4 border-b-2 border-emerald-900">
@@ -320,6 +322,24 @@ export default function TenantStatementModal({
             </div>
           </div>
 
+          </div>
+
+          {/* Bottom Convenience Actions (Hidden in Print) */}
+          <div className="mt-4 pt-3 flex justify-end gap-2 print:hidden">
+            <button
+              onClick={handlePrint}
+              className="flex items-center gap-1.5 px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer"
+            >
+              <Printer className="w-4 h-4" />
+              <span>স্টেটমেন্ট প্রিন্ট / PDF</span>
+            </button>
+            <button
+              onClick={onClose}
+              className="px-4 py-2 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold transition shadow-2xs cursor-pointer"
+            >
+              বন্ধ করুন
+            </button>
+          </div>
         </div>
 
       </div>
