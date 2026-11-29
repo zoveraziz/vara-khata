@@ -3,6 +3,7 @@
 import React, { useEffect } from 'react';
 import { Tenant, Flat, Property } from '@/types';
 import { X, Printer, ShieldCheck, UserCheck } from 'lucide-react';
+import { toBn } from '@/lib/formatters';
 
 interface PoliceFormModalProps {
   tenant: Tenant;
@@ -84,7 +85,7 @@ export default function PoliceFormModal({
               </div>
 
               <div className="w-20 sm:w-24 print:w-20 text-right text-[10px] sm:text-[11px] print:text-[9px] text-slate-800 font-sans shrink-0">
-                <p>তারিখ: <strong className="text-black">{tenant.startDate}</strong></p>
+                <p>তারিখ: <strong className="text-black">{toBn(tenant.startDate)}</strong></p>
                 <p className="mt-1 print:mt-0.5">ফ্ল্যাট: <strong className="text-black">{flat?.name}</strong></p>
               </div>
             </div>
@@ -97,10 +98,10 @@ export default function PoliceFormModal({
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 print:gap-y-1 pl-2 text-xs print:text-[9.5px]">
                 <p><span className="font-bold text-slate-800">বাড়ি/ভবনের নাম:</span> <strong className="text-black">{property?.name}</strong></p>
-                <p><span className="font-bold text-slate-800">ফ্ল্যাট / ইউনিট নং:</span> <strong className="text-black">{flat?.name} ({flat?.floor} তলা)</strong></p>
+                <p><span className="font-bold text-slate-800">ফ্ল্যাট / ইউনিট নং:</span> <strong className="text-black">{flat?.name} ({toBn(flat?.floor)} তলা)</strong></p>
                 <p className="sm:col-span-2"><span className="font-bold text-slate-800">ঠিকানা ও এলাকা:</span> <strong className="text-black">{property?.address}</strong></p>
-                <p><span className="font-bold text-slate-800">ভাড়ার শুরুর তারিখ:</span> <strong className="text-black">{tenant.startDate}</strong></p>
-                <p><span className="font-bold text-slate-800">মাসিক ভাড়া:</span> <strong className="text-black">৳ {flat?.rent?.toLocaleString()} টাকা</strong></p>
+                <p><span className="font-bold text-slate-800">ভাড়ার শুরুর তারিখ:</span> <strong className="text-black">{toBn(tenant.startDate)}</strong></p>
+                <p><span className="font-bold text-slate-800">মাসিক ভাড়া:</span> <strong className="text-black">৳ {toBn(flat?.rent)} টাকা</strong></p>
               </div>
 
               {/* Section 2: Tenant Personal Info */}
@@ -110,10 +111,10 @@ export default function PoliceFormModal({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 print:gap-y-1 pl-2 text-xs print:text-[9.5px]">
                 <p><span className="font-bold text-slate-800">ভাড়াটিয়ার পুরো নাম:</span> <strong className="text-black text-sm print:text-xs">{tenant.name}</strong></p>
                 <p><span className="font-bold text-slate-800">পিতার নাম:</span> <strong className="text-black">{tenant.fatherName || 'মরহুম/উক্ত'}</strong></p>
-                <p><span className="font-bold text-slate-800">মোবাইল নম্বর:</span> <strong className="text-emerald-950 font-mono font-bold">{tenant.phone}</strong></p>
+                <p><span className="font-bold text-slate-800">মোবাইল নম্বর:</span> <strong className="text-emerald-950 font-mono font-bold">{toBn(tenant.phone)}</strong></p>
                 <p><span className="font-bold text-slate-800">ইমেইল (যদি থাকে):</span> <strong className="text-black">{tenant.email || 'নাই'}</strong></p>
-                <p><span className="font-bold text-slate-800">জাতীয় পরিচয়পত্র (NID):</span> <strong className="text-black font-mono font-bold">{tenant.nid}</strong></p>
-                <p><span className="font-bold text-slate-800">জন্ম তারিখ:</span> <strong className="text-black">{tenant.dateOfBirth || '—'}</strong></p>
+                <p><span className="font-bold text-slate-800">জাতীয় পরিচয়পত্র (NID):</span> <strong className="text-black font-mono font-bold">{toBn(tenant.nid)}</strong></p>
+                <p><span className="font-bold text-slate-800">জন্ম তারিখ:</span> <strong className="text-black">{toBn(tenant.dateOfBirth) || '—'}</strong></p>
                 <p><span className="font-bold text-slate-800">ধর্ম:</span> <strong className="text-black">{tenant.religion}</strong></p>
                 <p><span className="font-bold text-slate-800">পেশা ও কর্মস্থল:</span> <strong className="text-black">{tenant.occupation} ({tenant.workplace || 'ঢাকা'})</strong></p>
                 <p className="sm:col-span-2"><span className="font-bold text-slate-800">স্থায়ী ঠিকানা:</span> <strong className="text-black">{tenant.permanentAddress || 'গ্রাম: সদর, জেলা: ঢাকা'}</strong></p>
@@ -124,7 +125,7 @@ export default function PoliceFormModal({
                 ৩. ফ্ল্যাটে বসবাসরত পরিবারের সদস্য বিবরণ
               </div>
               <div className="pl-2 text-xs print:text-[9.5px]">
-                <p><span className="font-bold text-slate-800">মোট পরিবারের সদস্য সংখ্যা:</span> <strong className="text-black font-bold">{tenant.familyMembers} জন</strong></p>
+                <p><span className="font-bold text-slate-800">মোট পরিবারের সদস্য সংখ্যা:</span> <strong className="text-black font-bold">{toBn(tenant.familyMembers)} জন</strong></p>
                 <p className="text-[11px] print:text-[8.5px] text-slate-600 mt-0.5">*(পরিবারের সকল প্রাপ্তবয়স্ক সদস্যের তথ্য ও NID কার্ডের ফটোকপি সংযুক্ত করা যেতে পারে)*</p>
               </div>
 
@@ -135,7 +136,7 @@ export default function PoliceFormModal({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 print:gap-y-1 pl-2 text-xs print:text-[9.5px]">
                 <p><span className="font-bold text-slate-800">জরুরি যোগাযোগের নাম:</span> <strong className="text-black">{tenant.emergencyContactName}</strong></p>
                 <p><span className="font-bold text-slate-800">ভাড়াটিয়ার সাথে সম্পর্ক:</span> <strong className="text-black">{tenant.emergencyContactRelation}</strong></p>
-                <p><span className="font-bold text-slate-800">মোবাইল নম্বর:</span> <strong className="text-black font-mono">{tenant.emergencyContactPhone}</strong></p>
+                <p><span className="font-bold text-slate-800">মোবাইল নম্বর:</span> <strong className="text-black font-mono">{toBn(tenant.emergencyContactPhone)}</strong></p>
                 <p><span className="font-bold text-slate-800">ঠিকানা:</span> <strong className="text-black">{tenant.emergencyContactAddress}</strong></p>
               </div>
             </div>

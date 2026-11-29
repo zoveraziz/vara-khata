@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   ArrowDownRight,
 } from 'lucide-react';
+import { toBn } from '@/lib/formatters';
 
 interface TenantStatementModalProps {
   tenant: Tenant;
@@ -70,12 +71,12 @@ export default function TenantStatementModal({
       `সম্মানিত ভাড়াটিয়া ${tenant.name},\n` +
       `আপনার ${property?.name || 'বাড়ি'}-এর ${flat?.name || 'ফ্ল্যাট'}-এর ভাড়ার স্টেটমেন্ট:\n` +
       `---------------------------------\n` +
-      `ভাড়া শুরুর তারিখ: ${tenant.startDate}\n` +
-      `জামানত/অগ্রিম টাকা: ৳${tenant.advanceDeposit.toLocaleString()}\n` +
-      `হিসাবকৃত মোট মাস: ${tenantBills.length} টি\n` +
-      `সর্বমোট ভাড়ার বিল: ৳${totalBilled.toLocaleString()}\n` +
-      `সর্বমোট পরিশোধিত: ৳${totalPaid.toLocaleString()}\n` +
-      `বর্তমান অবশিষ্ট বকেয়া: ৳${totalDue.toLocaleString()}\n` +
+      `ভাড়া শুরুর তারিখ: ${toBn(tenant.startDate)}\n` +
+      `জামানত/অগ্রিম টাকা: ৳${toBn(tenant.advanceDeposit)}\n` +
+      `হিসাবকৃত মোট মাস: ${toBn(tenantBills.length)} টি\n` +
+      `সর্বমোট ভাড়ার বিল: ৳${toBn(totalBilled)}\n` +
+      `সর্বমোট পরিশোধিত: ৳${toBn(totalPaid)}\n` +
+      `বর্তমান অবশিষ্ট বকেয়া: ৳${toBn(totalDue)}\n` +
       `---------------------------------\n` +
       `ধন্যবাদান্তে,\n${property?.name || 'বাড়িওয়ালা'}`
     );
@@ -156,19 +157,19 @@ export default function TenantStatementModal({
             </div>
             <div>
               <span className="text-slate-400 block text-[10px]">মোবাইল নম্বর:</span>
-              <strong className="text-slate-900 font-mono">{tenant.phone}</strong>
-              <span className="text-slate-500 block">NID: {tenant.nid}</span>
+              <strong className="text-slate-900 font-mono">{toBn(tenant.phone)}</strong>
+              <span className="text-slate-500 block">NID: {toBn(tenant.nid)}</span>
             </div>
             <div>
               <span className="text-slate-400 block text-[10px]">ফ্ল্যাট ও তলা:</span>
               <strong className="text-emerald-800 text-sm">{flat?.name}</strong>
-              <span className="text-slate-500 block">{flat?.floor} তলা (মিটার: {flat?.meterNo})</span>
+              <span className="text-slate-500 block">{toBn(flat?.floor)} তলা (মিটার: {flat?.meterNo})</span>
             </div>
             <div className="sm:text-right">
               <span className="text-slate-400 block text-[10px]">ভাড়ার শুরুর তারিখ:</span>
-              <strong className="text-slate-900">{tenant.startDate}</strong>
+              <strong className="text-slate-900">{toBn(tenant.startDate)}</strong>
               <span className="text-emerald-700 block font-semibold">
-                জামানত: ৳ {tenant.advanceDeposit.toLocaleString()}
+                জামানত: ৳ {toBn(tenant.advanceDeposit)}
               </span>
             </div>
           </div>
@@ -178,23 +179,23 @@ export default function TenantStatementModal({
             <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
               <span className="text-[10px] font-bold text-slate-500 uppercase block">সর্বমোট ভাড়ার দাবি</span>
               <strong className="text-base sm:text-lg font-black text-slate-900">
-                ৳ {totalBilled.toLocaleString()}
+                ৳ {toBn(totalBilled)}
               </strong>
-              <span className="text-[10px] text-slate-400 block mt-0.5">({tenantBills.length} মাসের মোট বিল)</span>
+              <span className="text-[10px] text-slate-400 block mt-0.5">({toBn(tenantBills.length)} মাসের মোট বিল)</span>
             </div>
 
             <div className="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-center">
               <span className="text-[10px] font-bold text-emerald-800 uppercase block">সর্বমোট পরিশোধিত ভাড়া</span>
               <strong className="text-base sm:text-lg font-black text-emerald-700">
-                ৳ {totalPaid.toLocaleString()}
+                ৳ {toBn(totalPaid)}
               </strong>
-              <span className="text-[10px] text-emerald-600 block mt-0.5">({paidMonthsCount} মাস সম্পূর্ণ পরিশোধিত)</span>
+              <span className="text-[10px] text-emerald-600 block mt-0.5">({toBn(paidMonthsCount)} মাস সম্পূর্ণ পরিশোধিত)</span>
             </div>
 
             <div className="bg-rose-50 border border-rose-200 p-3 rounded-xl text-center">
               <span className="text-[10px] font-bold text-rose-800 uppercase block">বর্তমান মোট বকেয়া</span>
               <strong className="text-base sm:text-lg font-black text-rose-600">
-                ৳ {totalDue.toLocaleString()}
+                ৳ {toBn(totalDue)}
               </strong>
               <span className="text-[10px] text-rose-500 block mt-0.5">
                 {totalDue === 0 ? 'সব পরিশোধিত ✓' : 'অবশিষ্ট দেনা'}
@@ -233,25 +234,25 @@ export default function TenantStatementModal({
                     return (
                       <tr key={bill.id} className="hover:bg-slate-50 transition">
                         <td className="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">
-                          {bill.monthName}
+                          {toBn(bill.monthName)}
                         </td>
                         <td className="py-2.5 px-3 text-slate-700 whitespace-nowrap">
-                          ৳ {bill.baseRent.toLocaleString()}
+                          ৳ {toBn(bill.baseRent)}
                         </td>
                         <td className="py-2.5 px-3 text-slate-700 whitespace-nowrap">
-                          ৳ {bill.electricityBill.toLocaleString()}{' '}
-                          <span className="text-[10px] text-slate-400">({bill.electricityUnits} u)</span>
+                          ৳ {toBn(bill.electricityBill)}{' '}
+                          <span className="text-[10px] text-slate-400">({toBn(bill.electricityUnits)} u)</span>
                         </td>
                         <td className="py-2.5 px-3 text-slate-700 whitespace-nowrap">
-                          ৳ {(bill.gasBill + bill.waterBill + bill.serviceCharge).toLocaleString()}
+                          ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
                         </td>
                         <td className="py-2.5 px-3 font-black text-slate-900 whitespace-nowrap">
-                          ৳ {bill.totalAmount.toLocaleString()}
+                          ৳ {toBn(bill.totalAmount)}
                         </td>
                         <td className="py-2.5 px-3 text-slate-600 whitespace-nowrap">
                           {pay ? (
                             <div>
-                              <span className="font-semibold text-slate-900">{pay.date}</span>
+                              <span className="font-semibold text-slate-900">{toBn(pay.date)}</span>
                               <span className="text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded font-mono uppercase ml-1.5 font-bold">
                                 {pay.method}
                               </span>
@@ -261,11 +262,11 @@ export default function TenantStatementModal({
                           )}
                         </td>
                         <td className="py-2.5 px-3 font-bold text-emerald-700 whitespace-nowrap">
-                          + ৳ {bill.paidAmount.toLocaleString()}
+                          + ৳ {toBn(bill.paidAmount)}
                         </td>
                         <td className="py-2.5 px-3 font-bold whitespace-nowrap">
                           {bill.dueAmount > 0 ? (
-                            <span className="text-rose-600">৳ {bill.dueAmount.toLocaleString()}</span>
+                            <span className="text-rose-600">৳ {toBn(bill.dueAmount)}</span>
                           ) : (
                             <span className="text-slate-400 font-normal">০</span>
                           )}

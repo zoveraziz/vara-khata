@@ -17,6 +17,7 @@ import {
   History,
 } from 'lucide-react';
 import Link from 'next/link';
+import { toBn } from '@/lib/formatters';
 import PoliceFormModal from '@/components/PoliceFormModal';
 import TenantStatementModal from '@/components/TenantStatementModal';
 import ReceiptModal from '@/components/ReceiptModal';
@@ -116,7 +117,7 @@ export default function TenantsPage() {
                       {flat?.name || 'ফ্ল্যাট নির্ধারিত হয়নি'}
                     </span>
                     <span className="text-xs text-slate-900 font-bold">
-                      শুরু: <strong className="font-black text-slate-950">{tenant.startDate}</strong>
+                      শুরু: <strong className="font-black text-slate-950">{toBn(tenant.startDate)}</strong>
                     </span>
                   </div>
 
@@ -131,7 +132,7 @@ export default function TenantsPage() {
                       </h3>
                       <p className="text-xs text-slate-800 font-bold mt-0.5">{tenant.occupation}</p>
                       <p className="text-xs text-emerald-900 font-mono font-black mt-1">
-                        {tenant.phone}
+                        {toBn(tenant.phone)}
                       </p>
                     </div>
                   </div>
@@ -140,20 +141,20 @@ export default function TenantsPage() {
                   <div className="mt-4 space-y-2.5 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-300 shadow-2xs">
                     <div className="flex justify-between items-center">
                       <span className="text-slate-900 font-bold">এনআইডি (NID):</span>
-                      <strong className="text-slate-950 font-mono font-black">{tenant.nid}</strong>
+                      <strong className="text-slate-950 font-mono font-black">{toBn(tenant.nid)}</strong>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-900 font-bold">অগ্রিম/জামানত:</span>
-                      <strong className="text-emerald-900 font-black">৳ {tenant.advanceDeposit.toLocaleString()}</strong>
+                      <strong className="text-emerald-900 font-black">৳ {toBn(tenant.advanceDeposit)}</strong>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-900 font-bold">মোট হিসাবকৃত মাস:</span>
-                      <strong className="text-slate-950 font-black">{tenantBills.length} মাস</strong>
+                      <strong className="text-slate-950 font-black">{toBn(tenantBills.length)} মাস</strong>
                     </div>
                     <div className="flex justify-between items-center border-t border-slate-200/90 pt-2">
                       <span className="text-slate-900 font-bold">বর্তমান বকেয়া:</span>
                       {totalDue > 0 ? (
-                        <strong className="text-rose-700 font-black text-sm">৳ {totalDue.toLocaleString()}</strong>
+                        <strong className="text-rose-700 font-black text-sm">৳ {toBn(totalDue)}</strong>
                       ) : (
                         <span className="text-emerald-900 font-black">পরিশোধিত ✓</span>
                       )}
