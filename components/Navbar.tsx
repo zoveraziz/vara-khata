@@ -198,13 +198,13 @@ export default function Navbar() {
                     onClick={() => setShowRoleModal(true)}
                     className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition shadow-2xs ${
                       isOwner
-                        ? 'bg-amber-50 text-amber-900 border-amber-300/80 hover:bg-amber-100'
-                        : 'bg-blue-50 text-blue-900 border-blue-300/80 hover:bg-blue-100'
+                        ? 'bg-amber-50 text-amber-950 border-amber-300 hover:bg-amber-100'
+                        : 'bg-blue-50 text-blue-950 border-blue-300 hover:bg-blue-100'
                     }`}
                     title="রোল পরিবর্তন বা ম্যানেজার সেটিংস"
                   >
                     <span>{isOwner ? '👑 মালিক' : '👔 ম্যানেজার'}</span>
-                    <ChevronDown className="w-3.5 h-3.5 opacity-60" />
+                    <ChevronDown className="w-3.5 h-3.5 opacity-80" />
                   </button>
                 )}
 
@@ -260,21 +260,21 @@ export default function Navbar() {
                 })()}
 
                 {/* User Profile & Logout */}
-                <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
+                <div className="flex items-center gap-2 pl-2 border-l border-slate-300">
                   <div className="hidden sm:block text-right">
-                    <p className="text-xs font-bold text-slate-900 leading-tight">
+                    <p className="text-xs font-bold text-slate-950 leading-tight">
                       {isManager && managerStaff ? managerStaff.name : (currentUser?.name || 'হাজী মোঃ আব্দুল খালেক')}
                     </p>
-                    <p className={`text-[10px] font-bold ${isOwner ? 'text-amber-800' : 'text-blue-800'}`}>
+                    <p className={`text-[10px] font-bold ${isOwner ? 'text-amber-900' : 'text-blue-900'}`}>
                       {isOwner ? 'বাড়িওয়ালা (Owner)' : 'ম্যানেজার (Staff)'}
                     </p>
                   </div>
                   <button
                     onClick={logout}
-                    title="লগআউট করুন"
-                    className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition"
+                    title="লগআউট / সাইন আউট করুন"
+                    className="p-2 text-slate-900 hover:text-rose-700 bg-slate-100 hover:bg-rose-50 border border-slate-300 hover:border-rose-300 rounded-xl transition shadow-2xs flex items-center justify-center cursor-pointer"
                   >
-                    <LogOut className="w-4 h-4" />
+                    <LogOut className="w-4 h-4 stroke-[2.3]" />
                   </button>
                 </div>
 
