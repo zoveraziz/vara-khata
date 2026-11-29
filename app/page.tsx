@@ -512,77 +512,77 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 4 Key Pillar Value Props (৪টি বাস্তব সুবিধা ও সুরক্ষা বক্স — 'মাত্র ৩টি ধাপে শুরু করুন'-এর অনুরূপ ডিজাইন) */}
-          <div className="mt-12 sm:mt-14 max-w-7xl mx-auto pt-8 border-t border-slate-200">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5">
+          {/* 4 Key Pillar Value Props (২x২ গ্রিড: প্রতি লাইনে ২টি করে ৪টি শক্তিশালী সুবিধা ও সুরক্ষা পিলার) */}
+          <div className="mt-12 sm:mt-14 max-w-5xl mx-auto pt-8 border-t border-slate-200">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               
               {/* Box 1: ১০০% নির্ভুল হিসাব */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <Calculator className="w-4 h-4" />
+                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                      <Calculator className="w-4.5 h-4.5" />
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
                       ১০০% নির্ভুল হিসাব
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                     খাতা-কলম বা ক্যালকুলেটর ছাড়াই ভাড়ার স্বয়ংক্রিয় যোগ-বিয়োগ ও মিটার বিল হিসাব।
                   </p>
                 </div>
               </div>
 
               {/* Box 2: ০% বকেয়া ঝুঁকি */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <Bell className="w-4 h-4" />
+                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                      <Bell className="w-4.5 h-4.5" />
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
                       ০% বকেয়া ঝুঁকি
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                     প্রতি মাসের ১ থেকে ৫ তারিখে অটো এসএমএস ও হোয়াটসঅ্যাপে সম্মানজনক তাগাদা।
                   </p>
                 </div>
               </div>
 
               {/* Box 3: পুলিশ ফরম */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <ShieldCheck className="w-4 h-4" />
+                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                      <ShieldCheck className="w-4.5 h-4.5" />
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
                       পুলিশ ফরম
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                     ডিএমপি ও বাংলাদেশ পুলিশের অফিশিয়াল ভাড়াটিয়া তথ্য ফরম সরাসরি প্রিন্ট ও PDF।
                   </p>
                 </div>
               </div>
 
               {/* Box 4: ক্লাউড ব্যাকআপ */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <Database className="w-4 h-4" />
+                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                      <Database className="w-4.5 h-4.5" />
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
                       ক্লাউড ব্যাকআপ
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed font-medium">
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                     মোবাইল নষ্ট বা চুরি হলেও যেকোনো ডিভাইস থেকে লগইন করলেই সব ডেটা সুরক্ষিত।
                   </p>
                 </div>
