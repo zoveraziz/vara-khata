@@ -308,7 +308,7 @@ export default function FlatsPage() {
                       <div className="text-xs text-slate-700 font-medium">{tenant.occupation}</div>
                     </div>
                   ) : (
-                    <div className="p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/90 space-y-2">
+                    <div className="space-y-2">
                       <Link
                         href={`/tenants/new?flatId=${flat.id}`}
                         className="w-full py-2.5 px-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-black shadow-xs transition flex items-center justify-center gap-1.5 active:scale-95"
@@ -318,9 +318,9 @@ export default function FlatsPage() {
                       </Link>
                       <Link
                         href={`/to-let?flatId=${flat.id}`}
-                        className="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-amber-100/60 text-amber-950 border border-amber-300 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs active:scale-95"
+                        className="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-950 border border-slate-200/90 hover:border-slate-300 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-2xs active:scale-95"
                       >
-                        <Printer className="w-3.5 h-3.5 text-amber-800" />
+                        <Printer className="w-3.5 h-3.5 text-slate-500" />
                         <span>টু-লেট পোস্টার</span>
                       </Link>
                     </div>
