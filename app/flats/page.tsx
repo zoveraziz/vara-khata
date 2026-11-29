@@ -20,6 +20,7 @@ import {
   UserPlus,
 } from 'lucide-react';
 import Link from 'next/link';
+import { toBn } from '@/lib/formatters';
 
 export default function FlatsPage() {
   const { properties, activePropertyId, flats, tenants, addFlat, updateFlat, deleteFlat, canPerformAction, triggerSubscriptionPrompt } = useApp();
@@ -133,7 +134,7 @@ export default function FlatsPage() {
               : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50'
           }`}
         >
-          সকল ফ্ল্যাট ({propertyFlats.length})
+          সকল ফ্ল্যাট ({toBn(propertyFlats.length)})
         </button>
         <button
           onClick={() => setFilterStatus('occupied')}
@@ -143,7 +144,7 @@ export default function FlatsPage() {
               : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50'
           }`}
         >
-          ভাড়া দেওয়া ({propertyFlats.filter((f) => f.status === 'occupied').length})
+          ভাড়া দেওয়া ({toBn(propertyFlats.filter((f) => f.status === 'occupied').length)})
         </button>
         <button
           onClick={() => setFilterStatus('vacant')}
@@ -153,7 +154,7 @@ export default function FlatsPage() {
               : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50'
           }`}
         >
-          খালি রয়েছে ({propertyFlats.filter((f) => f.status === 'vacant').length})
+          খালি রয়েছে ({toBn(propertyFlats.filter((f) => f.status === 'vacant').length)})
         </button>
       </div>
 
@@ -188,7 +189,7 @@ export default function FlatsPage() {
                       <h3 className="text-base font-black text-slate-950 tracking-tight leading-tight">{flat.name}</h3>
                       <div className="flex items-center gap-1.5 mt-1">
                         <span className="inline-block text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
-                          {flat.floor} তলা
+                          {toBn(flat.floor)} তলা
                         </span>
                         {flat.hasAc ? (
                           <span className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-800 bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-md">
@@ -224,16 +225,16 @@ export default function FlatsPage() {
                   {/* Bed */}
                   <div className="bg-white py-2 px-2 rounded-xl border border-slate-200/60 shadow-2xs">
                     <span className="text-slate-600 block text-[11px] font-bold">বেডরুম</span>
-                    <strong className="text-slate-950 font-black text-sm block mt-0.5">{flat.bedrooms} টি</strong>
+                    <strong className="text-slate-950 font-black text-sm block mt-0.5">{toBn(flat.bedrooms)} টি</strong>
                   </div>
 
                   {/* Bath (Attached + Common) */}
                   <div className="bg-white py-2 px-2 rounded-xl border border-slate-200/60 shadow-2xs">
                     <span className="text-slate-600 block text-[11px] font-bold">বাথরুম</span>
                     <strong className="text-slate-950 font-bold text-xs block mt-0.5 whitespace-nowrap">
-                      {flat.attachedBaths !== undefined ? `${flat.attachedBaths} অ্যাটাচড` : '১ অ্যাটাচড'}
+                      {flat.attachedBaths !== undefined ? `${toBn(flat.attachedBaths)} অ্যাটাচড` : '১ অ্যাটাচড'}
                       {' • '}
-                      {flat.commonBaths !== undefined ? `${flat.commonBaths} কমন` : '১ কমন'}
+                      {flat.commonBaths !== undefined ? `${toBn(flat.commonBaths)} কমন` : '১ কমন'}
                     </strong>
                   </div>
 
@@ -252,30 +253,30 @@ export default function FlatsPage() {
                   {/* Balcony */}
                   <div className="bg-white py-2 px-2 rounded-xl border border-slate-200/60 shadow-2xs">
                     <span className="text-slate-600 block text-[11px] font-bold">বারান্দা</span>
-                    <strong className="text-slate-950 font-black text-sm block mt-0.5">{flat.balconies} টি</strong>
+                    <strong className="text-slate-950 font-black text-sm block mt-0.5">{toBn(flat.balconies)} টি</strong>
                   </div>
                 </div>
 
                 {/* Financial & Meter (Unified Single Card with 3 clear lines under base rent) */}
                 <div className="mt-4 p-3 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2 text-xs">
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-700 font-bold text-xs">মূল বাড়িভাড়া:</span>
-                    <strong className="text-emerald-800 font-black text-base">
-                      ৳ {flat.rent.toLocaleString()}
+                    <span className="text-slate-950 font-black text-xs sm:text-sm">মূল বাড়িভাড়া:</span>
+                    <strong className="text-emerald-950 font-black text-base sm:text-lg tracking-tight">
+                      ৳ {toBn(flat.rent)}
                     </strong>
                   </div>
 
                   <div className="flex justify-between items-center pt-2 border-t border-slate-200/70">
                     <span className="text-slate-600 font-medium">গ্যাস ও পানি বিল:</span>
                     <span className="text-slate-950 font-bold">
-                      ৳ {(flat.gasBill + flat.waterBill).toLocaleString()}
+                      ৳ {toBn(flat.gasBill + flat.waterBill)}
                     </span>
                   </div>
 
                   <div className="flex justify-between items-center pt-2 border-t border-slate-200/70">
                     <span className="text-slate-600 font-medium">সার্ভিস চার্জ:</span>
                     <span className="text-slate-950 font-bold">
-                      ৳ {flat.serviceCharge.toLocaleString()}
+                      ৳ {toBn(flat.serviceCharge)}
                     </span>
                   </div>
 
@@ -284,7 +285,7 @@ export default function FlatsPage() {
                       <Zap className="w-3.5 h-3.5 text-amber-600 fill-amber-500" /> সাব-মিটার:
                     </span>
                     <span className="font-mono text-slate-950 font-bold text-[11px]">
-                      {flat.meterNo} <span className="text-slate-500 font-normal">(রিডিং: {flat.lastMeterReading})</span>
+                      {flat.meterNo} <span className="text-slate-500 font-normal">(রিডিং: {toBn(flat.lastMeterReading)})</span>
                     </span>
                   </div>
                 </div>
@@ -329,7 +330,7 @@ export default function FlatsPage() {
               </div>
 
               {/* Card Footer Actions */}
-              <div className="px-5 py-3 bg-slate-50/80 border-t border-slate-100 flex justify-between items-center text-xs">
+              <div className="px-5 py-2.5 bg-slate-50/80 border-t border-slate-100 flex justify-between items-center text-xs">
                 <button
                   onClick={() => {
                     if (isManager) {
@@ -347,10 +348,6 @@ export default function FlatsPage() {
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
-
-                <span className="text-[11px] font-semibold text-slate-500">
-                  আইডি: {flat.id.replace('flat-', '#')}
-                </span>
               </div>
             </div>
           );
