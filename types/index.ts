@@ -20,6 +20,10 @@ export interface Flat {
   rent: number;
   bedrooms: number;
   bathrooms: number;
+  attachedBaths?: number;
+  commonBaths?: number;
+  diningSpace?: 'dining' | 'drawing_dining' | 'none';
+  hasAc?: boolean;
   balconies: number;
   meterNo: string;
   lastMeterReading: number;
