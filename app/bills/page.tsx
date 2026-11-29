@@ -20,6 +20,7 @@ import ReceiptModal from '@/components/ReceiptModal';
 import ElectricityModal from '@/components/ElectricityModal';
 import EditBillModal from '@/components/EditBillModal';
 import { PenLine } from 'lucide-react';
+import { toBn } from '@/lib/formatters';
 
 export default function BillsPage() {
   const {
@@ -121,7 +122,7 @@ export default function BillsPage() {
             <h2 className="text-base font-extrabold text-slate-900">
               ভাড়ার বিস্তারিত লেজার শীট ({activeProperty?.name})
             </h2>
-            <p className="text-xs text-slate-500">বকেয়া স্বয়ংক্রিয়ভাবে পরবর্তী মাসে ক্যারি-ফরওয়ার্ড হিসেবে যুক্ত থাকে</p>
+            <p className="text-xs text-slate-800 font-semibold mt-0.5">বকেয়া স্বয়ংক্রিয়ভাবে পরবর্তী মাসে ক্যারি-ফরওয়ার্ড হিসেবে যুক্ত থাকে</p>
           </div>
         </div>
 
@@ -143,7 +144,7 @@ export default function BillsPage() {
                 <th className="py-3 px-4 font-black whitespace-nowrap">মোট বিল</th>
                 <th className="py-3 px-4 whitespace-nowrap">আদায় ও বাকি</th>
                 <th className="py-3 px-4 text-center whitespace-nowrap">স্ট্যাটাস</th>
-                <th className="py-3 px-4 text-right whitespace-nowrap print:hidden">অ্যাকশন</th>
+                <th className="py-3 px-4 text-center whitespace-nowrap print:hidden">অ্যাকশন</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -154,7 +155,7 @@ export default function BillsPage() {
                 return (
                   <tr key={bill.id} className="hover:bg-slate-50/70 transition">
                     <td className="py-3.5 px-4 font-bold text-slate-700 whitespace-nowrap">
-                      {bill.monthName}
+                      {toBn(bill.monthName)}
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
@@ -163,12 +164,12 @@ export default function BillsPage() {
                     </td>
 
                     <td className="py-3.5 px-4 font-semibold text-slate-800">
-                      ৳ {bill.baseRent.toLocaleString()}
+                      ৳ {toBn(bill.baseRent)}
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-slate-900 text-sm">৳ {bill.electricityBill.toLocaleString()}</span>
+                        <span className="font-bold text-slate-900 text-sm">৳ {toBn(bill.electricityBill)}</span>
                         <button
                           onClick={() => setSelectedBillForElectricity(bill)}
                           title="মিটার রিডিং আপডেট করুন"
@@ -177,13 +178,13 @@ export default function BillsPage() {
                           <Zap className="w-3.5 h-3.5 fill-amber-500" />
                         </button>
                       </div>
-                      <div className="text-[11px] font-semibold text-slate-600 mt-0.5">({bill.electricityUnits} ইউনিট)</div>
+                      <div className="text-[11px] font-semibold text-slate-600 mt-0.5">({toBn(bill.electricityUnits)} ইউনিট)</div>
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
                         <span className="font-bold text-slate-900 text-sm">
-                          ৳ {(bill.gasBill + bill.waterBill + bill.serviceCharge).toLocaleString()}
+                          ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
                         </span>
                         <button
                           onClick={() => setSelectedBillForEdit(bill)}
@@ -194,14 +195,14 @@ export default function BillsPage() {
                         </button>
                       </div>
                       <div className="text-[11px] font-semibold text-slate-700 mt-0.5">
-                        গ্যাস: ৳ {bill.gasBill.toLocaleString()} <span className="text-slate-300">|</span> কমন: ৳ {(bill.waterBill + bill.serviceCharge).toLocaleString()}
+                        গ্যাস: ৳ {toBn(bill.gasBill)} <span className="text-slate-300">|</span> কমন: ৳ {toBn(bill.waterBill + bill.serviceCharge)}
                       </div>
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       {bill.previousDue > 0 ? (
                         <span className="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded text-[11px]">
-                          + ৳ {bill.previousDue.toLocaleString()}
+                          + ৳ {toBn(bill.previousDue)}
                         </span>
                       ) : (
                         <span className="text-slate-400">—</span>
@@ -209,16 +210,16 @@ export default function BillsPage() {
                     </td>
 
                     <td className="py-3.5 px-4 font-black text-slate-900 text-sm whitespace-nowrap">
-                      ৳ {bill.totalAmount.toLocaleString()}
+                      ৳ {toBn(bill.totalAmount)}
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="text-emerald-700 font-bold">
-                        আদায়: ৳ {bill.paidAmount.toLocaleString()}
+                        আদায়: ৳ {toBn(bill.paidAmount)}
                       </div>
                       {bill.dueAmount > 0 && (
                         <div className="text-rose-600 font-bold text-[11px]">
-                          বাকি: ৳ {bill.dueAmount.toLocaleString()}
+                          বাকি: ৳ {toBn(bill.dueAmount)}
                         </div>
                       )}
                     </td>
@@ -241,8 +242,8 @@ export default function BillsPage() {
                       )}
                     </td>
 
-                    <td className="py-3.5 px-4 text-right whitespace-nowrap print:hidden">
-                      <div className="inline-flex items-center justify-end gap-1.5 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-center whitespace-nowrap print:hidden">
+                      <div className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <button
                           onClick={() => setSelectedBillForEdit(bill)}
                           title="ভাড়া ও ইউটিলিটি বিল এডিট করুন"
