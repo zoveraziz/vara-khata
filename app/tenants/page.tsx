@@ -106,56 +106,56 @@ export default function TenantsPage() {
             return (
               <div
                 key={tenant.id}
-                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs hover:border-slate-400 hover:shadow-md transition flex flex-col justify-between"
               >
                 <div>
                   {/* Flat Badge & Status */}
-                  <div className="flex justify-between items-center pb-3 border-b border-slate-100">
-                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  <div className="flex justify-between items-center pb-3 border-b border-slate-200">
+                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-300">
                       <Building className="w-3.5 h-3.5" />
                       {flat?.name || 'ফ্ল্যাট নির্ধারিত হয়নি'}
                     </span>
-                    <span className="text-xs text-slate-500 font-medium">
+                    <span className="text-xs text-slate-700 font-bold">
                       শুরু: <strong>{tenant.startDate}</strong>
                     </span>
                   </div>
 
                   {/* Tenant Basic Info */}
                   <div className="mt-4 flex items-start gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-black text-lg">
+                    <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-900 border border-emerald-200 flex items-center justify-center font-black text-lg">
                       {tenant.name.charAt(0)}
                     </div>
                     <div>
-                      <h3 className="font-extrabold text-base text-slate-900 leading-tight">
+                      <h3 className="font-black text-base text-slate-950 leading-tight">
                         {tenant.name}
                       </h3>
-                      <p className="text-xs text-slate-500 font-medium mt-0.5">{tenant.occupation}</p>
-                      <p className="text-xs text-emerald-700 font-mono font-bold mt-1">
+                      <p className="text-xs text-slate-700 font-bold mt-0.5">{tenant.occupation}</p>
+                      <p className="text-xs text-emerald-800 font-mono font-black mt-1">
                         {tenant.phone}
                       </p>
                     </div>
                   </div>
 
                   {/* Details & NID */}
-                  <div className="mt-4 space-y-1.5 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200/70">
-                    <div className="flex justify-between">
-                      <span className="text-slate-500">এনআইডি (NID):</span>
-                      <strong className="text-slate-800 font-mono">{tenant.nid}</strong>
+                  <div className="mt-4 space-y-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-700 font-medium">এনআইডি (NID):</span>
+                      <strong className="text-slate-950 font-mono font-bold">{tenant.nid}</strong>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-500">অগ্রিম/জামানত:</span>
-                      <strong className="text-emerald-700">৳ {tenant.advanceDeposit.toLocaleString()}</strong>
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-700 font-medium">অগ্রিম/জামানত:</span>
+                      <strong className="text-emerald-800 font-bold">৳ {tenant.advanceDeposit.toLocaleString()}</strong>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-500">মোট হিসাবকৃত মাস:</span>
-                      <strong className="text-slate-800">{tenantBills.length} মাস</strong>
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-700 font-medium">মোট হিসাবকৃত মাস:</span>
+                      <strong className="text-slate-950 font-bold">{tenantBills.length} মাস</strong>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-slate-500">বর্তমান বকেয়া:</span>
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-700 font-medium">বর্তমান বকেয়া:</span>
                       {totalDue > 0 ? (
-                        <strong className="text-rose-600 font-black">৳ {totalDue.toLocaleString()}</strong>
+                        <strong className="text-rose-700 font-black">৳ {totalDue.toLocaleString()}</strong>
                       ) : (
-                        <span className="text-emerald-700 font-bold">পরিশোধিত ✓</span>
+                        <span className="text-emerald-800 font-bold">পরিশোধিত ✓</span>
                       )}
                     </div>
                   </div>
