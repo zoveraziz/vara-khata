@@ -167,32 +167,34 @@ export default function BillsPage() {
                     </td>
 
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <div className="flex items-center gap-1">
-                        <span className="font-semibold text-slate-900">৳ {bill.electricityBill.toLocaleString()}</span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-bold text-slate-900 text-sm">৳ {bill.electricityBill.toLocaleString()}</span>
                         <button
                           onClick={() => setSelectedBillForElectricity(bill)}
                           title="মিটার রিডিং আপডেট করুন"
-                          className="p-1 rounded text-amber-600 hover:bg-amber-100 print:hidden"
+                          className="p-1 rounded-md text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 print:hidden transition"
                         >
-                          <Zap className="w-3.5 h-3.5" />
+                          <Zap className="w-3.5 h-3.5 fill-amber-500" />
                         </button>
                       </div>
-                      <div className="text-[10px] text-slate-400">({bill.electricityUnits} ইউনিট)</div>
+                      <div className="text-[11px] font-semibold text-slate-600 mt-0.5">({bill.electricityUnits} ইউনিট)</div>
                     </td>
 
-                    <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
-                        <span>৳ {(bill.gasBill + bill.waterBill + bill.serviceCharge).toLocaleString()}</span>
+                        <span className="font-bold text-slate-900 text-sm">
+                          ৳ {(bill.gasBill + bill.waterBill + bill.serviceCharge).toLocaleString()}
+                        </span>
                         <button
                           onClick={() => setSelectedBillForEdit(bill)}
                           title="গ্যাস, পানি ও সার্ভিস চার্জ যোগ/এডিট করুন"
-                          className="p-1 rounded text-slate-400 hover:text-emerald-700 hover:bg-emerald-50 print:hidden transition"
+                          className="p-1 rounded-md text-emerald-800 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-950 border border-emerald-300 shadow-2xs print:hidden transition"
                         >
                           <PenLine className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                      <div className="text-[10px] text-slate-400">
-                        গ্যাস: {bill.gasBill} | কমন: {bill.waterBill + bill.serviceCharge}
+                      <div className="text-[11px] font-semibold text-slate-700 mt-0.5">
+                        গ্যাস: ৳ {bill.gasBill.toLocaleString()} <span className="text-slate-300">|</span> কমন: ৳ {(bill.waterBill + bill.serviceCharge).toLocaleString()}
                       </div>
                     </td>
 
