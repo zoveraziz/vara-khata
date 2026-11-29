@@ -38,13 +38,18 @@ body {
     display: none !important;
   }
 
-  /* Prevent background page from spilling into print when modal is active */
-  body:has(.printable-receipt-modal) > *:not(:has(.printable-receipt-modal)) {
+  /* Prevent background page from spilling into print when ANY modal is active */
+  body.police-modal-open > *:not(:has(.printable-police-modal)),
+  body.statement-modal-open > *:not(:has(.printable-statement-modal)),
+  body:has(.printable-receipt-modal, .printable-police-modal, .printable-statement-modal, .printable-modal) > *:not(:has(.printable-receipt-modal, .printable-police-modal, .printable-statement-modal, .printable-modal)) {
     display: none !important;
   }
 
   /* Ensure modal container fills single A4 page cleanly without pagination breaks */
-  .printable-receipt-modal {
+  .printable-modal,
+  .printable-receipt-modal,
+  .printable-police-modal,
+  .printable-statement-modal {
     position: static !important;
     inset: auto !important;
     background: #ffffff !important;
@@ -57,18 +62,33 @@ body {
     overflow: visible !important;
   }
 
-  .printable-receipt-card {
+  .printable-receipt-card,
+  .printable-police-card,
+  .printable-statement-card {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
-    border: 1.5px solid #065f46 !important;
-    border-radius: 8px !important;
-    padding: 16px !important;
     margin: 0 auto !important;
     max-width: 100% !important;
     box-shadow: none !important;
     background: #ffffff !important;
+  }
+
+  .printable-receipt-card {
+    border: 1.5px solid #065f46 !important;
+    border-radius: 8px !important;
+    padding: 16px !important;
+  }
+
+  .printable-police-card {
+    border: 1.5px solid #000000 !important;
+    border-radius: 6px !important;
+    padding: 10px 14px !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
   }
 }
 

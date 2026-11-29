@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { Tenant, Flat, Property, Bill, PaymentRecord } from '@/types';
 import {
   X,
@@ -34,6 +34,13 @@ export default function TenantStatementModal({
   onClose,
   onViewReceipt,
 }: TenantStatementModalProps) {
+  useEffect(() => {
+    document.body.classList.add('statement-modal-open');
+    return () => {
+      document.body.classList.remove('statement-modal-open');
+    };
+  }, []);
+
   // Filter all bills and payments belonging to this tenant
   const tenantBills = bills
     .filter((b) => b.tenantId === tenant.id)
@@ -77,7 +84,7 @@ export default function TenantStatementModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-hidden print:p-0 print:bg-white print:static">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-hidden print:p-0 print:bg-white print:static printable-statement-modal printable-modal">
       <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col text-slate-900 border border-slate-300 animate-in fade-in zoom-in-95 duration-150 print:max-h-none print:h-auto print:shadow-none print:border-none print:m-0 print:p-0">
         
         {/* Pinned Top Header & Actions (Never hidden on scroll) */}
@@ -127,7 +134,7 @@ export default function TenantStatementModal({
 
         {/* Scrollable Statement Document Content Container */}
         <div className="overflow-y-auto p-3 sm:p-6 print:overflow-visible print:p-0">
-          <div className="p-4 sm:p-6 bg-white border border-slate-300 rounded-2xl print:border-none print:p-0 shadow-2xs">
+          <div className="p-4 sm:p-6 bg-white border border-slate-300 rounded-2xl print:border-none print:p-0 shadow-2xs printable-statement-card">
           
           {/* Document Letterhead */}
           <div className="text-center pb-4 border-b-2 border-emerald-900">
