@@ -237,13 +237,13 @@ export default function HomePage() {
             </div>
 
             {/* Right Column: Unified Seamless Visual (100% Locked Proportions matching m1 on Mobile & Desktop) */}
-            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-start pt-2 md:pt-0">
-              <div className="relative w-full max-w-lg lg:max-w-none select-none">
+            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-2 md:pt-0">
+              <div className="relative w-full max-w-lg lg:max-w-none select-none flex justify-center md:justify-end">
                 <img
                   src="/hero-landlord-building-seamless.png"
                   alt="ভাড়া খাতা - আধুনিক প্রপার্টি ম্যানেজমেন্ট ও স্মার্ট বাড়িওয়ালা"
                   className="w-full h-auto object-contain rounded-2xl"
-                  width={1084}
+                  width={1032}
                   height={924}
                 />
               </div>
@@ -431,7 +431,9 @@ export default function HomePage() {
                               ৳ ২৩,৭৮০
                             </td>
                             <td className="py-3.5 px-4 whitespace-nowrap">
-                              <span className="text-slate-500 font-bold text-xs">বকেয়া</span>
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 font-bold text-xs border border-rose-200">
+                                ⏳ বকেয়া
+                              </span>
                             </td>
                             <td className="py-3.5 px-4 whitespace-nowrap text-right">
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 font-bold text-xs border border-rose-200">
