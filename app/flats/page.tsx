@@ -15,6 +15,12 @@ import {
   Trash2,
   Edit2,
   Home,
+  Bed,
+  Bath,
+  DoorOpen,
+  Phone,
+  Printer,
+  UserPlus,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -149,80 +155,135 @@ export default function FlatsPage() {
           return (
             <div
               key={flat.id}
-              className="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs hover:border-slate-400 hover:shadow-md transition flex flex-col justify-between"
+              className={`relative bg-white rounded-3xl border transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md ${
+                flat.status === 'occupied'
+                  ? 'border-emerald-200/90 hover:border-emerald-400'
+                  : 'border-amber-200/90 hover:border-amber-400'
+              }`}
             >
-              <div>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className="text-base font-black text-slate-950">{flat.name}</h3>
-                    <p className="text-xs text-slate-700 font-bold mt-0.5">{flat.floor} তলা</p>
+              {/* Top Colored Accent Stripe based on status */}
+              <div
+                className={`h-1.5 w-full bg-gradient-to-r ${
+                  flat.status === 'occupied'
+                    ? 'from-emerald-500 via-teal-500 to-emerald-600'
+                    : 'from-amber-400 via-orange-400 to-amber-500'
+                }`}
+              />
+
+              <div className="p-5">
+                {/* Card Header: Flat Name, Floor & Status Badge */}
+                <div className="flex justify-between items-start gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`w-10 h-10 rounded-2xl flex items-center justify-center font-black text-sm shrink-0 border shadow-2xs ${
+                        flat.status === 'occupied'
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80'
+                          : 'bg-amber-50 text-amber-900 border-amber-200/80'
+                      }`}
+                    >
+                      <Home className="w-5 h-5" />
+                    </span>
+                    <div>
+                      <h3 className="text-base font-black text-slate-950 tracking-tight leading-tight">{flat.name}</h3>
+                      <span className="inline-block text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md mt-1">
+                        {flat.floor} তলা
+                      </span>
+                    </div>
                   </div>
+
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-black shadow-2xs ${
+                    className={`px-3 py-1 rounded-full text-xs font-black shadow-2xs flex items-center gap-1.5 shrink-0 ${
                       flat.status === 'occupied'
                         ? 'bg-emerald-100 text-emerald-950 border border-emerald-300'
                         : 'bg-amber-100 text-amber-950 border border-amber-300'
                     }`}
                   >
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        flat.status === 'occupied' ? 'bg-emerald-600 animate-pulse' : 'bg-amber-600'
+                      }`}
+                    />
                     {flat.status === 'occupied' ? 'ভাড়া হয়েছে' : 'খালি আছে'}
                   </span>
                 </div>
 
                 {/* Flat Details Specs Bar */}
-                <div className="mt-3.5 py-2.5 px-2 bg-slate-50 border border-slate-200 rounded-xl grid grid-cols-3 gap-2 text-center text-xs">
-                  <div>
-                    <span className="text-slate-600 block text-[11px] font-bold">বেডরুম</span>
-                    <strong className="text-slate-950 font-black text-sm">{flat.bedrooms} টি</strong>
+                <div className="mt-4 p-2 bg-slate-50 border border-slate-200/80 rounded-2xl grid grid-cols-3 gap-2 text-center text-xs">
+                  <div className="bg-white py-1.5 px-1 rounded-xl border border-slate-200/60 shadow-2xs">
+                    <span className="text-slate-600 flex items-center justify-center gap-1 text-[11px] font-bold">
+                      <Bed className="w-3.5 h-3.5 text-indigo-600" /> বেডরুম
+                    </span>
+                    <strong className="text-slate-950 font-black text-sm block mt-0.5">{flat.bedrooms} টি</strong>
                   </div>
-                  <div>
-                    <span className="text-slate-600 block text-[11px] font-bold">বাথরুম</span>
-                    <strong className="text-slate-950 font-black text-sm">{flat.bathrooms} টি</strong>
+                  <div className="bg-white py-1.5 px-1 rounded-xl border border-slate-200/60 shadow-2xs">
+                    <span className="text-slate-600 flex items-center justify-center gap-1 text-[11px] font-bold">
+                      <Bath className="w-3.5 h-3.5 text-sky-600" /> বাথরুম
+                    </span>
+                    <strong className="text-slate-950 font-black text-sm block mt-0.5">{flat.bathrooms} টি</strong>
                   </div>
-                  <div>
-                    <span className="text-slate-600 block text-[11px] font-bold">বারান্দা</span>
-                    <strong className="text-slate-950 font-black text-sm">{flat.balconies} টি</strong>
+                  <div className="bg-white py-1.5 px-1 rounded-xl border border-slate-200/60 shadow-2xs">
+                    <span className="text-slate-600 flex items-center justify-center gap-1 text-[11px] font-bold">
+                      <DoorOpen className="w-3.5 h-3.5 text-emerald-600" /> বারান্দা
+                    </span>
+                    <strong className="text-slate-950 font-black text-sm block mt-0.5">{flat.balconies} টি</strong>
                   </div>
                 </div>
 
                 {/* Financial & Meter */}
-                <div className="mt-3.5 space-y-2 text-xs">
-                  <div className="flex justify-between items-center">
-                    <span className="text-slate-700 font-bold text-xs">মূল বাড়িভাড়া:</span>
+                <div className="mt-4 space-y-2 text-xs">
+                  {/* Highlighted Rent Banner */}
+                  <div className="flex justify-between items-center bg-emerald-50/90 border border-emerald-200/90 rounded-xl px-3 py-2 shadow-2xs">
+                    <span className="text-emerald-950 font-bold text-xs">মূল বাড়িভাড়া:</span>
                     <strong className="text-emerald-800 font-black text-base">
                       ৳ {flat.rent.toLocaleString()}
                     </strong>
                   </div>
-                  <div className="flex justify-between items-center text-xs">
+
+                  <div className="flex justify-between items-center px-1 text-xs">
                     <span className="text-slate-700 font-medium">গ্যাস + পানি + সার্ভিস:</span>
                     <span className="text-slate-950 font-bold">৳ {flat.gasBill + flat.waterBill + flat.serviceCharge}</span>
                   </div>
-                  <div className="flex justify-between items-center text-xs">
+
+                  <div className="flex justify-between items-center bg-slate-50 border border-slate-200/70 rounded-xl py-1.5 px-2.5 text-xs">
                     <span className="text-slate-700 font-medium flex items-center gap-1">
-                      <Zap className="w-3.5 h-3.5 text-amber-600" /> সাব-মিটার:
+                      <Zap className="w-3.5 h-3.5 text-amber-600 fill-amber-500" /> সাব-মিটার:
                     </span>
-                    <span className="font-mono text-slate-950 font-bold">{flat.meterNo} (রিডিং: {flat.lastMeterReading})</span>
+                    <span className="font-mono text-slate-950 font-bold text-[11px]">
+                      {flat.meterNo} <span className="text-slate-600 font-normal">(রিডিং: {flat.lastMeterReading})</span>
+                    </span>
                   </div>
                 </div>
 
                 {/* Tenant Info */}
-                <div className="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <div className="mt-4">
                   {flat.status === 'occupied' && tenant ? (
-                    <div>
+                    <div className="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200/90 text-xs space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-700 text-xs font-bold">বর্তমান ভাড়াটিয়া:</span>
-                        <span className="text-xs text-emerald-800 font-bold">{tenant.phone}</span>
+                        <span className="text-emerald-950 text-xs font-bold flex items-center gap-1">
+                          <User className="w-3.5 h-3.5 text-emerald-700" /> বর্তমান ভাড়াটিয়া:
+                        </span>
+                        <a
+                          href={`tel:${tenant.phone}`}
+                          className="text-xs text-emerald-800 hover:text-emerald-950 font-black flex items-center gap-1 bg-white px-2 py-0.5 rounded-md border border-emerald-200 shadow-2xs"
+                        >
+                          <Phone className="w-3 h-3" /> {tenant.phone}
+                        </a>
                       </div>
-                      <div className="font-black text-slate-950 text-sm mt-0.5">{tenant.name}</div>
-                      <div className="text-xs text-slate-700 font-medium mt-0.5">{tenant.occupation}</div>
+                      <div className="font-black text-slate-950 text-sm pt-0.5">{tenant.name}</div>
+                      <div className="text-xs text-slate-700 font-medium">{tenant.occupation}</div>
                     </div>
                   ) : (
-                    <div className="flex justify-between items-center text-amber-950 font-bold">
-                      <span>বর্তমানে কোনো ভাড়াটিয়া নেই</span>
+                    <div className="p-3 rounded-2xl bg-amber-50/70 border border-amber-200/90 flex justify-between items-center gap-2">
+                      <div className="flex items-center gap-1.5 text-amber-950 font-bold text-xs">
+                        <User className="w-4 h-4 text-amber-700" />
+                        <span>বর্তমানে কোনো ভাড়াটিয়া নেই</span>
+                      </div>
                       <Link
                         href={`/tenants/new?flatId=${flat.id}`}
-                        className="text-xs font-black text-emerald-800 hover:text-emerald-950 underline flex items-center gap-0.5"
+                        className="px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-black shadow-xs transition flex items-center gap-1 shrink-0 active:scale-95"
                       >
-                        ভাড়াটিয়া বসান
+                        <UserPlus className="w-3.5 h-3.5" />
+                        <span>ভাড়াটিয়া বসান</span>
                       </Link>
                     </div>
                   )}
@@ -230,7 +291,7 @@ export default function FlatsPage() {
               </div>
 
               {/* Card Footer Actions */}
-              <div className="mt-4 pt-3 border-t border-slate-200 flex justify-between items-center">
+              <div className="px-5 py-3 bg-slate-50/80 border-t border-slate-100 flex justify-between items-center">
                 <button
                   onClick={() => {
                     if (isManager) {
@@ -243,7 +304,7 @@ export default function FlatsPage() {
                   }}
                   title={isManager ? 'ম্যানেজার হিসেবে ফ্ল্যাট মোছার অনুমতি নেই' : 'ফ্ল্যাট মুছুন'}
                   className={`p-1.5 rounded-lg transition ${
-                    isManager ? 'text-slate-300 cursor-not-allowed' : 'text-slate-500 hover:text-red-600 hover:bg-red-50'
+                    isManager ? 'text-slate-300 cursor-not-allowed' : 'text-slate-400 hover:text-red-600 hover:bg-red-50'
                   }`}
                 >
                   <Trash2 className="w-4 h-4" />
@@ -252,8 +313,9 @@ export default function FlatsPage() {
                 {flat.status === 'vacant' && (
                   <Link
                     href={`/to-let?flatId=${flat.id}`}
-                    className="text-xs font-bold text-emerald-800 hover:text-emerald-950 hover:underline flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-950 border border-slate-200 hover:border-emerald-300 font-bold text-xs transition flex items-center gap-1.5 shadow-2xs"
                   >
+                    <Printer className="w-3.5 h-3.5 text-emerald-700" />
                     <span>টু-লেট পোস্টার তৈরি</span>
                   </Link>
                 )}
