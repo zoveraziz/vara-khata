@@ -161,9 +161,9 @@ export default function FlatsPage() {
                   : 'border-amber-200/80 hover:border-amber-400'
               }`}
             >
-              {/* Top Colored Accent Stripe (Reduced by 50% to a sleek 3px hairline) */}
+              {/* Top Colored Accent Stripe (Reduced by another 70% to an ultra-delicate 1px hairline) */}
               <div
-                className={`h-[3px] w-full bg-gradient-to-r ${
+                className={`h-[1px] w-full bg-gradient-to-r ${
                   flat.status === 'occupied'
                     ? 'from-emerald-500 to-teal-500'
                     : 'from-amber-400 to-amber-500'
