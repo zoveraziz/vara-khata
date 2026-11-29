@@ -470,7 +470,7 @@ export default function HomePage() {
 
                   <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed shadow-2xs">
                     <p className="font-bold text-slate-900">
-                      আসসালামু আলাইকুম মোঃ আব্দুল আজিজ ভাই,
+                      আসসালামু আলাইকুম মোঃ রফিকুল ইসলাম ভাই,
                     </p>
                     <p className="text-slate-700">
                       আপনার <strong className="text-slate-900">ফ্ল্যাট ১-এ (বাড়ি নং ১২, ধানমন্ডি)</strong> এর চলতি <strong className="text-slate-900">জুন ২০২৬</strong> মাসের ভাড়ার বিবরণী প্রস্তুত হয়েছে:
@@ -489,7 +489,7 @@ export default function HomePage() {
                         <span className="font-bold text-slate-900 whitespace-nowrap shrink-0 text-right">৳ ১,০৮০</span>
                       </div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-600">সার্ভিস চার্জ / দারোয়ান:</span>
+                        <span className="text-slate-600">বিল্ডিং সার্ভিস চার্জ:</span>
                         <span className="font-bold text-slate-900 whitespace-nowrap shrink-0 text-right">৳ ১,৫০০</span>
                       </div>
                       <div className="border-t border-slate-200 pt-1.5 flex items-center justify-between gap-2 text-sm font-bold">
@@ -543,7 +543,7 @@ export default function HomePage() {
                       <Bell className="w-4.5 h-4.5" />
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
-                      ০% বকেয়া ঝুঁকি
+                      সময়মতো ভাড়া আদায়
                     </h3>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
@@ -759,8 +759,8 @@ export default function HomePage() {
             {/* Motivational Value Box (Centered, Single-line Title & Clean Subtitle) */}
             {siteContent.pricing.valueBanner && (
               <div className="rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50/70 to-emerald-50 border border-emerald-200 p-6 sm:p-7 shadow-2xs space-y-2 text-center">
-                <div className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-emerald-800 text-white text-lg shadow-sm mx-auto mb-1">
-                  ☕
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-emerald-800 text-white shadow-sm mx-auto mb-1">
+                  <Building2 className="w-5 h-5 text-emerald-100" />
                 </div>
                 <h3 className="text-base sm:text-lg lg:text-xl font-black text-slate-900 tracking-tight leading-snug">
                   {siteContent.pricing.valueBanner.headline}
