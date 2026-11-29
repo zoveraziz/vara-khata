@@ -513,18 +513,18 @@ export default function HomePage() {
           </div>
 
           {/* 4 Key Pillar Value Props (৪টি বাস্তব সুবিধা ও সুরক্ষা বক্স — 'মাত্র ৩টি ধাপে শুরু করুন'-এর অনুরূপ ডিজাইন) */}
-          <div className="mt-12 sm:mt-14 max-w-6xl mx-auto pt-8 border-t border-slate-200">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4.5">
+          <div className="mt-12 sm:mt-14 max-w-7xl mx-auto pt-8 border-t border-slate-200">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-4 xl:gap-5">
               
               {/* Box 1: ১০০% নির্ভুল হিসাব */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-3.5 overflow-hidden">
+              <div className="relative rounded-2xl p-4 sm:p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-3.5 overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
-                  <div className="flex items-center gap-3 mb-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                  <div className="flex items-center gap-2 sm:gap-2.5 mb-2.5">
+                    <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-xs shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                       <Calculator className="w-4 h-4" />
                     </span>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+                    <h3 className="text-sm sm:text-[15px] lg:text-[14px] xl:text-base font-black text-slate-900 tracking-tight whitespace-nowrap">
                       ১০০% নির্ভুল হিসাব
                     </h3>
                   </div>
@@ -539,14 +539,14 @@ export default function HomePage() {
               </div>
 
               {/* Box 2: ০% বকেয়া ঝুঁকি */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-3.5 overflow-hidden">
+              <div className="relative rounded-2xl p-4 sm:p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-3.5 overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
-                  <div className="flex items-center gap-3 mb-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                  <div className="flex items-center gap-2 sm:gap-2.5 mb-2.5">
+                    <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-xs shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                       <Bell className="w-4 h-4" />
                     </span>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+                    <h3 className="text-sm sm:text-[15px] lg:text-[14px] xl:text-base font-black text-slate-900 tracking-tight whitespace-nowrap">
                       ০% বকেয়া ঝুঁকি
                     </h3>
                   </div>
@@ -561,14 +561,14 @@ export default function HomePage() {
               </div>
 
               {/* Box 3: ১ ক্লিকে পুলিশ ফরম */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-3.5 overflow-hidden">
+              <div className="relative rounded-2xl p-4 sm:p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-3.5 overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
-                  <div className="flex items-center gap-3 mb-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                  <div className="flex items-center gap-2 sm:gap-2.5 mb-2.5">
+                    <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-xs shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                       <ShieldCheck className="w-4 h-4" />
                     </span>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+                    <h3 className="text-sm sm:text-[15px] lg:text-[14px] xl:text-base font-black text-slate-900 tracking-tight whitespace-nowrap">
                       ১ ক্লিকে পুলিশ ফরম
                     </h3>
                   </div>
@@ -583,14 +583,14 @@ export default function HomePage() {
               </div>
 
               {/* Box 4: আজীবন ক্লাউড ব্যাকআপ */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-3.5 overflow-hidden">
+              <div className="relative rounded-2xl p-4 sm:p-5 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-3.5 overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
-                  <div className="flex items-center gap-3 mb-2.5">
-                    <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                  <div className="flex items-center gap-2 sm:gap-2.5 mb-2.5">
+                    <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-xs shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                       <Database className="w-4 h-4" />
                     </span>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
+                    <h3 className="text-sm sm:text-[15px] lg:text-[14px] xl:text-base font-black text-slate-900 tracking-tight whitespace-nowrap">
                       আজীবন ক্লাউড ব্যাকআপ
                     </h3>
                   </div>
