@@ -161,15 +161,6 @@ export default function FlatsPage() {
                   : 'border-amber-200/80 hover:border-amber-400'
               }`}
             >
-              {/* Top Colored Accent Stripe (Reduced by another 70% to an ultra-delicate 1px hairline) */}
-              <div
-                className={`h-[1px] w-full bg-gradient-to-r ${
-                  flat.status === 'occupied'
-                    ? 'from-emerald-500 to-teal-500'
-                    : 'from-amber-400 to-amber-500'
-                }`}
-              />
-
               <div className="p-5">
                 {/* Card Header: Flat Name, Floor & Status Badge */}
                 <div className="flex justify-between items-start gap-2">
