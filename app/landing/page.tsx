@@ -552,7 +552,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Box 3: পুলিশ ফরম */}
+              {/* Box 3: ১ ক্লিকে পুলিশ ফরম */}
               <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
@@ -561,7 +561,7 @@ export default function HomePage() {
                       <ShieldCheck className="w-4.5 h-4.5" />
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
-                      পুলিশ ফরম
+                      ১ ক্লিকে পুলিশ ফরম
                     </h3>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
@@ -570,7 +570,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Box 4: ক্লাউড ব্যাকআপ */}
+              {/* Box 4: আজীবন ক্লাউড ব্যাকআপ */}
               <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
@@ -579,7 +579,7 @@ export default function HomePage() {
                       <Database className="w-4.5 h-4.5" />
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
-                      ক্লাউড ব্যাকআপ
+                      আজীবন ক্লাউড ব্যাকআপ
                     </h3>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
@@ -623,10 +623,10 @@ export default function HomePage() {
                 <div>
                   {/* Step Number on the Left of Title in the same line */}
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                       {step.stepNumber}
                     </span>
-                    <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
+                    <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
                       {step.title}
                     </h3>
                   </div>
