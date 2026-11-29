@@ -155,18 +155,18 @@ export default function FlatsPage() {
           return (
             <div
               key={flat.id}
-              className={`relative bg-white rounded-3xl border transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md ${
+              className={`relative bg-white rounded-3xl border transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-2xs hover:shadow-sm ${
                 flat.status === 'occupied'
-                  ? 'border-emerald-200/90 hover:border-emerald-400'
-                  : 'border-amber-200/90 hover:border-amber-400'
+                  ? 'border-emerald-200/80 hover:border-emerald-400'
+                  : 'border-amber-200/80 hover:border-amber-400'
               }`}
             >
-              {/* Top Colored Accent Stripe based on status */}
+              {/* Top Colored Accent Stripe (Reduced by 50% to a sleek 3px hairline) */}
               <div
-                className={`h-1.5 w-full bg-gradient-to-r ${
+                className={`h-[3px] w-full bg-gradient-to-r ${
                   flat.status === 'occupied'
-                    ? 'from-emerald-500 via-teal-500 to-emerald-600'
-                    : 'from-amber-400 via-orange-400 to-amber-500'
+                    ? 'from-emerald-500 to-teal-500'
+                    : 'from-amber-400 to-amber-500'
                 }`}
               />
 
