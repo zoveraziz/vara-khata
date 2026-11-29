@@ -44,12 +44,39 @@ export const siteContent = {
     tableLink: 'সম্পূর্ণ ড্যাশবোর্ড দেখুন →',
   },
 
-  // ৪. সোশাল প্রুফ পরিসংখ্যান বার (Stats Bar)
+  // ৪. সোশাল প্রুফ ও মূল ভরসার স্তম্ভ (৪টি বক্স)
+  pillars: [
+    {
+      title: '১০০% নির্ভুল হিসাব',
+      description: 'খাতা-কলম বা ক্যালকুলেটর ছাড়াই ভাড়ার স্বয়ংক্রিয় যোগ-বিয়োগ ও মিটার বিল হিসাব।',
+      featureBadge: 'স্বয়ংক্রিয় খতিয়ান',
+      icon: 'calculator',
+    },
+    {
+      title: '০% বকেয়া ঝুঁকি',
+      description: 'প্রতি মাসের ১ থেকে ৫ তারিখে অটো এসএমএস ও হোয়াটসঅ্যাপে সম্মানজনক তাগাদা।',
+      featureBadge: 'অটো রিমাইন্ডার বার্তা',
+      icon: 'bell',
+    },
+    {
+      title: '১ ক্লিকে পুলিশ ফরম',
+      description: 'ডিএমপি ও বাংলাদেশ পুলিশের অফিশিয়াল ভাড়াটিয়া তথ্য ফরম সরাসরি প্রিন্ট ও PDF।',
+      featureBadge: 'অফিশিয়াল ফরম রেডি',
+      icon: 'shield',
+    },
+    {
+      title: 'আজীবন ক্লাউড ব্যাকআপ',
+      description: 'মোবাইল নষ্ট বা চুরি হলেও যেকোনো ডিভাইস থেকে লগইন করলেই সব ডেটা সুরক্ষিত।',
+      featureBadge: 'আজীবন নিরাপদ ডেটা',
+      icon: 'database',
+    },
+  ],
+
   stats: [
-    { value: '৩,৫০০+', label: 'নিবন্ধিত বাড়িওয়ালা', highlight: 'slate' },
-    { value: '৳ ৪.৫ কোটি+', label: 'ভাড়া আদায় সম্পন্ন', highlight: 'slate' },
-    { value: '৯৮.৫%', label: 'সময়মতো বিল আদায়', highlight: 'emerald' },
-    { value: '৪.৯ ★★★★★', label: 'ইউজার রিভিউ রেটিং', highlight: 'amber' },
+    { value: '১০০% নির্ভুল', label: 'স্বয়ংক্রিয় হিসাব', highlight: 'emerald' },
+    { value: '০% বকেয়া ঝুঁকি', label: 'অটো তাগাদা বার্তা', highlight: 'slate' },
+    { value: '১ ক্লিকে রেডি', label: 'পুলিশ ভাড়াটিয়া ফরম', highlight: 'slate' },
+    { value: '২৪/৭ ক্লাউড', label: 'আজীবন ডেটা ব্যাকআপ', highlight: 'amber' },
   ],
 
   // ৫. সহজ ও দ্রুত ৩টি ধাপ (How it Works)
