@@ -667,11 +667,11 @@ export default function HomePage() {
                   key={i}
                   className="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all space-y-3.5"
                 >
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-                    <span className="text-xs font-black text-slate-400">
-                      বিষয় ০{i + 1} • {card.topic}
+                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                    <span className="text-xs font-bold text-slate-700 tracking-wide">
+                      {card.topic}
                     </span>
-                    <span className="text-[10px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">
+                    <span className="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">
                       {card.tag}
                     </span>
                   </div>
