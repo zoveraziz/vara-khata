@@ -59,13 +59,13 @@ export const siteContent = {
       icon: 'bell',
     },
     {
-      title: '১ ক্লিকে পুলিশ ফরম',
+      title: 'পুলিশ ফরম',
       description: 'ডিএমপি ও বাংলাদেশ পুলিশের অফিশিয়াল ভাড়াটিয়া তথ্য ফরম সরাসরি প্রিন্ট ও PDF।',
       featureBadge: 'অফিশিয়াল ফরম রেডি',
       icon: 'shield',
     },
     {
-      title: 'আজীবন ক্লাউড ব্যাকআপ',
+      title: 'ক্লাউড ব্যাকআপ',
       description: 'মোবাইল নষ্ট বা চুরি হলেও যেকোনো ডিভাইস থেকে লগইন করলেই সব ডেটা সুরক্ষিত।',
       featureBadge: 'আজীবন নিরাপদ ডেটা',
       icon: 'database',
