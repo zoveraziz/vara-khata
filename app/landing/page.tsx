@@ -199,7 +199,7 @@ export default function HomePage() {
       </header>
 
       {/* 2. Hero Section (Eye-friendly, Calm & High Contrast Text) */}
-      <section className="relative pt-8 sm:pt-10 md:pt-10 pb-16 md:pb-24 overflow-hidden z-10">
+      <section className="relative pt-6 sm:pt-8 md:pt-7 pb-16 md:pb-24 overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Main Hero Split Grid: Left Content (7 cols), Right Visual (5 cols) */}
@@ -249,9 +249,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Unified Seamless Visual (100% Locked Proportions matching m1 on Mobile & Desktop) */}
-            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-2 md:pt-0">
-              <div className="relative w-full max-w-lg lg:max-w-none select-none flex justify-center md:justify-end">
+            {/* Right Column: Unified Seamless Visual (Enhanced presence and top alignment) */}
+            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-2 md:pt-0 md:-mt-6 lg:-mt-10 xl:-mt-12">
+              <div className="relative w-full max-w-lg lg:max-w-none md:scale-105 lg:scale-110 xl:scale-115 origin-top md:origin-top-right select-none flex justify-center md:justify-end">
                 <img
                   src="/hero-landlord-building-seamless.png"
                   alt="ভাড়া খাতা - আধুনিক প্রপার্টি ম্যানেজমেন্ট ও স্মার্ট বাড়িওয়ালা"
