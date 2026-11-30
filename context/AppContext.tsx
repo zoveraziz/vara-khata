@@ -719,7 +719,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (subscription.planId === 'free' && (properties.length >= 3 || flats.length >= 3)) {
         return {
           allowed: false,
-          reason: 'বেসিক প্ল্যানে সর্বোচ্চ ৩টি বাড়ি বা ইউনিট পরিচালনা করা যায়। ৪ নম্বর বাড়ি বা ফ্ল্যাট যোগ করতে অনুগ্রহ করে ‘প্রিমিয়াম প্ল্যান’ প্যাকেজটি নিন (Buy Package)।',
+          reason: 'বেসিক প্ল্যানে সর্বোচ্চ ৩টি বাড়ি বা ইউনিট পরিচালনা করা যায়। ৪ নম্বর বাড়ি বা ফ্ল্যাট যোগ করতে অনুগ্রহ করে ‘প্রিমিয়াম’ প্যাকেজটি নিন (Buy Package)।',
         };
       }
     }
@@ -731,13 +731,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (subscription.planId === 'free' && flats.length >= 3) {
         return {
           allowed: false,
-          reason: 'বেসিক প্ল্যানে সর্বোচ্চ ৩টি বাড়ি বা ফ্ল্যাট বিনামূল্যে পরিচালনা করা যায়। ৪ নম্বর ফ্ল্যাট যোগ করতে অনুগ্রহ করে ‘প্রিমিয়াম প্ল্যান’ প্যাকেজটি নিন (Buy Package)।',
+          reason: 'বেসিক প্ল্যানে সর্বোচ্চ ৩টি বাড়ি বা ফ্ল্যাট বিনামূল্যে পরিচালনা করা যায়। ৪ নম্বর ফ্ল্যাট যোগ করতে অনুগ্রহ করে ‘প্রিমিয়াম’ প্যাকেজটি নিন (Buy Package)।',
         };
       }
       if (subscription.planId === 'pro' && flats.length >= 15) {
         return {
           allowed: false,
-          reason: 'প্রিমিয়াম প্ল্যানে সর্বোচ্চ ১৫টি ফ্ল্যাট অন্তর্ভুক্ত। আরও বেশি ফ্ল্যাটের জন্য ‘এন্টারপ্রাইজ প্ল্যান’-এ আপগ্রেড করুন।',
+          reason: 'প্রিমিয়াম প্ল্যানে সর্বোচ্চ ১৫টি ফ্ল্যাট অন্তর্ভুক্ত। আরও বেশি ফ্ল্যাটের জন্য ‘এন্টারপ্রাইজ’ প্ল্যানে আপগ্রেড করুন।',
         };
       }
     }
@@ -749,7 +749,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (subscription.planId === 'free' && (tenants.length >= 3 || flats.length >= 3)) {
         return {
           allowed: false,
-          reason: 'বেসিক প্ল্যানে সর্বোচ্চ ৩টি ভাড়াটিয়ার খাতা পরিচালনা করা যায়। ৪ নম্বর বা নতুন ভাড়াটিয়া যোগ করতে অনুগ্রহ করে ‘প্রিমিয়াম প্ল্যান’ প্যাকেজটি নিন (Buy Package)।',
+          reason: 'বেসিক প্ল্যানে সর্বোচ্চ ৩টি ভাড়াটিয়ার খাতা পরিচালনা করা যায়। ৪ নম্বর বা নতুন ভাড়াটিয়া যোগ করতে অনুগ্রহ করে ‘প্রিমিয়াম’ প্যাকেজটি নিন (Buy Package)।',
         };
       }
     }

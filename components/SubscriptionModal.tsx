@@ -316,7 +316,7 @@ export default function SubscriptionModal() {
             >
               <h4 className="font-black text-sm text-slate-900">বেসিক প্ল্যান</h4>
               <p className="text-base font-black text-slate-900 mt-1">
-                ৳ ০ <span className="text-[10px] font-normal text-slate-500">/আজীবন ফ্রি</span>
+                ৳ ০ <span className="text-[10px] font-normal text-slate-500">/আজীবন</span>
               </p>
               <ul className="text-[11px] text-slate-600 mt-2 space-y-1">
                 <li className="flex items-center gap-1">✓ সর্বোচ্চ ৩টি ফ্ল্যাট</li>
