@@ -789,7 +789,7 @@ export default function HomePage() {
                 className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 relative transition-all ${
                   plan.isPopular
                     ? 'bg-white border-2 border-emerald-600 shadow-lg ring-4 ring-emerald-100/70 lg:-translate-y-2.5 z-10'
-                    : 'bg-white border border-slate-300 md:border-slate-200/90 hover:border-slate-300 shadow-sm md:shadow-xs hover:shadow-md'
+                    : 'bg-white border-2 border-slate-300 hover:border-slate-400 rounded-3xl shadow-sm hover:shadow-md'
                 }`}
               >
                 <div
@@ -840,7 +840,7 @@ export default function HomePage() {
                   className={`w-full py-3.5 rounded-xl font-bold text-center text-sm block transition-all ${
                     plan.isPopular
                       ? 'bg-emerald-800 hover:bg-emerald-900 text-white shadow-sm hover:shadow-md font-black'
-                      : 'bg-white hover:bg-emerald-50 text-emerald-900 border-2 border-slate-300 hover:border-emerald-700 shadow-2xs'
+                      : 'bg-slate-800 hover:bg-slate-900 text-white shadow-sm hover:shadow-md font-bold'
                   }`}
                 >
                   {plan.ctaText}
