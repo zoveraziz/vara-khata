@@ -309,7 +309,7 @@ export const siteContent = {
     plans: [
       {
         badgeTop: 'শুরু করার জন্য',
-        audience: 'ছোট বাড়ির জন্য',
+        audience: '১–৩টি ফ্ল্যাটের জন্য',
         name: 'ফ্রি প্ল্যান',
         price: '৳ ০',
         period: '/আজীবন ফ্রি',
@@ -327,7 +327,7 @@ export const siteContent = {
       },
       {
         badgeTop: 'সবচেয়ে জনপ্রিয়',
-        audience: 'মাঝারি বাড়ির জন্য',
+        audience: '৪–১৫টি ফ্ল্যাটের জন্য',
         name: 'প্রো বাড়িওয়ালা',
         price: '৳ ৩৯৯',
         period: '/প্রতি মাস',
@@ -345,9 +345,9 @@ export const siteContent = {
         isPopular: true,
       },
       {
-        badgeTop: 'বড় ভবন ও সমিতি',
-        audience: 'কমপ্লেক্স ও সমিতির জন্য',
-        name: 'অ্যাপার্টমেন্ট সমিতি',
+        badgeTop: 'বড় ভবন ও কমপ্লেক্স',
+        audience: '১৬+ ফ্ল্যাট ও কমপ্লেক্স',
+        name: 'বড় ভবন ও কমপ্লেক্স',
         price: '৳ ৯৯৯',
         period: '/প্রতি মাস',
         description:
@@ -360,7 +360,7 @@ export const siteContent = {
           'ব্যাংক স্টেটমেন্ট ও অডিট রিপোর্ট এক্সপোর্ট',
           'ডেডিকেটেড অ্যাকাউন্ট ম্যানেজার সহায়তা',
         ],
-        ctaText: 'সমিতি প্ল্যান নিন →',
+        ctaText: 'বড় ভবন প্ল্যান নিন →',
         isPopular: false,
       },
     ],
