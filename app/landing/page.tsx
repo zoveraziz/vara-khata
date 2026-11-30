@@ -175,7 +175,17 @@ export default function HomePage() {
               <span>{lang === 'bn' ? 'বাং | EN' : 'EN | বাং'}</span>
             </button>
 
-            {/* Tab 5: Login Button */}
+            {/* Tab 5: Live Demo Button */}
+            <Link
+              href="/dashboard"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-600/80 transition-all flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
+            >
+              <Sparkles className="w-4 h-4 text-emerald-700" />
+              <span>সরাসরি লাইভ ডেমো</span>
+            </Link>
+
+            {/* Tab 6: Login Button */}
             <Link
               href="/login"
               onClick={() => setMobileMenuOpen(false)}
@@ -287,29 +297,29 @@ export default function HomePage() {
             </div>
 
             {/* Showcase Stage Card (Clean Matte White, Neutral Subtle Border) */}
-            <div className="relative rounded-3xl bg-white border border-slate-200 shadow-md p-4 sm:p-7 overflow-hidden">
+            <div className="relative rounded-3xl bg-white border border-slate-300 md:border-slate-200 shadow-lg md:shadow-md p-4 sm:p-7 overflow-hidden">
               
               {/* VIEW 1: Landlord Dashboard Preview */}
               {heroView === 'dashboard' && (
                 <div className="space-y-5 animate-in fade-in duration-200">
                   {/* Top Stats Row (Single line twelve flats '১২টি') */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div className="p-3.5 rounded-2xl bg-white md:bg-slate-50 border border-slate-300 md:border-slate-200 shadow-sm md:shadow-none">
                       <span className="text-xs text-slate-700 block font-bold">চলতি মাসের আদায়</span>
                       <span className="text-lg sm:text-2xl font-black text-slate-900 block mt-1 whitespace-nowrap">৳ ১,৮৫,৪০০</span>
                       <span className="text-[11px] text-emerald-800 font-bold mt-0.5 inline-block whitespace-nowrap">↑ ৯৪% আদায় সম্পন্ন</span>
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div className="p-3.5 rounded-2xl bg-white md:bg-slate-50 border border-slate-300 md:border-slate-200 shadow-sm md:shadow-none">
                       <span className="text-xs text-slate-700 block font-bold">মোট বকেয়া</span>
                       <span className="text-lg sm:text-2xl font-black text-rose-700 block mt-1 whitespace-nowrap">৳ ১২,৫০০</span>
                       <span className="text-[11px] text-rose-700 font-bold mt-0.5 inline-block whitespace-nowrap">১টি ফ্ল্যাট বকেয়া</span>
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div className="p-3.5 rounded-2xl bg-white md:bg-slate-50 border border-slate-300 md:border-slate-200 shadow-sm md:shadow-none">
                       <span className="text-xs text-slate-700 block font-bold">মোট ফ্ল্যাট ও ইউনিট</span>
                       <span className="text-lg sm:text-2xl font-black text-slate-900 block mt-1 whitespace-nowrap">১২টি</span>
                       <span className="text-[11px] text-slate-700 font-bold mt-0.5 inline-block whitespace-nowrap">১০০% ভাড়াটিয়া যুক্ত</span>
                     </div>
-                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div className="p-3.5 rounded-2xl bg-white md:bg-slate-50 border border-slate-300 md:border-slate-200 shadow-sm md:shadow-none">
                       <span className="text-xs text-slate-700 block font-bold">অটো-রিমাইন্ডার</span>
                       <span className="text-lg sm:text-2xl font-black text-slate-900 block mt-1 whitespace-nowrap">সক্রিয়</span>
                       <span className="text-[11px] text-emerald-800 font-bold mt-0.5 inline-block whitespace-nowrap">১-৫ তারিখ স্বয়ংক্রিয়</span>
@@ -317,7 +327,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Dashboard Table Mockup */}
-                  <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-2xs">
+                  <div className="rounded-2xl bg-white border border-slate-300 md:border-slate-200 overflow-hidden shadow-md md:shadow-2xs">
                     <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
@@ -454,7 +464,7 @@ export default function HomePage() {
 
               {/* VIEW 2: Tenant WhatsApp Bill & Receipt */}
               {heroView === 'whatsapp' && (
-                <div className="max-w-md mx-auto bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4 animate-in fade-in duration-200">
+                <div className="max-w-md mx-auto bg-slate-50 rounded-2xl border border-slate-300 md:border-slate-200 p-4 sm:p-5 shadow-md md:shadow-sm space-y-4 animate-in fade-in duration-200">
                   <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-full bg-emerald-800 flex items-center justify-center font-bold text-white text-xs">
@@ -468,7 +478,7 @@ export default function HomePage() {
                     <span className="text-[10px] text-slate-500 font-medium">আজ সকাল ৯:৩০</span>
                   </div>
 
-                  <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed shadow-2xs">
+                  <div className="bg-white border border-slate-300 md:border-slate-200 rounded-2xl p-4 space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed shadow-sm md:shadow-2xs">
                     <p className="font-bold text-slate-900">
                       আসসালামু আলাইকুম মোঃ রফিকুল ইসলাম ভাই,
                     </p>

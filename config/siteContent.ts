@@ -328,7 +328,7 @@ export const siteContent = {
       {
         badgeTop: 'সবচেয়ে জনপ্রিয়',
         audience: '৪–১৫টি ফ্ল্যাটের জন্য',
-        name: 'প্রো বাড়িওয়ালা',
+        name: 'প্রো প্ল্যান',
         price: '৳ ৩৯৯',
         period: '/প্রতি মাস',
         description:
@@ -347,7 +347,7 @@ export const siteContent = {
       {
         badgeTop: 'বড় ভবনের জন্য',
         audience: '১৬+ ফ্ল্যাটের জন্য',
-        name: 'বড় ভবন',
+        name: 'মেগা প্ল্যান',
         price: '৳ ৯৯৯',
         period: '/প্রতি মাস',
         description:
@@ -360,7 +360,7 @@ export const siteContent = {
           'ব্যাংক স্টেটমেন্ট ও অডিট রিপোর্ট এক্সপোর্ট',
           'ডেডিকেটেড অ্যাকাউন্ট ম্যানেজার সহায়তা',
         ],
-        ctaText: 'বড় ভবন প্ল্যান নিন →',
+        ctaText: 'মেগা প্ল্যান শুরু করুন →',
         isPopular: false,
       },
     ],
