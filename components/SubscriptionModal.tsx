@@ -88,10 +88,10 @@ export default function SubscriptionModal() {
 
   const planNameBangla =
     selectedPlan === 'pro'
-      ? 'প্রো বাড়িওয়ালা (১৫টি ফ্ল্যাট)'
+      ? 'প্রিমিয়াম প্ল্যান (১৫টি ফ্ল্যাট)'
       : selectedPlan === 'samiti'
-      ? 'এপার্টমেন্ট সমিতি (আনলিমিটেড)'
-      : 'ফ্রি ট্রায়াল';
+      ? 'এন্টারপ্রাইজ প্ল্যান (আনলিমিটেড)'
+      : 'বেসিক প্ল্যান (৩টি ফ্ল্যাট)';
 
   const planPrice = selectedPlan === 'pro' ? 399 : selectedPlan === 'samiti' ? 999 : 0;
 
@@ -274,7 +274,7 @@ export default function SubscriptionModal() {
               <span className="absolute -top-2.5 right-3 bg-emerald-700 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase">
                 জনপ্রিয়
               </span>
-              <h4 className="font-black text-sm text-slate-900">প্রো বাড়িওয়ালা</h4>
+              <h4 className="font-black text-sm text-slate-900">প্রিমিয়াম প্ল্যান</h4>
               <p className="text-base font-black text-emerald-700 mt-1">
                 ৳ ৩৯৯ <span className="text-[10px] font-normal text-slate-500">/মাস</span>
               </p>
@@ -294,7 +294,7 @@ export default function SubscriptionModal() {
                   : 'border-slate-200 bg-white hover:border-slate-300'
               }`}
             >
-              <h4 className="font-black text-sm text-slate-900">এপার্টমেন্ট সমিতি</h4>
+              <h4 className="font-black text-sm text-slate-900">এন্টারপ্রাইজ প্ল্যান</h4>
               <p className="text-base font-black text-slate-900 mt-1">
                 ৳ ৯৯৯ <span className="text-[10px] font-normal text-slate-500">/মাস</span>
               </p>
@@ -314,9 +314,9 @@ export default function SubscriptionModal() {
                   : 'border-slate-200 bg-white hover:border-slate-300'
               }`}
             >
-              <h4 className="font-black text-sm text-slate-900">ফ্রি ট্রায়াল</h4>
+              <h4 className="font-black text-sm text-slate-900">বেসিক প্ল্যান</h4>
               <p className="text-base font-black text-slate-900 mt-1">
-                ৳ ০ <span className="text-[10px] font-normal text-slate-500">/আজীবন</span>
+                ৳ ০ <span className="text-[10px] font-normal text-slate-500">/আজীবন ফ্রি</span>
               </p>
               <ul className="text-[11px] text-slate-600 mt-2 space-y-1">
                 <li className="flex items-center gap-1">✓ সর্বোচ্চ ৩টি ফ্ল্যাট</li>
@@ -485,7 +485,7 @@ export default function SubscriptionModal() {
               }}
               className="flex-1 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-md transition"
             >
-              ফ্রি প্ল্যানে সেট করুন (সর্বোচ্চ ৩টি ফ্ল্যাট)
+              বেসিক প্ল্যানে সেট করুন (সর্বোচ্চ ৩টি ফ্ল্যাট)
             </button>
           </div>
         )}
