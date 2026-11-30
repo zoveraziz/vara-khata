@@ -345,9 +345,9 @@ export const siteContent = {
         isPopular: true,
       },
       {
-        badgeTop: 'বড় ভবন ও কমপ্লেক্স',
-        audience: '১৬+ ফ্ল্যাট ও কমপ্লেক্স',
-        name: 'বড় ভবন ও কমপ্লেক্স',
+        badgeTop: 'বড় ভবনের জন্য',
+        audience: '১৬+ ফ্ল্যাটের জন্য',
+        name: 'বড় ভবন',
         price: '৳ ৯৯৯',
         period: '/প্রতি মাস',
         description:
