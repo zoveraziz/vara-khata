@@ -166,10 +166,10 @@ export default function FlatsPage() {
           return (
             <div
               key={flat.id}
-              className={`relative bg-white rounded-3xl border transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-2xs hover:shadow-sm ${
+              className={`relative bg-white rounded-3xl border transition-all duration-200 flex flex-col justify-between overflow-hidden shadow-sm md:shadow-2xs hover:shadow-md ${
                 flat.status === 'occupied'
-                  ? 'border-emerald-200/80 hover:border-emerald-400'
-                  : 'border-amber-200/80 hover:border-amber-400'
+                  ? 'border-emerald-300 md:border-emerald-200/80 hover:border-emerald-400'
+                  : 'border-amber-300 md:border-amber-200/80 hover:border-amber-400'
               }`}
             >
               <div className="p-5">

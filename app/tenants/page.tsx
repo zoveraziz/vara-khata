@@ -107,7 +107,7 @@ export default function TenantsPage() {
             return (
               <div
                 key={tenant.id}
-                className="bg-white rounded-2xl border border-slate-300 p-5 shadow-xs hover:border-slate-400 hover:shadow-md transition flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-slate-300 p-5 shadow-md md:shadow-xs hover:border-slate-400 hover:shadow-md transition flex flex-col justify-between"
               >
                 <div>
                   {/* Flat Badge & Status */}

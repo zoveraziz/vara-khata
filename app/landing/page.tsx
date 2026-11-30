@@ -196,7 +196,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-4 items-center mb-10 md:mb-14">
             
             {/* Left Column: Headlines, Trust Marks & Action Buttons */}
-            <div className="md:col-span-7 relative z-20 space-y-4 sm:space-y-5 text-center md:text-left">
+            <div className="md:col-span-7 relative z-20 space-y-4 sm:space-y-5 text-center md:text-left md:pr-4 lg:pr-6">
               
               {/* Eyebrow Pill */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-bold shadow-2xs">
@@ -204,12 +204,12 @@ export default function HomePage() {
                 <span>{siteContent.hero.trustPill}</span>
               </div>
 
-              {/* Headline (Locked to exactly 2 lines on desktop, responsive & centered on mobile) */}
-              <h1 className="text-3xl sm:text-4xl md:text-[2.2rem] lg:text-[2.5rem] xl:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center md:text-left">
-                <span className="block md:whitespace-nowrap">
+              {/* Headline (Responsive & safe on translation, wraps cleanly without bleeding into visual) */}
+              <h1 className="text-3xl sm:text-4xl md:text-[2.1rem] lg:text-[2.4rem] xl:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center md:text-left break-words max-w-xl lg:max-w-2xl">
+                <span className="block">
                   {siteContent.hero.titleLine1}
                 </span>
-                <span className="block text-emerald-800 mt-1 sm:mt-1.5 md:whitespace-nowrap">
+                <span className="block text-emerald-800 mt-1 sm:mt-1.5">
                   {siteContent.hero.titleHighlight}
                 </span>
               </h1>
@@ -517,7 +517,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               
               {/* Box 1: ১০০% নির্ভুল হিসাব */}
-              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
@@ -535,7 +535,7 @@ export default function HomePage() {
               </div>
 
               {/* Box 2: ০% বকেয়া ঝুঁকি */}
-              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
@@ -553,7 +553,7 @@ export default function HomePage() {
               </div>
 
               {/* Box 3: ১ ক্লিকে পুলিশ ফরম */}
-              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
@@ -571,7 +571,7 @@ export default function HomePage() {
               </div>
 
               {/* Box 4: আজীবন ক্লাউড ব্যাকআপ */}
-              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div>
                   <div className="flex items-center gap-3 mb-2.5">
@@ -615,7 +615,7 @@ export default function HomePage() {
             {siteContent.howItWorks.steps.map((step, idx) => (
               <div
                 key={idx}
-                className="relative rounded-2xl p-6 bg-white border border-slate-200/90 shadow-xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-4 overflow-hidden"
+                className="relative rounded-2xl p-6 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-4 overflow-hidden"
               >
                 {/* Top Subtle Emerald Accent Line */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -779,7 +779,7 @@ export default function HomePage() {
                 className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 relative transition-all ${
                   plan.isPopular
                     ? 'bg-white border-2 border-emerald-600 shadow-lg ring-4 ring-emerald-100/70 lg:-translate-y-2.5 z-10'
-                    : 'bg-white border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-md'
+                    : 'bg-white border border-slate-300 md:border-slate-200/90 hover:border-slate-300 shadow-sm md:shadow-xs hover:shadow-md'
                 }`}
               >
                 <div

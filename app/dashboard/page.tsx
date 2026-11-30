@@ -27,6 +27,7 @@ import PaymentModal from '@/components/PaymentModal';
 import ReceiptModal from '@/components/ReceiptModal';
 import ElectricityModal from '@/components/ElectricityModal';
 import EditBillModal from '@/components/EditBillModal';
+import { toBn } from '@/lib/formatters';
 
 export default function DashboardPage() {
   const { currentUser } = useAuth();
@@ -165,7 +166,7 @@ export default function DashboardPage() {
       {/* KPI Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Collected */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-md md:shadow-sm hover:shadow-md transition">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">আদায়কৃত ভাড়া</span>
             <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
@@ -173,16 +174,16 @@ export default function DashboardPage() {
             </div>
           </div>
           <p className="text-2xl font-black text-slate-900 mt-2">
-            ৳ {totalCollected.toLocaleString()}
+            ৳ {toBn(totalCollected)}
           </p>
           <div className="mt-2 flex items-center gap-2 text-xs text-emerald-800 font-bold">
             <TrendingUp className="w-3.5 h-3.5" />
-            <span>সংগ্রহের হার: {collectionRate}%</span>
+            <span>সংগ্রহের হার: {toBn(collectionRate)}%</span>
           </div>
         </div>
 
         {/* Total Due */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-md md:shadow-sm hover:shadow-md transition">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">মোট বকেয়া</span>
             <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center">
@@ -190,7 +191,7 @@ export default function DashboardPage() {
             </div>
           </div>
           <p className="text-2xl font-black text-rose-600 mt-2">
-            ৳ {totalDue.toLocaleString()}
+            ৳ {toBn(totalDue)}
           </p>
           <p className="mt-2 text-xs text-slate-700 font-medium">
             পূর্বের বকেয়া সহ চলতি মাসের বাকি টাকা
@@ -198,7 +199,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Flats Occupancy */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-md md:shadow-sm hover:shadow-md transition">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">ফ্ল্যাট পরিসংখ্যান</span>
             <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center">
@@ -206,16 +207,16 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-2xl font-black text-slate-900">{occupiedCount}</span>
-            <span className="text-sm font-bold text-slate-700">/ {propertyFlats.length} টি ভাড়া হয়েছে</span>
+            <span className="text-2xl font-black text-slate-900">{toBn(occupiedCount)}</span>
+            <span className="text-sm font-bold text-slate-700">/ {toBn(propertyFlats.length)} টি ভাড়া হয়েছে</span>
           </div>
           <p className="mt-2 text-xs text-amber-800 font-bold">
-            {vacantCount} টি ফ্ল্যাট বর্তমানে খালি রয়েছে
+            {toBn(vacantCount)} টি ফ্ল্যাট বর্তমানে খালি রয়েছে
           </p>
         </div>
 
         {/* Total Invoiced */}
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-md md:shadow-sm hover:shadow-md transition">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">মোট ভাড়ার দাবি</span>
             <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center">
@@ -223,7 +224,7 @@ export default function DashboardPage() {
             </div>
           </div>
           <p className="text-2xl font-black text-slate-900 mt-2">
-            ৳ {totalBilled.toLocaleString()}
+            ৳ {toBn(totalBilled)}
           </p>
           <p className="mt-2 text-xs text-slate-700 font-medium">
             ভাড়া + বিদ্যুৎ + গ্যাস + ইউটিলিটি
