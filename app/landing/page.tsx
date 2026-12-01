@@ -250,7 +250,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Column: Part 1 — Clear Crisp Photo (Zero Left-Side Blur) + Sharp Floating Cards */}
-            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-4 md:pt-0 md:-mt-4 lg:-mt-6">
+            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-4 md:pt-0">
               <div className="relative w-full max-w-md lg:max-w-lg select-none">
                 {/* Main Crisp Photo Frame (No washed-out white fade on the left) */}
                 <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-white ring-1 ring-slate-200/90 bg-slate-100">
@@ -270,7 +270,7 @@ export default function HomePage() {
                 </div>
 
                 {/* Top-Left Floating Reminder Pill */}
-                <div className="absolute -top-3 -left-1 sm:-top-4 sm:-left-4 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-lg flex items-center gap-2.5 z-20">
+                <div className="absolute top-3 -left-1 sm:top-4 sm:-left-5 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-lg flex items-center gap-2.5 z-20">
                   <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
                     <Bell className="w-4 h-4" />
                   </div>
