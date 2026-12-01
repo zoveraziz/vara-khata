@@ -83,7 +83,7 @@ export default function PaymentsPage() {
 
   // Form State for Cash Handover Modal
   const [handoverAmount, setHandoverAmount] = useState<number>(0);
-  const [managerName, setManagerName] = useState<string>('আব্দুল করিম (ম্যানেজার)');
+  const [managerName, setManagerName] = useState<string>('');
   const [receivedBy, setReceivedBy] = useState<string>('বাড়িওয়ালা (মালিক)');
   const [handoverDate, setHandoverDate] = useState<string>('');
   const [handoverMethod, setHandoverMethod] = useState<'cash' | 'bank_deposit'>('cash');

@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { ensureFreshResetOnce } from '@/lib/initialData';
 
 export type UserRole = 'owner' | 'manager';
 
@@ -44,40 +45,25 @@ interface AuthContextType {
   logout: () => void;
 }
 
-const defaultDemoUser: UserAccount = {
-  id: 'user-demo-1',
-  name: 'হাজী মোঃ আব্দুল খালেক',
-  phone: '01711223344',
-  email: 'landlord@varakhata.com',
-  propertyName: 'আল-আকসা মঞ্জিল',
-  propertyAddress: 'বাড়ি #১২, রোড #০৫, ব্লক-ডি, মিরপুর-২, ঢাকা',
-  role: 'owner',
-  createdAt: '2026-01-01',
-};
-
-const defaultDemoManager: ManagerStaff = {
-  name: 'মোঃ কালাম হোসেন (ম্যানেজার)',
-  phone: '01811223344',
-  addedAt: '2026-02-01',
-};
-
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
-  const [users, setUsers] = useState<UserAccount[]>([defaultDemoUser]);
+  const [users, setUsers] = useState<UserAccount[]>([]);
   const [activeRole, setActiveRole] = useState<UserRole>('owner');
-  const [managerStaff, setManagerStaff] = useState<ManagerStaff | null>(defaultDemoManager);
+  const [managerStaff, setManagerStaff] = useState<ManagerStaff | null>(null);
 
   // Load auth state and role from LocalStorage on mount
   useEffect(() => {
     try {
+      ensureFreshResetOnce();
+
       const savedUsers = localStorage.getItem('vk_all_users');
       if (savedUsers) {
         setUsers(JSON.parse(savedUsers));
       } else {
-        localStorage.setItem('vk_all_users', JSON.stringify([defaultDemoUser]));
+        localStorage.setItem('vk_all_users', JSON.stringify([]));
       }
 
       const activeUser = localStorage.getItem('vk_auth_user');

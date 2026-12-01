@@ -26,8 +26,8 @@ function ToLetContent() {
 
   const [selectedFlatId, setSelectedFlatId] = useState(initialFlat?.id || '');
   const [targetTenant, setTargetTenant] = useState('ছোট ফ্যামিলি / চাকুরিজীবী');
-  const [rentAvailableFrom, setRentAvailableFrom] = useState('১লা ডিসেম্বর ২০২৬ হইতে');
-  const [contactPhone, setContactPhone] = useState('01711-223344');
+  const [rentAvailableFrom, setRentAvailableFrom] = useState('আগামী ১ তারিখ হইতে');
+  const [contactPhone, setContactPhone] = useState('');
   const [specialFeatures, setSpecialFeatures] = useState('২৪ ঘণ্টা পানি, লিফট ও জেনারেটর সুবিধা, আলো-বাতাসপূর্ণ মনোরম পরিবেশ');
   const [copied, setCopied] = useState(false);
 
@@ -41,7 +41,7 @@ function ToLetContent() {
     return (
       `🏠 ফ্ল্যাট ভাড়া দেওয়া হইবে (TO-LET) 🏠\n` +
       `------------------------------------------\n` +
-      `📍 অবস্থান: ${activeProperty?.name || 'আল-আকসা মঞ্জিল'}, ${activeProperty?.address || 'মিরপুর, ঢাকা'}\n` +
+      `📍 অবস্থান: ${activeProperty?.name || 'আমার ভবন'}, ${activeProperty?.address || 'ঠিকানা'}\n` +
       `📅 ভাড়া শুরু: ${rentAvailableFrom}\n` +
       `👥 যাদের জন্য: ${targetTenant}\n\n` +
       `✨ ফ্ল্যাটের বিবরণ:\n` +

@@ -10,6 +10,7 @@ import {
   initialPayments,
   initialReminderSettings,
   initialReminderLogs,
+  ensureFreshResetOnce,
 } from '@/lib/initialData';
 
 interface AppContextType {
@@ -149,7 +150,7 @@ function recalculateDues(billList: Bill[]): Bill[] {
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [properties, setProperties] = useState<Property[]>(initialProperties);
-  const [activePropertyId, setActivePropertyId] = useState<string>('prop-1');
+  const [activePropertyId, setActivePropertyIdState] = useState<string>('');
   const [flats, setFlats] = useState<Flat[]>(initialFlats);
   const [tenants, setTenants] = useState<Tenant[]>(initialTenants);
   const [bills, setBills] = useState<Bill[]>(recalculateDues(initialBills));
@@ -157,9 +158,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [reminderSettings, setReminderSettings] = useState<ReminderSettings>(initialReminderSettings);
   const [reminderLogs, setReminderLogs] = useState<ReminderLog[]>(initialReminderLogs);
 
+  const setActivePropertyId = (id: string) => {
+    setActivePropertyIdState(id);
+    try {
+      localStorage.setItem('vk_active_property_id', id);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   const defaultSubscription: Subscription = {
     planId: 'free',
-    planName: 'ফ্রি ট্রায়াল (৩টি ফ্ল্যাট পর্যন্ত)',
+    planName: 'বেসিক প্ল্যান (৩টি ফ্ল্যাট পর্যন্ত)',
     status: 'active',
     startDate: '2026-01-01T00:00:00.000Z',
     validUntil: '2099-12-31T23:59:59.000Z',
@@ -171,28 +181,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [showSubscriptionModal, setShowSubscriptionModal] = useState<boolean>(false);
   const [subscriptionModalReason, setSubscriptionModalReason] = useState<string>('');
 
-  const [subscriptionRequests, setSubscriptionRequests] = useState<SubscriptionRequest[]>([
-    {
-      id: 'req-sample-1',
-      userName: 'হাজী মোঃ আব্দুল খালেক',
-      userPhone: '01711223344',
-      propertyName: 'আল-আকসা মঞ্জিল',
-      planId: 'pro',
-      planName: 'প্রিমিয়াম প্ল্যান',
-      amount: 399,
-      method: 'bkash',
-      senderPhone: '01711223344',
-      trxId: '9M8A2B7K1X',
-      submittedAt: '2026-11-28 12:30 PM',
-      status: 'approved',
-    },
-  ]);
+  const [subscriptionRequests, setSubscriptionRequests] = useState<SubscriptionRequest[]>([]);
 
   // Sync with LocalStorage after mount
   useEffect(() => {
     try {
+      ensureFreshResetOnce();
+
       const savedProps = localStorage.getItem('vk_properties');
-      if (savedProps) setProperties(JSON.parse(savedProps));
+      const parsedProps: Property[] = savedProps ? JSON.parse(savedProps) : [];
+      setProperties(parsedProps);
+
+      const savedActivePropId = localStorage.getItem('vk_active_property_id');
+      if (savedActivePropId && parsedProps.some((p) => p.id === savedActivePropId)) {
+        setActivePropertyIdState(savedActivePropId);
+      } else if (parsedProps.length > 0) {
+        setActivePropertyIdState(parsedProps[0].id);
+        localStorage.setItem('vk_active_property_id', parsedProps[0].id);
+      } else {
+        setActivePropertyIdState('');
+      }
       
       const savedFlats = localStorage.getItem('vk_flats');
       if (savedFlats) setFlats(JSON.parse(savedFlats));
@@ -207,17 +215,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setBills(sanitized);
         localStorage.setItem('vk_bills_v2', JSON.stringify(sanitized));
       } else {
-        const sanitized = recalculateDues(initialBills);
-        localStorage.setItem('vk_bills_v2', JSON.stringify(sanitized));
-        setBills(sanitized);
+        localStorage.setItem('vk_bills_v2', JSON.stringify([]));
+        setBills([]);
       }
       
       const savedPayments = localStorage.getItem('vk_payments_v2');
       if (savedPayments) {
         setPayments(JSON.parse(savedPayments));
       } else {
-        localStorage.setItem('vk_payments_v2', JSON.stringify(initialPayments));
-        setPayments(initialPayments);
+        localStorage.setItem('vk_payments_v2', JSON.stringify([]));
+        setPayments([]);
       }
 
       const savedReminderSettings = localStorage.getItem('vk_reminder_settings');
@@ -261,15 +268,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const updated = [...properties, newProp];
     setProperties(updated);
     saveToStorage('vk_properties', updated);
-    if (!activePropertyId) setActivePropertyId(newProp.id);
+    setActivePropertyId(newProp.id);
   };
 
   const deleteProperty = (id: string) => {
     const updated = properties.filter((p) => p.id !== id);
     setProperties(updated);
     saveToStorage('vk_properties', updated);
-    if (activePropertyId === id && updated.length > 0) {
-      setActivePropertyId(updated[0].id);
+    if (activePropertyId === id) {
+      setActivePropertyId(updated.length > 0 ? updated[0].id : '');
     }
   };
 

@@ -53,8 +53,8 @@ export default function Navbar() {
   const [newPropFloors, setNewPropFloors] = useState('4');
 
   // Manager staff inputs
-  const [staffName, setStaffName] = useState(managerStaff?.name || 'মোঃ কালাম হোসেন (কেয়ারটেকার)');
-  const [staffPhone, setStaffPhone] = useState(managerStaff?.phone || '01811223344');
+  const [staffName, setStaffName] = useState(managerStaff?.name || '');
+  const [staffPhone, setStaffPhone] = useState(managerStaff?.phone || '');
   const [staffSavedMsg, setStaffSavedMsg] = useState(false);
 
   // Don't render App Navbar on public Landing Page or Login / Register
@@ -160,37 +160,48 @@ export default function Navbar() {
               <div className="flex items-center gap-2 sm:gap-3">
                 
                 {/* Property Dropdown (Visible on Tablet and Desktop, clean on mobile) */}
-                <div className="hidden sm:flex items-center bg-slate-50 border border-slate-200/90 rounded-xl px-2.5 sm:px-3 py-1.5 shadow-2xs">
-                  <span className="mr-1.5 text-sm">🏢</span>
-                  <select
-                    value={activePropertyId}
-                    onChange={(e) => {
-                      if (e.target.value === '__add_new__') {
-                        const check = canPerformAction('add_property');
-                        if (!check.allowed) {
-                          triggerSubscriptionPrompt(check.reason || 'নতুন বাড়ি যোগ করতে প্যাকেজ সক্রিয় করুন।');
+                {properties.length === 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowAddPropertyModal(true)}
+                    className="hidden sm:flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-xl px-3 py-1.5 text-xs font-bold shadow-2xs transition cursor-pointer"
+                  >
+                    <span>🏢</span>
+                    <span>+ নতুন বাড়ি যুক্ত করুন</span>
+                  </button>
+                ) : (
+                  <div className="hidden sm:flex items-center bg-slate-50 border border-slate-200/90 rounded-xl px-2.5 sm:px-3 py-1.5 shadow-2xs">
+                    <span className="mr-1.5 text-sm">🏢</span>
+                    <select
+                      value={activePropertyId}
+                      onChange={(e) => {
+                        if (e.target.value === '__add_new__') {
+                          const check = canPerformAction('add_property');
+                          if (!check.allowed) {
+                            triggerSubscriptionPrompt(check.reason || 'নতুন বাড়ি যোগ করতে প্যাকেজ সক্রিয় করুন।');
+                            return;
+                          }
+                          setShowAddPropertyModal(true);
                           return;
                         }
-                        setShowAddPropertyModal(true);
-                        return;
-                      }
-                      setActivePropertyId(e.target.value);
-                    }}
-                    className="bg-transparent text-slate-800 font-bold focus:outline-none cursor-pointer text-xs sm:text-sm max-w-[120px] sm:max-w-[180px] truncate"
-                  >
-                    {properties.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}
-                      </option>
-                    ))}
-                    {isOwner && (
-                      <option value="__add_new__">+ নতুন বাড়ি যুক্ত করুন</option>
-                    )}
-                  </select>
-                  <span className="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-bold ml-2 hidden lg:inline-block">
-                    {occupiedCount}/{propertyFlats.length} ভাড়া
-                  </span>
-                </div>
+                        setActivePropertyId(e.target.value);
+                      }}
+                      className="bg-transparent text-slate-800 font-bold focus:outline-none cursor-pointer text-xs sm:text-sm max-w-[120px] sm:max-w-[180px] truncate"
+                    >
+                      {properties.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                      {isOwner && (
+                        <option value="__add_new__">+ নতুন বাড়ি যুক্ত করুন</option>
+                      )}
+                    </select>
+                    <span className="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-bold ml-2 hidden lg:inline-block">
+                      {occupiedCount}/{propertyFlats.length} ভাড়া
+                    </span>
+                  </div>
+                )}
 
                 {/* Role Switcher Pill */}
                 {FEATURE_ROLES_ENABLED && (
@@ -263,7 +274,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-2 pl-2 border-l border-slate-300">
                   <div className="hidden sm:block text-right">
                     <p className="text-xs font-bold text-slate-950 leading-tight">
-                      {isManager && managerStaff ? managerStaff.name : (currentUser?.name || 'হাজী মোঃ আব্দুল খালেক')}
+                      {isManager && managerStaff ? managerStaff.name : (currentUser?.name || 'বাড়িওয়ালা')}
                     </p>
                     <p className={`text-[10px] font-bold ${isOwner ? 'text-amber-900' : 'text-blue-900'}`}>
                       {isOwner ? 'বাড়িওয়ালা (Owner)' : 'ম্যানেজার (Staff)'}
@@ -291,34 +302,46 @@ export default function Navbar() {
             <span>সক্রিয় বাড়ি:</span>
           </span>
           <div className="flex items-center gap-2">
-            <select
-              value={activePropertyId}
-              onChange={(e) => {
-                if (e.target.value === '__add_new__') {
-                  const check = canPerformAction('add_property');
-                  if (!check.allowed) {
-                    triggerSubscriptionPrompt(check.reason || 'নতুন বাড়ি যোগ করতে প্যাকেজ সক্রিয় করুন।');
-                    return;
-                  }
-                  setShowAddPropertyModal(true);
-                  return;
-                }
-                setActivePropertyId(e.target.value);
-              }}
-              className="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-bold text-slate-950 focus:outline-none max-w-[170px] truncate shadow-2xs"
-            >
-              {properties.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-              {isOwner && (
-                <option value="__add_new__">+ নতুন বাড়ি যুক্ত করুন</option>
-              )}
-            </select>
-            <span className="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-md font-bold shrink-0">
-              {occupiedCount}/{propertyFlats.length} ভাড়া
-            </span>
+            {properties.length === 0 ? (
+              <button
+                type="button"
+                onClick={() => setShowAddPropertyModal(true)}
+                className="bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl px-3 py-1 text-xs font-bold shadow-2xs transition cursor-pointer"
+              >
+                + নতুন বাড়ি যুক্ত করুন
+              </button>
+            ) : (
+              <>
+                <select
+                  value={activePropertyId}
+                  onChange={(e) => {
+                    if (e.target.value === '__add_new__') {
+                      const check = canPerformAction('add_property');
+                      if (!check.allowed) {
+                        triggerSubscriptionPrompt(check.reason || 'নতুন বাড়ি যোগ করতে প্যাকেজ সক্রিয় করুন।');
+                        return;
+                      }
+                      setShowAddPropertyModal(true);
+                      return;
+                    }
+                    setActivePropertyId(e.target.value);
+                  }}
+                  className="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-bold text-slate-950 focus:outline-none max-w-[170px] truncate shadow-2xs"
+                >
+                  {properties.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                  {isOwner && (
+                    <option value="__add_new__">+ নতুন বাড়ি যুক্ত করুন</option>
+                  )}
+                </select>
+                <span className="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-md font-bold shrink-0">
+                  {occupiedCount}/{propertyFlats.length} ভাড়া
+                </span>
+              </>
+            )}
           </div>
         </div>
 

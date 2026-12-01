@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { Bill, Tenant, Flat } from '@/types';
@@ -21,6 +21,7 @@ import {
   UserCheck,
   Bell,
   PenLine,
+  X,
 } from 'lucide-react';
 import Link from 'next/link';
 import PaymentModal from '@/components/PaymentModal';
@@ -38,6 +39,7 @@ export default function DashboardPage() {
     tenants,
     bills,
     payments,
+    addProperty,
     generateMonthlyBills,
     reminderSettings,
   } = useApp();
@@ -48,6 +50,37 @@ export default function DashboardPage() {
   const [selectedBillForEdit, setSelectedBillForEdit] = useState<Bill | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showQuickPropModal, setShowQuickPropModal] = useState(false);
+  const [quickPropName, setQuickPropName] = useState('');
+  const [quickPropAddress, setQuickPropAddress] = useState('');
+  const [quickPropFloors, setQuickPropFloors] = useState('4');
+
+  const [currentMonthLabel, setCurrentMonthLabel] = useState('চলতি মাস');
+
+  useEffect(() => {
+    const monthsBn = [
+      'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+      'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+    ];
+    const nowDate = new Date();
+    setCurrentMonthLabel(`${monthsBn[nowDate.getMonth()]} ${toBn(nowDate.getFullYear())}`);
+  }, []);
+
+  const handleQuickAddProperty = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!quickPropName.trim() || !quickPropAddress.trim()) return;
+    addProperty({
+      name: quickPropName.trim(),
+      address: quickPropAddress.trim(),
+      totalFloors: parseInt(quickPropFloors) || 1,
+    });
+    setQuickPropName('');
+    setQuickPropAddress('');
+    setQuickPropFloors('4');
+    setShowQuickPropModal(false);
+    setToastMessage('✓ আপনার নতুন বাড়ি সফলভাবে যুক্ত হয়েছে! এখন ফ্ল্যাট ও ভাড়াটিয়া যোগ করুন।');
+    setTimeout(() => setToastMessage(null), 4000);
+  };
 
   const activeProperty = properties.find((p) => p.id === activePropertyId);
   const propertyFlats = flats.filter((f) => f.propertyId === activePropertyId);
@@ -133,32 +166,46 @@ export default function DashboardPage() {
           <div>
             <div className="inline-flex items-center gap-2 bg-emerald-900/60 text-emerald-100 px-3 py-1 rounded-full text-xs font-semibold mb-2.5 border border-emerald-600/60 shadow-2xs">
               <Calendar className="w-3.5 h-3.5 text-emerald-200" />
-              <span>চলতি মাস: নভেম্বর ২০২৬</span>
+              <span>চলতি মাস: {currentMonthLabel}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white drop-shadow-2xs">
-              {activeProperty?.name}
+              {activeProperty ? activeProperty.name : 'ভাড়া খাতা — একদম ফ্রেশ ড্যাশবোর্ড'}
             </h1>
             <p className="text-emerald-50 text-xs sm:text-sm mt-1 max-w-xl font-medium leading-relaxed">
-              {activeProperty?.address} — খাতা-কলম ছাড়াই সব ফ্ল্যাটের ভাড়া ও বিলের স্বয়ংক্রিয় হিসাব।
+              {activeProperty
+                ? `${activeProperty.address} — খাতা-কলম ছাড়াই সব ফ্ল্যাটের ভাড়া ও বিলের স্বয়ংক্রিয় হিসাব।`
+                : 'শুরু করতে প্রথমে আপনার বাড়ি বা ভবন যুক্ত করুন, এরপর ফ্ল্যাট, ভাড়াটিয়া এবং মাসিক বিল এন্ট্রি দিন।'}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2.5">
-            <button
-              onClick={handleGenerateBills}
-              className="flex items-center gap-2 bg-white hover:bg-emerald-50 text-emerald-900 font-extrabold px-4 py-2.5 rounded-xl text-sm shadow-md transition active:scale-95"
-            >
-              <Receipt className="w-4 h-4 text-emerald-700" />
-              <span>এক ক্লিকে মাসের বিল জেনারেট</span>
-            </button>
+            {!activeProperty ? (
+              <button
+                onClick={() => setShowQuickPropModal(true)}
+                className="flex items-center gap-2 bg-white hover:bg-emerald-50 text-emerald-900 font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-md transition active:scale-95 cursor-pointer"
+              >
+                <Plus className="w-4 h-4 text-emerald-700" />
+                <span>আপনার প্রথম বাড়ি যুক্ত করুন</span>
+              </button>
+            ) : (
+              <>
+                <button
+                  onClick={handleGenerateBills}
+                  className="flex items-center gap-2 bg-white hover:bg-emerald-50 text-emerald-900 font-extrabold px-4 py-2.5 rounded-xl text-sm shadow-md transition active:scale-95"
+                >
+                  <Receipt className="w-4 h-4 text-emerald-700" />
+                  <span>এক ক্লিকে মাসের বিল জেনারেট</span>
+                </button>
 
-            <Link
-              href="/tenants/new"
-              className="flex items-center gap-1.5 bg-emerald-900/70 hover:bg-emerald-900 text-white font-bold px-3.5 py-2.5 rounded-xl text-sm border border-emerald-600/60 transition shadow-2xs"
-            >
-              <Plus className="w-4 h-4" />
-              <span>নতুন ভাড়াটিয়া</span>
-            </Link>
+                <Link
+                  href="/tenants/new"
+                  className="flex items-center gap-1.5 bg-emerald-900/70 hover:bg-emerald-900 text-white font-bold px-3.5 py-2.5 rounded-xl text-sm border border-emerald-600/60 transition shadow-2xs"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>নতুন ভাড়াটিয়া</span>
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>
@@ -252,8 +299,10 @@ export default function DashboardPage() {
               </span>
             </div>
             <p className="text-xs text-slate-600 mt-0.5">
-              {unpaidBillsCount > 0
-                ? `চলতি মাসে ${unpaidBillsCount} জন ভাড়াটিয়ার ভাড়া বকেয়া রয়েছে। ${reminderSettings.channel === 'both' ? 'SMS ও WhatsApp' : reminderSettings.channel === 'sms' ? 'Mobile SMS' : 'WhatsApp'} এর মাধ্যমে অটো নোটিফিকেশন যাবে।`
+              {propertyBills.length === 0
+                ? 'এখনো কোনো ভাড়ার বিল তৈরি হয়নি। বাড়ি, ফ্ল্যাট ও ভাড়াটিয়া যুক্ত করে বিল তৈরি করুন।'
+                : unpaidBillsCount > 0
+                ? `চলতি মাসে ${toBn(unpaidBillsCount)} জন ভাড়াটিয়ার ভাড়া বকেয়া রয়েছে। ${reminderSettings.channel === 'both' ? 'SMS ও WhatsApp' : reminderSettings.channel === 'sms' ? 'Mobile SMS' : 'WhatsApp'} এর মাধ্যমে অটো নোটিফিকেশন যাবে।`
                 : 'সকল ভাড়াটিয়ার চলতি মাসের ভাড়া পরিশোধ সম্পন্ন হয়েছে। কোনো মেসেজ পেন্ডিং নেই।'}
             </p>
           </div>
@@ -462,7 +511,12 @@ export default function DashboardPage() {
         </div>
 
         <div className="divide-y divide-slate-100 mt-2">
-          {payments.slice(0, 5).map((pay) => {
+          {payments.length === 0 ? (
+            <div className="py-8 text-center text-xs text-slate-500 font-semibold">
+              এখনো কোনো পেমেন্ট রেকর্ড নেই। ভাড়া আদায় হলে এখানে সাম্প্রতিক রসিদগুলো দেখাবে।
+            </div>
+          ) : (
+            payments.slice(0, 5).map((pay) => {
             const tenant = tenants.find((t) => t.id === pay.tenantId);
             const flat = flats.find((f) => f.id === pay.flatId);
             const methodDetails = (() => {
@@ -505,9 +559,87 @@ export default function DashboardPage() {
                 </div>
               </div>
             );
-          })}
+          })
+          )}
         </div>
       </div>
+
+      {/* Quick Add Property Modal (When Fresh / No Property Yet) */}
+      {showQuickPropModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 text-slate-900 border border-slate-200">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                <Building className="w-5 h-5 text-emerald-700" />
+                নতুন বাড়ি / ভবন যুক্ত করুন
+              </h3>
+              <button
+                onClick={() => setShowQuickPropModal(false)}
+                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleQuickAddProperty} className="mt-4 space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  বাড়ি বা ভবনের নাম <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="যেমন: শান্তি নিবাস / গ্রিন ভিলা"
+                  value={quickPropName}
+                  onChange={(e) => setQuickPropName(e.target.value)}
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  সম্পূর্ণ ঠিকানা <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="যেমন: বাড়ি #১০, রোড #৩, মিরপুর, ঢাকা"
+                  value={quickPropAddress}
+                  onChange={(e) => setQuickPropAddress(e.target.value)}
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">মোট তলা সংখ্যা</label>
+                <input
+                  type="number"
+                  min={1}
+                  value={quickPropFloors}
+                  onChange={(e) => setQuickPropFloors(e.target.value)}
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowQuickPropModal(false)}
+                  className="flex-1 py-2.5 border border-slate-300 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 transition"
+                >
+                  বাতিল
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-sm font-bold shadow transition"
+                >
+                  সংরক্ষণ করুন
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Modals */}
       {selectedBillForEdit && (

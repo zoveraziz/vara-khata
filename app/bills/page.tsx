@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { Bill } from '@/types';
 import {
@@ -41,13 +41,21 @@ export default function BillsPage() {
   const [selectedBillForElectricity, setSelectedBillForElectricity] = useState<Bill | null>(null);
   const [selectedBillForEdit, setSelectedBillForEdit] = useState<Bill | null>(null);
 
-  // Month Generator States
+  // Month Generator States (Set dynamically on client mount)
   const [showGenModal, setShowGenModal] = useState(false);
-  const [genMonth, setGenMonth] = useState('নভেম্বর ২০২৬');
-  const [genMonthNum, setGenMonthNum] = useState('11');
+  const [genMonthNum, setGenMonthNum] = useState('12');
   const [genYear, setGenYear] = useState('2026');
-  const [genDueDate, setGenDueDate] = useState('2026-11-10');
+  const [genDueDate, setGenDueDate] = useState('2026-12-10');
   const [genOnlyBaseRent, setGenOnlyBaseRent] = useState(false);
+
+  useEffect(() => {
+    const nowDate = new Date();
+    const mNum = String(nowDate.getMonth() + 1);
+    const yr = String(nowDate.getFullYear());
+    setGenMonthNum(mNum);
+    setGenYear(yr);
+    setGenDueDate(`${yr}-${mNum.padStart(2, '0')}-10`);
+  }, []);
 
   const activeProperty = properties.find((p) => p.id === activePropertyId);
   const propertyBills = bills.filter((b) => b.propertyId === activePropertyId);

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, Suspense } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
 import {
@@ -28,6 +28,12 @@ function NewTenantForm() {
 
   // Form states
   const [flatId, setFlatId] = useState(preSelectedFlatId || (propertyFlats[0]?.id || ''));
+
+  useEffect(() => {
+    if (!flatId && propertyFlats.length > 0) {
+      setFlatId(preSelectedFlatId || propertyFlats[0].id);
+    }
+  }, [propertyFlats, flatId, preSelectedFlatId]);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -122,11 +128,15 @@ function NewTenantForm() {
                 onChange={(e) => setFlatId(e.target.value)}
                 className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white font-medium"
               >
-                {propertyFlats.map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.name} ({f.status === 'vacant' ? 'খালি আছে' : 'বর্তমান ভাড়াটিয়া আছে'}) — ৳{f.rent}
-                  </option>
-                ))}
+                {propertyFlats.length === 0 ? (
+                  <option value="">কোনো ফ্ল্যাট নেই — আগে ফ্ল্যাট যুক্ত করুন</option>
+                ) : (
+                  propertyFlats.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.name} ({f.status === 'vacant' ? 'খালি আছে' : 'বর্তমান ভাড়াটিয়া আছে'}) — ৳{f.rent}
+                    </option>
+                  ))
+                )}
               </select>
             </div>
 

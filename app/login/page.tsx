@@ -43,9 +43,8 @@ export default function LoginPage() {
     }
   };
 
-  const handleDemoLogin = async () => {
+  const handleQuickDashboard = () => {
     setLoading(true);
-    await login('01711223344');
     router.push('/dashboard');
   };
 
@@ -117,16 +116,16 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Demo Login */}
+          {/* Quick Dashboard Access */}
           <div className="mt-6 pt-5 border-t border-slate-200 text-center">
             <span className="text-xs text-slate-400 block mb-3">— অথবা দ্রুত টেস্ট করতে —</span>
             <button
-              onClick={handleDemoLogin}
+              onClick={handleQuickDashboard}
               type="button"
               className="w-full py-2.5 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-900 border border-emerald-300 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2"
             >
               <Sparkles className="w-4 h-4 text-emerald-700" />
-              <span>ডেমো বাড়িওয়ালা অ্যাকাউন্ট দিয়ে ১ ক্লিকে প্রবেশ করুন</span>
+              <span>সরাসরি ড্যাশবোর্ডে প্রবেশ করুন</span>
             </button>
           </div>
 

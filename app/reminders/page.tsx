@@ -111,7 +111,7 @@ export default function RemindersPage() {
 ${activeProperty?.name || 'বাড়ি'} (${flatName})-এর ${month} মাসের ভাড়া ও ইউটিলিটি বিল বাবদ মোট ৳${amount.toLocaleString()} টাকা বকেয়া রয়েছে।
 অনুগ্রহ করে আগামী ${endDay} তারিখের মধ্যে ভাড়া পরিশোধ করার জন্য বিনীত অনুরোধ করা হলো।
 ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : ''}
-— বাড়িওয়ালা (${currentUser?.name || 'হাজী মোঃ আব্দুল খালেক'})`;
+— বাড়িওয়ালা (${currentUser?.name || 'বাড়ির মালিক'})`;
   };
 
   // WhatsApp 1-click URL

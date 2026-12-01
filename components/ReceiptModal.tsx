@@ -198,9 +198,9 @@ export default function ReceiptModal({
           {/* Header */}
           <div className="text-center pb-3 border-b-2 border-emerald-800">
             <h2 className="text-xl sm:text-2xl font-black text-emerald-950 tracking-tight">
-              {property?.name || 'আল-আকসা মঞ্জিল'}
+              {property?.name || 'ভাড়া খাতা'}
             </h2>
-            <p className="text-xs text-gray-600 mt-0.5">{property?.address || 'মিরপুর, ঢাকা'}</p>
+            <p className="text-xs text-gray-600 mt-0.5">{property?.address || ''}</p>
             <div className="inline-block bg-emerald-800 text-white font-bold text-[11px] px-3.5 py-0.5 rounded-full uppercase mt-2 tracking-wider">
               ভাড়া আদায়ের মানি রিসিট (Money Receipt)
             </div>

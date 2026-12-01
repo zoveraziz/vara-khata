@@ -104,12 +104,16 @@ export default function FlatsPage() {
             ফ্ল্যাট ও রুম ব্যবস্থাপনা
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            {activeProperty?.name} — প্রতিটি ইউনিটের ভাড়া, সাব-মিটার এবং ইউটিলিটি নির্ধারণ করুন।
+            {activeProperty ? `${activeProperty.name} — প্রতিটি ইউনিটের ভাড়া, সাব-মিটার এবং ইউটিলিটি নির্ধারণ করুন।` : 'প্রথমে উপরের "+ নতুন বাড়ি যুক্ত করুন" বাটন থেকে আপনার বাড়ি যুক্ত করুন, এরপর ফ্ল্যাট যোগ করুন।'}
           </p>
         </div>
 
         <button
           onClick={() => {
+            if (!activePropertyId) {
+              alert('প্রথমে উপরের "+ নতুন বাড়ি যুক্ত করুন" বাটনে ক্লিক করে একটি বাড়ি যুক্ত করুন।');
+              return;
+            }
             const check = canPerformAction('add_flat');
             if (!check.allowed) {
               triggerSubscriptionPrompt(check.reason || 'নতুন ফ্ল্যাট যোগ করতে প্যাকেজ সক্রিয় করুন।');
@@ -160,7 +164,18 @@ export default function FlatsPage() {
 
       {/* Flats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filteredFlats.map((flat) => {
+        {filteredFlats.length === 0 ? (
+          <div className="col-span-full py-16 text-center bg-white rounded-2xl border border-slate-200">
+            <Building2 className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+            <h3 className="text-base font-bold text-slate-700">কোনো ফ্ল্যাট বা ইউনিট পাওয়া যায়নি</h3>
+            <p className="text-xs text-slate-500 mt-1">
+              {activePropertyId
+                ? 'উপরের "নতুন ফ্ল্যাট যোগ করুন" বাটনে ক্লিক করে আপনার প্রথম ফ্ল্যাট যুক্ত করুন।'
+                : 'শুরু করতে প্রথমে উপরের "+ নতুন বাড়ি যুক্ত করুন" বাটনে ক্লিক করে আপনার বাড়ি যুক্ত করুন।'}
+            </p>
+          </div>
+        ) : (
+        filteredFlats.map((flat) => {
           const tenant = tenants.find((t) => t.id === flat.currentTenantId);
 
           return (
@@ -351,7 +366,8 @@ export default function FlatsPage() {
               </div>
             </div>
           );
-        })}
+        })
+        )}
       </div>
 
       {/* Add Flat Modal */}
