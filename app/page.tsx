@@ -249,15 +249,15 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Part 1 — Clear Crisp Photo (Zero Left-Side Blur) + Sharp Floating Cards */}
+            {/* Right Column: Part 1 — Clear Crisp Photo (Balanced Width, Zero Left-Side Blur) + Sharp Floating Cards */}
             <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-4 md:pt-0">
-              <div className="relative w-full max-w-md lg:max-w-lg select-none">
+              <div className="relative w-full max-w-sm sm:max-w-[420px] lg:max-w-[455px] select-none">
                 {/* Main Crisp Photo Frame (No washed-out white fade on the left) */}
                 <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-white ring-1 ring-slate-200/90 bg-slate-100">
                   <img
                     src="/hero-landlord-building.jpg"
                     alt="ভাড়া খাতা - আধুনিক প্রপার্টি ম্যানেজমেন্ট ও স্মার্ট বাড়িওয়ালা"
-                    className="w-full h-auto object-cover block"
+                    className="w-full aspect-[6/5] object-cover object-[72%_top] block"
                     width={1200}
                     height={896}
                   />
