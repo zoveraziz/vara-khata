@@ -262,8 +262,8 @@ export default function HomePage() {
                     height={896}
                   />
 
-                  {/* Bottom-Left Floating Dark Pill (Inside Photo Frame) */}
-                  <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 bg-slate-900/90 backdrop-blur-md text-white px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-lg border border-white/15">
+                  {/* Bottom-Left Floating Dark Pill (Lifted slightly on narrow mobile to avoid overlapping the bottom-right card) */}
+                  <div className="absolute bottom-14 left-3 sm:bottom-4 sm:left-4 bg-slate-900/90 backdrop-blur-md text-white px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-lg border border-white/15">
                     <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span>হোয়াটসঅ্যাপে রসিদ সেন্ড</span>
                   </div>
