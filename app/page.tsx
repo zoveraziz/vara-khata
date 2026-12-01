@@ -249,16 +249,61 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Unified Seamless Visual (Enhanced presence and top alignment) */}
-            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-2 md:pt-0 md:-mt-6 lg:-mt-10 xl:-mt-12">
-              <div className="relative w-full max-w-lg lg:max-w-none md:scale-105 lg:scale-110 xl:scale-115 origin-top md:origin-top-right select-none flex justify-center md:justify-end">
-                <img
-                  src="/hero-landlord-building-seamless.png"
-                  alt="ভাড়া খাতা - আধুনিক প্রপার্টি ম্যানেজমেন্ট ও স্মার্ট বাড়িওয়ালা"
-                  className="w-full h-auto object-contain rounded-2xl"
-                  width={1032}
-                  height={924}
-                />
+            {/* Right Column: Part 1 — Clear Crisp Photo (Zero Left-Side Blur) + Sharp Floating Cards */}
+            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-4 md:pt-0 md:-mt-4 lg:-mt-6">
+              <div className="relative w-full max-w-md lg:max-w-lg select-none">
+                {/* Main Crisp Photo Frame (No washed-out white fade on the left) */}
+                <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-white ring-1 ring-slate-200/90 bg-slate-100">
+                  <img
+                    src="/hero-landlord-building.jpg"
+                    alt="ভাড়া খাতা - আধুনিক প্রপার্টি ম্যানেজমেন্ট ও স্মার্ট বাড়িওয়ালা"
+                    className="w-full h-auto object-cover block"
+                    width={1200}
+                    height={896}
+                  />
+
+                  {/* Bottom-Left Floating Dark Pill (Inside Photo Frame) */}
+                  <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 bg-slate-900/90 backdrop-blur-md text-white px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-lg border border-white/15">
+                    <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>হোয়াটসঅ্যাপে রসিদ সেন্ড</span>
+                  </div>
+                </div>
+
+                {/* Top-Left Floating Reminder Pill */}
+                <div className="absolute -top-3 -left-1 sm:-top-4 sm:-left-4 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-lg flex items-center gap-2.5 z-20">
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+                    <Bell className="w-4 h-4" />
+                  </div>
+                  <div className="text-left leading-tight">
+                    <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-slate-600">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                      <span>৫ তারিখ • অটো রিমাইন্ডার</span>
+                    </div>
+                    <div className="text-xs sm:text-[13px] font-black text-slate-900 mt-0.5">
+                      ভাড়ার রসিদ রেডি ✓
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom-Right Floating Collection Card */}
+                <div className="absolute -bottom-4 -right-1 sm:-bottom-5 sm:-right-3 bg-white border border-slate-200/90 rounded-2xl px-3 py-2 sm:px-4 sm:py-2.5 shadow-xl flex items-center gap-2.5 z-20">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-800 text-white font-black text-base sm:text-lg flex items-center justify-center shadow-xs shrink-0">
+                    ৳
+                  </div>
+                  <div className="text-left leading-tight">
+                    <div className="text-[10px] sm:text-[11px] font-bold text-slate-500">
+                      মাসিক ভাড়া আদায়
+                    </div>
+                    <div className="flex items-center gap-1.5 mt-0.5">
+                      <span className="text-sm sm:text-base font-black text-slate-900 whitespace-nowrap">
+                        ৳ ১,৮৫,০০০
+                      </span>
+                      <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-[9px] sm:text-[10px] font-extrabold whitespace-nowrap">
+                        ১০০% পেইড
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
