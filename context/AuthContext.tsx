@@ -27,6 +27,10 @@ export interface UserAccount {
 interface AuthContextType {
   currentUser: UserAccount | null;
   isLoggedIn: boolean;
+  authReady: boolean;
+  isDemoMode: boolean;
+  enterDemoMode: () => void;
+  exitDemoMode: () => void;
   activeRole: UserRole;
   isOwner: boolean;
   isManager: boolean;
@@ -41,7 +45,7 @@ interface AuthContextType {
     password?: string;
     propertyName: string;
     propertyAddress: string;
-  }) => Promise<{ success: boolean; message: string }>;
+  }) => Promise<{ success: boolean; message: string; user?: UserAccount }>;
   logout: () => void;
 }
 
@@ -51,10 +55,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
   const [users, setUsers] = useState<UserAccount[]>([]);
+  const [authReady, setAuthReady] = useState<boolean>(false);
+  const [isDemoMode, setIsDemoMode] = useState<boolean>(false);
   const [activeRole, setActiveRole] = useState<UserRole>('owner');
   const [managerStaff, setManagerStaff] = useState<ManagerStaff | null>(null);
 
-  // Load auth state and role from LocalStorage on mount
+  // Load auth state, demo mode, and role on mount
   useEffect(() => {
     try {
       ensureFreshResetOnce();
@@ -71,6 +77,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setCurrentUser(JSON.parse(activeUser));
       }
 
+      const demoFlag = sessionStorage.getItem('vk_demo_mode') === 'true';
+      const urlHasDemo =
+        typeof window !== 'undefined' &&
+        new URLSearchParams(window.location.search).get('demo') === 'true';
+
+      if (urlHasDemo) {
+        sessionStorage.setItem('vk_demo_mode', 'true');
+        setIsDemoMode(true);
+      } else if (demoFlag && !activeUser) {
+        setIsDemoMode(true);
+      }
+
       const savedRole = localStorage.getItem('vk_active_role') as UserRole;
       if (savedRole === 'owner' || savedRole === 'manager') {
         setActiveRole(savedRole);
@@ -82,8 +100,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     } catch (e) {
       console.warn('Auth storage error', e);
+    } finally {
+      setAuthReady(true);
     }
   }, []);
+
+  const enterDemoMode = () => {
+    try {
+      sessionStorage.setItem('vk_demo_mode', 'true');
+    } catch (e) {
+      console.warn(e);
+    }
+    setIsDemoMode(true);
+  };
+
+  const exitDemoMode = () => {
+    try {
+      sessionStorage.removeItem('vk_demo_mode');
+      // Clear temporary demo sandbox session entries so next demo starts crisp
+      Object.keys(sessionStorage).forEach((k) => {
+        if (k.startsWith('vk_demo_')) sessionStorage.removeItem(k);
+      });
+    } catch (e) {
+      console.warn(e);
+    }
+    setIsDemoMode(false);
+  };
 
   const switchRole = (role: UserRole) => {
     setActiveRole(role);
@@ -109,14 +151,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (phoneOrEmail: string, password?: string) => {
     const cleanContact = phoneOrEmail.trim().toLowerCase();
-    const foundUser = users.find(
+    // Read latest users list from localStorage in case another tab registered
+    let latestUsers = users;
+    try {
+      const saved = localStorage.getItem('vk_all_users');
+      if (saved) latestUsers = JSON.parse(saved);
+    } catch {}
+
+    const foundUser = latestUsers.find(
       (u) =>
         u.phone.replace(/[^0-9]/g, '') === cleanContact.replace(/[^0-9]/g, '') ||
         (u.email && u.email.toLowerCase() === cleanContact)
     );
 
     if (foundUser) {
+      if (foundUser.password && password && foundUser.password !== password) {
+        return { success: false, message: 'পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে আবার চেষ্টা করুন।' };
+      }
+      exitDemoMode();
       setCurrentUser(foundUser);
+      setUsers(latestUsers);
       localStorage.setItem('vk_auth_user', JSON.stringify(foundUser));
       return { success: true, message: 'লগইন সফল হয়েছে!' };
     } else {
@@ -133,7 +187,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     propertyAddress: string;
   }) => {
     const cleanPhone = params.phone.trim();
-    const existing = users.find((u) => u.phone === cleanPhone);
+    let latestUsers = users;
+    try {
+      const saved = localStorage.getItem('vk_all_users');
+      if (saved) latestUsers = JSON.parse(saved);
+    } catch {}
+
+    const existing = latestUsers.find(
+      (u) => u.phone.replace(/[^0-9]/g, '') === cleanPhone.replace(/[^0-9]/g, '')
+    );
 
     if (existing) {
       return { success: false, message: 'এই মোবাইল নম্বর দিয়ে আগেই একটি অ্যাকাউন্ট খোলা আছে। দয়া করে লগইন করুন।' };
@@ -144,26 +206,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       name: params.name.trim(),
       phone: cleanPhone,
       email: params.email?.trim() || undefined,
-      password: params.password,
+      password: params.password?.trim() || undefined,
       propertyName: params.propertyName.trim(),
       propertyAddress: params.propertyAddress.trim() || 'ঢাকা, বাংলাদেশ',
       role: 'owner',
       createdAt: new Date().toISOString().split('T')[0],
     };
 
-    const updatedUsers = [...users, newUser];
+    const updatedUsers = [...latestUsers, newUser];
+    exitDemoMode();
     setUsers(updatedUsers);
     setCurrentUser(newUser);
 
     localStorage.setItem('vk_all_users', JSON.stringify(updatedUsers));
     localStorage.setItem('vk_auth_user', JSON.stringify(newUser));
 
-    return { success: true, message: 'অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।' };
+    return { success: true, message: 'অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে।', user: newUser };
   };
 
   const logout = () => {
+    exitDemoMode();
     setCurrentUser(null);
-    localStorage.removeItem('vk_auth_user');
+    try {
+      localStorage.removeItem('vk_auth_user');
+    } catch {}
     router.push('/');
   };
 
@@ -172,6 +238,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       value={{
         currentUser,
         isLoggedIn: !!currentUser,
+        authReady,
+        isDemoMode,
+        enterDemoMode,
+        exitDemoMode,
         activeRole,
         isOwner: activeRole === 'owner',
         isManager: activeRole === 'manager',

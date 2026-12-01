@@ -177,7 +177,7 @@ export default function HomePage() {
 
             {/* Tab 5: Live Demo Button */}
             <Link
-              href="/dashboard"
+              href="/dashboard?demo=true"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-600/80 transition-all flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
             >
@@ -240,7 +240,7 @@ export default function HomePage() {
                 </Link>
 
                 <Link
-                  href="/dashboard"
+                  href="/dashboard?demo=true"
                   className="w-full sm:w-auto px-4 sm:px-5 md:px-4 lg:px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm md:text-sm lg:text-base text-emerald-950 bg-emerald-50/90 hover:bg-emerald-100/90 border-2 border-emerald-600/80 shadow-xs hover:border-emerald-700 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700" />
@@ -378,7 +378,7 @@ export default function HomePage() {
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
                         <span className="text-xs font-black text-slate-900">{siteContent.hero.tableTitle}</span>
                       </div>
-                      <Link href="/dashboard" className="text-xs font-bold text-emerald-800 hover:underline">
+                      <Link href="/dashboard?demo=true" className="text-xs font-bold text-emerald-800 hover:underline">
                         {siteContent.hero.tableLink}
                       </Link>
                     </div>
@@ -971,7 +971,7 @@ export default function HomePage() {
                 <ArrowRight className="w-4 h-4 text-emerald-800" />
               </Link>
               <Link
-                href="/dashboard"
+                href="/dashboard?demo=true"
                 className="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-emerald-900/60 hover:bg-emerald-900 text-white border border-emerald-400/40 transition-all flex items-center justify-center gap-2"
               >
                 <Sparkles className="w-4 h-4 text-emerald-300" />

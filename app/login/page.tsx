@@ -17,7 +17,7 @@ import {
 
 export default function LoginPage() {
   const router = useRouter();
-  const { login } = useAuth();
+  const { login, enterDemoMode } = useAuth();
   const [contact, setContact] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -43,9 +43,10 @@ export default function LoginPage() {
     }
   };
 
-  const handleQuickDashboard = () => {
+  const handleQuickDemo = () => {
     setLoading(true);
-    router.push('/dashboard');
+    enterDemoMode();
+    router.push('/dashboard?demo=true');
   };
 
   return (
@@ -116,16 +117,16 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Dashboard Access */}
+          {/* Quick Demo Sandbox Access */}
           <div className="mt-6 pt-5 border-t border-slate-200 text-center">
-            <span className="text-xs text-slate-400 block mb-3">— অথবা দ্রুত টেস্ট করতে —</span>
+            <span className="text-xs text-slate-400 block mb-3">— অথবা সাইন-আপ ছাড়াই ফিচার দেখতে —</span>
             <button
-              onClick={handleQuickDashboard}
+              onClick={handleQuickDemo}
               type="button"
-              className="w-full py-2.5 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-900 border border-emerald-300 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2"
+              className="w-full py-2.5 bg-emerald-50 hover:bg-emerald-100/80 text-emerald-900 border border-emerald-300 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 text-emerald-700" />
-              <span>সরাসরি ড্যাশবোর্ডে প্রবেশ করুন</span>
+              <span>সাজানো লাইভ ডেমো ঘুরে দেখুন</span>
             </button>
           </div>
 

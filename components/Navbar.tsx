@@ -35,6 +35,7 @@ export default function Navbar() {
     currentUser,
     logout,
     isLoggedIn,
+    isDemoMode,
     activeRole,
     isOwner,
     isManager,
@@ -274,10 +275,14 @@ export default function Navbar() {
                 <div className="flex items-center gap-2 pl-2 border-l border-slate-300">
                   <div className="hidden sm:block text-right">
                     <p className="text-xs font-bold text-slate-950 leading-tight">
-                      {isManager && managerStaff ? managerStaff.name : (currentUser?.name || 'বাড়িওয়ালা')}
+                      {isDemoMode
+                        ? 'ডেমো অ্যাকাউন্ট'
+                        : isManager && managerStaff
+                        ? managerStaff.name
+                        : currentUser?.name || 'বাড়িওয়ালা'}
                     </p>
-                    <p className={`text-[10px] font-bold ${isOwner ? 'text-amber-900' : 'text-blue-900'}`}>
-                      {isOwner ? 'বাড়িওয়ালা (Owner)' : 'ম্যানেজার (Staff)'}
+                    <p className={`text-[10px] font-bold ${isDemoMode ? 'text-emerald-800' : isOwner ? 'text-amber-900' : 'text-blue-900'}`}>
+                      {isDemoMode ? 'লাইভ ডেমো (Sandbox)' : isOwner ? 'বাড়িওয়ালা (Owner)' : 'ম্যানেজার (Staff)'}
                     </p>
                   </div>
                   <button

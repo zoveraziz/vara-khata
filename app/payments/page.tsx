@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
+import { useAuth } from '@/context/AuthContext';
 import { PaymentRecord, Bill, CashHandoverRecord } from '@/types';
 import { initialHandovers } from '@/lib/initialData';
 import {
@@ -70,6 +71,7 @@ function numberToBanglaWords(num: number): string {
 
 export default function PaymentsPage() {
   const { properties, activePropertyId, flats, tenants, bills, payments } = useApp();
+  const { currentUser, isDemoMode } = useAuth();
   const [selectedBillForReceipt, setSelectedBillForReceipt] = useState<Bill | null>(null);
   const [selectedPayment, setSelectedPayment] = useState<PaymentRecord | null>(null);
   const [methodFilter, setMethodFilter] = useState<string>('all');
@@ -89,30 +91,32 @@ export default function PaymentsPage() {
   const [handoverMethod, setHandoverMethod] = useState<'cash' | 'bank_deposit'>('cash');
   const [handoverNote, setHandoverNote] = useState<string>('ভাড়ার নগদ ক্যাশ হস্তান্তর ও হিসাব ক্লোজ');
 
-  // Sync handovers with LocalStorage
+  // Sync handovers with isolated storage (Demo -> sessionStorage, Real User -> per-user localStorage)
   useEffect(() => {
     setHandoverDate(new Date().toISOString().split('T')[0]);
     try {
-      const saved = localStorage.getItem('vk_cash_handovers');
-      if (saved) {
-        const parsed: CashHandoverRecord[] = JSON.parse(saved);
-        // Clean out any past dummy mock record so user starts at ৳ 0 received
-        const cleaned = parsed.filter((h) => h.id !== 'ho-1');
-        setHandovers(cleaned);
-        localStorage.setItem('vk_cash_handovers', JSON.stringify(cleaned));
+      if (isDemoMode) {
+        const saved = sessionStorage.getItem('vk_demo_cash_handovers');
+        setHandovers(saved ? JSON.parse(saved) : []);
+      } else if (currentUser) {
+        const saved = localStorage.getItem(`vk_u_${currentUser.id}_cash_handovers`);
+        setHandovers(saved ? JSON.parse(saved) : []);
       } else {
         setHandovers([]);
-        localStorage.setItem('vk_cash_handovers', JSON.stringify([]));
       }
     } catch {
       setHandovers([]);
     }
-  }, []);
+  }, [isDemoMode, currentUser?.id]);
 
   const saveHandovers = (newHandovers: CashHandoverRecord[]) => {
     setHandovers(newHandovers);
     try {
-      localStorage.setItem('vk_cash_handovers', JSON.stringify(newHandovers));
+      if (isDemoMode) {
+        sessionStorage.setItem('vk_demo_cash_handovers', JSON.stringify(newHandovers));
+      } else if (currentUser) {
+        localStorage.setItem(`vk_u_${currentUser.id}_cash_handovers`, JSON.stringify(newHandovers));
+      }
     } catch (e) {
       console.error(e);
     }

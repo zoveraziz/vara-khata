@@ -1,16 +1,19 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import Navbar from './Navbar';
 import SubscriptionModal from './SubscriptionModal';
 import { useApp } from '@/context/AppContext';
-import { AlertTriangle } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+import { AlertTriangle, Sparkles, ArrowRight } from 'lucide-react';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { subscription, triggerSubscriptionPrompt } = useApp();
+  const { isLoggedIn, isDemoMode, authReady, enterDemoMode, exitDemoMode } = useAuth();
 
   const isPublicPage =
     pathname === '/' ||
@@ -20,16 +23,80 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname === '/receipt' ||
     pathname === '/admin';
 
+  // Handle ?demo=true query param & protect real app routes from unauthenticated access
+  useEffect(() => {
+    if (isPublicPage || !authReady) return;
+
+    const urlHasDemo =
+      typeof window !== 'undefined' &&
+      new URLSearchParams(window.location.search).get('demo') === 'true';
+
+    if (urlHasDemo) {
+      if (!isDemoMode) enterDemoMode();
+      return;
+    }
+
+    if (!isLoggedIn && !isDemoMode) {
+      router.replace('/login');
+    }
+  }, [isPublicPage, authReady, isLoggedIn, isDemoMode, router, enterDemoMode]);
+
   if (isPublicPage) {
     return <main className="flex-1 w-full">{children}</main>;
+  }
+
+  // Wait until auth state is ready or while redirecting unauthenticated visitor to /login
+  const urlHasDemoNow =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('demo') === 'true';
+
+  if (!authReady || (!isLoggedIn && !isDemoMode && !urlHasDemoNow)) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 p-6 text-center space-y-3">
+        <div className="w-10 h-10 rounded-full border-4 border-emerald-200 border-t-emerald-700 animate-spin" />
+        <p className="text-sm font-bold text-slate-700">আপনার অ্যাকাউন্ট যাচাই করা হচ্ছে...</p>
+      </div>
+    );
   }
 
   const isExpired = subscription.status === 'expired';
 
   return (
     <>
+      {/* Live Demo Mode Top Strip (Clearly separates sandbox demo from real user accounts) */}
+      {isDemoMode && (
+        <div className="bg-slate-900 text-white text-xs font-semibold py-2.5 px-4 print:hidden shadow-sm border-b border-emerald-500/30">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div className="flex items-center justify-center sm:justify-start gap-2">
+              <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>
+                <strong className="text-emerald-300 font-extrabold">লাইভ ডেমো মোড:</strong>{' '}
+                এখানে সাজানো নমুনা ডেটা দিয়ে সব ফিচার টেস্ট করতে পারেন। নিজের বাড়ির আসল হিসাব রাখতে ফ্রি অ্যাকাউন্ট খুলুন।
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/register"
+                onClick={() => exitDemoMode()}
+                className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-full text-[11px] font-black transition shadow-xs"
+              >
+                <span>ফ্রি অ্যাকাউন্ট খুলুন</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/login"
+                onClick={() => exitDemoMode()}
+                className="inline-flex items-center bg-white/10 hover:bg-white/20 text-slate-100 border border-white/20 px-3 py-1 rounded-full text-[11px] font-bold transition"
+              >
+                লগইন
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Expired Subscription Alert Banner */}
-      {isExpired && subscription.planId !== 'free' && (
+      {!isDemoMode && isExpired && subscription.planId !== 'free' && (
         <div className="bg-rose-600 text-white text-xs font-bold py-2.5 px-4 text-center flex items-center justify-center gap-2 print:hidden shadow-sm">
           <AlertTriangle className="w-4 h-4 animate-bounce shrink-0" />
           <span>
@@ -49,7 +116,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Pending Approval Banner */}
-      {subscription.status === 'pending' && (
+      {!isDemoMode && subscription.status === 'pending' && (
         <div className="bg-amber-500 text-slate-950 text-xs font-bold py-2.5 px-4 text-center flex items-center justify-center gap-2 print:hidden shadow-sm">
           <span>
             ⏳ আপনার {subscription.planName} প্যাকেজের পেমেন্ট যাচাই প্রক্রিয়াধীন (In Processing) রয়েছে। অ্যাডমিন অনুমোদন হওয়ামাত্রই ফিচার সচল হবে—

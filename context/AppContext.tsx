@@ -12,6 +12,17 @@ import {
   initialReminderLogs,
   ensureFreshResetOnce,
 } from '@/lib/initialData';
+import {
+  demoProperties,
+  demoFlats,
+  demoTenants,
+  demoBills,
+  demoPayments,
+  demoReminderSettings,
+  demoReminderLogs,
+  demoSubscription,
+} from '@/lib/demoData';
+import { useAuth } from '@/context/AuthContext';
 
 interface AppContextType {
   properties: Property[];
@@ -149,6 +160,8 @@ function recalculateDues(billList: Bill[]): Bill[] {
 }
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const { currentUser, isDemoMode, authReady } = useAuth();
+
   const [properties, setProperties] = useState<Property[]>(initialProperties);
   const [activePropertyId, setActivePropertyIdState] = useState<string>('');
   const [flats, setFlats] = useState<Flat[]>(initialFlats);
@@ -157,15 +170,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [payments, setPayments] = useState<PaymentRecord[]>(initialPayments);
   const [reminderSettings, setReminderSettings] = useState<ReminderSettings>(initialReminderSettings);
   const [reminderLogs, setReminderLogs] = useState<ReminderLog[]>(initialReminderLogs);
-
-  const setActivePropertyId = (id: string) => {
-    setActivePropertyIdState(id);
-    try {
-      localStorage.setItem('vk_active_property_id', id);
-    } catch (e) {
-      console.error(e);
-    }
-  };
 
   const defaultSubscription: Subscription = {
     planId: 'free',
@@ -180,83 +184,137 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [subscription, setSubscription] = useState<Subscription>(defaultSubscription);
   const [showSubscriptionModal, setShowSubscriptionModal] = useState<boolean>(false);
   const [subscriptionModalReason, setSubscriptionModalReason] = useState<string>('');
-
   const [subscriptionRequests, setSubscriptionRequests] = useState<SubscriptionRequest[]>([]);
 
-  // Sync with LocalStorage after mount
-  useEffect(() => {
-    try {
-      ensureFreshResetOnce();
-
-      const savedProps = localStorage.getItem('vk_properties');
-      const parsedProps: Property[] = savedProps ? JSON.parse(savedProps) : [];
-      setProperties(parsedProps);
-
-      const savedActivePropId = localStorage.getItem('vk_active_property_id');
-      if (savedActivePropId && parsedProps.some((p) => p.id === savedActivePropId)) {
-        setActivePropertyIdState(savedActivePropId);
-      } else if (parsedProps.length > 0) {
-        setActivePropertyIdState(parsedProps[0].id);
-        localStorage.setItem('vk_active_property_id', parsedProps[0].id);
-      } else {
-        setActivePropertyIdState('');
-      }
-      
-      const savedFlats = localStorage.getItem('vk_flats');
-      if (savedFlats) setFlats(JSON.parse(savedFlats));
-      
-      const savedTenants = localStorage.getItem('vk_tenants');
-      if (savedTenants) setTenants(JSON.parse(savedTenants));
-      
-      const savedBills = localStorage.getItem('vk_bills_v2');
-      if (savedBills) {
-        const parsed = JSON.parse(savedBills);
-        const sanitized = recalculateDues(parsed);
-        setBills(sanitized);
-        localStorage.setItem('vk_bills_v2', JSON.stringify(sanitized));
-      } else {
-        localStorage.setItem('vk_bills_v2', JSON.stringify([]));
-        setBills([]);
-      }
-      
-      const savedPayments = localStorage.getItem('vk_payments_v2');
-      if (savedPayments) {
-        setPayments(JSON.parse(savedPayments));
-      } else {
-        localStorage.setItem('vk_payments_v2', JSON.stringify([]));
-        setPayments([]);
-      }
-
-      const savedReminderSettings = localStorage.getItem('vk_reminder_settings');
-      if (savedReminderSettings) setReminderSettings(JSON.parse(savedReminderSettings));
-
-      const savedReminderLogs = localStorage.getItem('vk_reminder_logs');
-      if (savedReminderLogs) setReminderLogs(JSON.parse(savedReminderLogs));
-
-      const savedSub = localStorage.getItem('vk_subscription_v1');
-      if (savedSub) {
-        setSubscription(JSON.parse(savedSub));
-      } else {
-        localStorage.setItem('vk_subscription_v1', JSON.stringify(defaultSubscription));
-      }
-
-      const savedRequests = localStorage.getItem('vk_sub_requests_v1');
-      if (savedRequests) {
-        setSubscriptionRequests(JSON.parse(savedRequests));
-      }
-    } catch (e) {
-      console.warn('LocalStorage load error', e);
-    }
-  }, []);
-
-  // Save changes
+  // Isolated storage router: Demo Mode -> sessionStorage ('vk_demo_*'), Real User -> localStorage ('vk_u_<id>_*')
   const saveToStorage = (key: string, data: any) => {
     try {
-      localStorage.setItem(key, JSON.stringify(data));
+      if (isDemoMode) {
+        sessionStorage.setItem(`vk_demo_${key}`, JSON.stringify(data));
+      } else if (currentUser) {
+        if (key === 'vk_sub_requests_v1') {
+          localStorage.setItem(key, JSON.stringify(data));
+        } else {
+          localStorage.setItem(`vk_u_${currentUser.id}_${key}`, JSON.stringify(data));
+        }
+      } else if (key === 'vk_sub_requests_v1') {
+        localStorage.setItem(key, JSON.stringify(data));
+      }
     } catch (e) {
       console.error(e);
     }
   };
+
+  const setActivePropertyId = (id: string) => {
+    setActivePropertyIdState(id);
+    saveToStorage('vk_active_property_id', id);
+  };
+
+  // Load isolated dataset whenever authReady, isDemoMode, or currentUser changes
+  useEffect(() => {
+    if (!authReady) return;
+
+    try {
+      ensureFreshResetOnce();
+
+      // Always keep admin subscription requests synced for real mode
+      const globalReqsRaw = localStorage.getItem('vk_sub_requests_v1');
+      const globalReqs: SubscriptionRequest[] = globalReqsRaw ? JSON.parse(globalReqsRaw) : [];
+
+      if (isDemoMode) {
+        // DEMO SANDBOX MODE (sessionStorage, pre-seeded with realistic demo data)
+        const readDemo = <T,>(key: string, fallback: T): T => {
+          const raw = sessionStorage.getItem(`vk_demo_${key}`);
+          if (raw !== null) return JSON.parse(raw);
+          sessionStorage.setItem(`vk_demo_${key}`, JSON.stringify(fallback));
+          return fallback;
+        };
+
+        const loadedProps = readDemo<Property[]>('vk_properties', demoProperties);
+        setProperties(loadedProps);
+
+        const savedActive = sessionStorage.getItem('vk_demo_vk_active_property_id');
+        const parsedActive = savedActive ? JSON.parse(savedActive) : '';
+        if (parsedActive && loadedProps.some((p) => p.id === parsedActive)) {
+          setActivePropertyIdState(parsedActive);
+        } else {
+          const firstId = loadedProps[0]?.id || '';
+          setActivePropertyIdState(firstId);
+          sessionStorage.setItem('vk_demo_vk_active_property_id', JSON.stringify(firstId));
+        }
+
+        setFlats(readDemo<Flat[]>('vk_flats', demoFlats));
+        setTenants(readDemo<Tenant[]>('vk_tenants', demoTenants));
+        setBills(recalculateDues(readDemo<Bill[]>('vk_bills_v2', demoBills)));
+        setPayments(readDemo<PaymentRecord[]>('vk_payments_v2', demoPayments));
+        setReminderSettings(readDemo<ReminderSettings>('vk_reminder_settings', demoReminderSettings));
+        setReminderLogs(readDemo<ReminderLog[]>('vk_reminder_logs', demoReminderLogs));
+        setSubscription(readDemo<Subscription>('vk_subscription_v1', demoSubscription));
+        setSubscriptionRequests(readDemo<SubscriptionRequest[]>('vk_sub_requests_v1', []));
+      } else if (currentUser) {
+        // REAL USER ACCOUNT MODE (100% fresh per-user localStorage namespace)
+        const prefix = `vk_u_${currentUser.id}_`;
+        const readUser = <T,>(key: string, fallback: T): T => {
+          const raw = localStorage.getItem(`${prefix}${key}`);
+          if (raw !== null) return JSON.parse(raw);
+          localStorage.setItem(`${prefix}${key}`, JSON.stringify(fallback));
+          return fallback;
+        };
+
+        // First-time brand-new user auto-gets ONLY their registered building
+        const rawProps = localStorage.getItem(`${prefix}vk_properties`);
+        let loadedProps: Property[] = [];
+        if (rawProps !== null) {
+          loadedProps = JSON.parse(rawProps);
+        } else if (currentUser.propertyName) {
+          loadedProps = [
+            {
+              id: `prop-${currentUser.id}`,
+              name: currentUser.propertyName,
+              address: currentUser.propertyAddress || 'ঢাকা, বাংলাদেশ',
+              totalFloors: 1,
+              createdAt: currentUser.createdAt || new Date().toISOString().split('T')[0],
+            },
+          ];
+          localStorage.setItem(`${prefix}vk_properties`, JSON.stringify(loadedProps));
+        }
+        setProperties(loadedProps);
+
+        const rawActive = localStorage.getItem(`${prefix}vk_active_property_id`);
+        const parsedActive = rawActive ? JSON.parse(rawActive) : '';
+        if (parsedActive && loadedProps.some((p) => p.id === parsedActive)) {
+          setActivePropertyIdState(parsedActive);
+        } else {
+          const firstId = loadedProps[0]?.id || '';
+          setActivePropertyIdState(firstId);
+          localStorage.setItem(`${prefix}vk_active_property_id`, JSON.stringify(firstId));
+        }
+
+        setFlats(readUser<Flat[]>('vk_flats', []));
+        setTenants(readUser<Tenant[]>('vk_tenants', []));
+        setBills(recalculateDues(readUser<Bill[]>('vk_bills_v2', [])));
+        setPayments(readUser<PaymentRecord[]>('vk_payments_v2', []));
+        setReminderSettings(readUser<ReminderSettings>('vk_reminder_settings', initialReminderSettings));
+        setReminderLogs(readUser<ReminderLog[]>('vk_reminder_logs', []));
+        setSubscription(readUser<Subscription>('vk_subscription_v1', defaultSubscription));
+        setSubscriptionRequests(globalReqs);
+      } else {
+        // Logged out & not in Demo Mode: keep completely clean empty state (and still expose globalReqs for /admin)
+        setProperties([]);
+        setActivePropertyIdState('');
+        setFlats([]);
+        setTenants([]);
+        setBills([]);
+        setPayments([]);
+        setReminderSettings(initialReminderSettings);
+        setReminderLogs([]);
+        setSubscription(defaultSubscription);
+        setSubscriptionRequests(globalReqs);
+      }
+    } catch (e) {
+      console.warn('AppContext storage load error', e);
+    }
+  }, [authReady, isDemoMode, currentUser?.id]);
 
   // Property handlers
   const addProperty = (prop: Omit<Property, 'id' | 'createdAt'>) => {

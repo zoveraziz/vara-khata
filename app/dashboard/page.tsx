@@ -63,7 +63,8 @@ export default function DashboardPage() {
       'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
     ];
     const nowDate = new Date();
-    setCurrentMonthLabel(`${monthsBn[nowDate.getMonth()]} ${toBn(nowDate.getFullYear())}`);
+    const bnYear = String(nowDate.getFullYear()).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+    setCurrentMonthLabel(`${monthsBn[nowDate.getMonth()]} ${bnYear}`);
   }, []);
 
   const handleQuickAddProperty = (e: React.FormEvent) => {
