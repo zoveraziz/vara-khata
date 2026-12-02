@@ -210,3 +210,47 @@ export interface ParkingSlot {
   monthlyRent: number;
   status: 'occupied' | 'vacant';
 }
+
+export type PartnerAgentStatus = 'pending' | 'approved' | 'suspended';
+
+export interface PartnerAgent {
+  id: string;
+  code: string; // e.g., VK-104
+  name: string;
+  phone: string;
+  nid: string;
+  district: string;
+  payoutMethod: 'bkash' | 'nagad';
+  payoutNumber: string;
+  status: PartnerAgentStatus;
+  createdAt: string;
+  approvedAt?: string;
+}
+
+export interface ReferredLandlord {
+  id: string;
+  agentCode: string;
+  landlordName: string;
+  landlordPhone: string;
+  buildingName: string;
+  planId: SubscriptionPlanId;
+  planName: string;
+  planPrice: number;
+  paymentStatus: 'free' | 'pending_payment' | 'paid';
+  commissionRate: number;
+  commissionAmount: number;
+  joinedAt: string;
+  approvedAt?: string;
+}
+
+export interface PartnerWithdrawal {
+  id: string;
+  agentCode: string;
+  agentName: string;
+  amount: number;
+  method: 'bkash' | 'nagad';
+  payoutNumber: string;
+  status: 'pending' | 'paid' | 'rejected';
+  requestedAt: string;
+  paidAt?: string;
+}

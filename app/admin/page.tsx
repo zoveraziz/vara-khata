@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useSiteContent, SiteContentType } from '@/context/SiteContentContext';
 import { useApp } from '@/context/AppContext';
+import AdminPartnersPanel from '@/components/AdminPartnersPanel';
 import {
   Save,
   RotateCcw,
@@ -82,7 +83,7 @@ export default function AdminPage() {
   // Local working copy of content for form edits
   const [formData, setFormData] = useState<SiteContentType>(content);
   const [activeTab, setActiveTab] = useState<
-    'subscriptions' | 'hero' | 'contact' | 'nrb' | 'payments' | 'brand' | 'stats' | 'howItWorks' | 'comparison' | 'features' | 'calculator' | 'pricing' | 'faqs' | 'finalCta'
+    'subscriptions' | 'partners' | 'hero' | 'contact' | 'nrb' | 'payments' | 'brand' | 'stats' | 'howItWorks' | 'comparison' | 'features' | 'calculator' | 'pricing' | 'faqs' | 'finalCta'
   >('subscriptions');
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
@@ -188,6 +189,7 @@ export default function AdminPage() {
       label: pendingCount > 0 ? `👑 প্যাকেজ রিকোয়েস্ট (${pendingCount})` : '👑 প্যাকেজ রিকোয়েস্ট',
       icon: Crown,
     },
+    { id: 'partners', label: '🤝 এজেন্ট ও রেফারেল', icon: ShieldCheck },
     { id: 'hero', label: '🚀 হিরো সেকশন', icon: Sparkles },
     { id: 'contact', label: '📞 হেল্পলাইন ও সাপোর্ট', icon: Phone },
     { id: 'nrb', label: '✈️ প্রবাসী সুবিধা', icon: Globe },
@@ -337,6 +339,11 @@ export default function AdminPage() {
         {/* Form Container */}
         <form onSubmit={handleSave} className="mt-6 bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
           
+          {/* ============================================================== */}
+          {/* TAB 0.5: PARTNER / AGENT & REFERRAL CONTROL */}
+          {/* ============================================================== */}
+          {activeTab === 'partners' && <AdminPartnersPanel />}
+
           {/* ============================================================== */}
           {/* TAB 0: SUBSCRIPTION PAYMENT REQUESTS */}
           {/* ============================================================== */}

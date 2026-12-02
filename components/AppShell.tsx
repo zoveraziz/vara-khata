@@ -26,7 +26,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname === '/privacy-policy' ||
     pathname === '/terms' ||
     pathname === '/refund-policy' ||
-    pathname === '/contact';
+    pathname === '/contact' ||
+    pathname === '/partner' ||
+    pathname === '/agent';
 
   // Handle ?demo=true query param & protect real app routes from unauthenticated access
   useEffect(() => {
@@ -156,6 +158,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </Link>
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-slate-700">
+                <Link href="/partner" className="text-emerald-800 hover:text-emerald-950 transition-colors">পার্টনার প্রোগ্রাম</Link>
+                <span>•</span>
                 <Link href="/privacy-policy" className="hover:text-emerald-700 transition-colors">গোপনীয়তা</Link>
                 <span>•</span>
                 <Link href="/terms" className="hover:text-emerald-700 transition-colors">শর্তাবলি</Link>

@@ -73,7 +73,9 @@ export default function Navbar() {
     pathname === '/privacy-policy' ||
     pathname === '/terms' ||
     pathname === '/refund-policy' ||
-    pathname === '/contact'
+    pathname === '/contact' ||
+    pathname === '/partner' ||
+    pathname === '/agent'
   ) {
     return null;
   }

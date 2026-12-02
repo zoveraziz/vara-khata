@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import BrandLogo from '@/components/BrandLogo';
+import { recordReferredLandlord, normalizeAgentCode } from '@/lib/partnerStore';
 import {
   Building2,
   Lock,
@@ -14,6 +15,7 @@ import {
   ArrowRight,
   CheckCircle2,
   AlertCircle,
+  Handshake,
 } from 'lucide-react';
 
 export default function RegisterPage() {
@@ -25,8 +27,18 @@ export default function RegisterPage() {
   const [propertyName, setPropertyName] = useState('');
   const [propertyAddress, setPropertyAddress] = useState('');
   const [password, setPassword] = useState('');
+  const [referralCode, setReferralCode] = useState('');
+  const [todayIso, setTodayIso] = useState('2026-12-02');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setTodayIso(new Date().toISOString().split('T')[0]);
+    if (typeof window !== 'undefined') {
+      const ref = new URLSearchParams(window.location.search).get('ref');
+      if (ref) setReferralCode(normalizeAgentCode(ref));
+    }
+  }, []);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,6 +56,20 @@ export default function RegisterPage() {
       });
 
       if (res.success) {
+        if (referralCode.trim()) {
+          recordReferredLandlord(
+            {
+              agentCode: referralCode.trim(),
+              landlordName: name,
+              landlordPhone: phone,
+              buildingName: propertyName,
+              planId: 'free',
+              paymentStatus: 'free',
+            },
+            todayIso,
+            false
+          );
+        }
         router.push('/dashboard');
       } else {
         setError(res.message);
@@ -160,6 +186,23 @@ export default function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-1">
+                <label className="block text-xs font-bold text-slate-700">পার্টনার / রেফারেল কোড</label>
+                <span className="text-xs text-slate-400">(থাকলে দিন — ঐচ্ছিক)</span>
+              </div>
+              <div className="relative">
+                <Handshake className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                <input
+                  type="text"
+                  placeholder="যেমন: VK-104"
+                  value={referralCode}
+                  onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                  className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
             </div>
