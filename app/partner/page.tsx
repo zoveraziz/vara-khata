@@ -372,17 +372,17 @@ export default function PartnerPage() {
           </div>
         </section>
 
-        {/* 4. Safeguards, Privacy & Extra Perks */}
+        {/* 4. Safeguards, Privacy & Payout Transparency */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-2">
             <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center justify-center">
-              <Building2 className="w-5 h-5" />
+              <Wallet className="w-5 h-5" />
             </div>
             <h3 className="text-[15px] font-black text-slate-900">
-              এজেন্টদের জন্য ফ্রি ওয়ার্কস্পেস
+              লাইভ ট্র্যাকিং ও বিকাশ/নগদ পেআউট
             </h3>
             <p className="text-[13.5px] text-slate-700 font-medium leading-relaxed">
-              অনুমোদিত পার্টনাররা নিজস্ব ব্যবহারের জন্য ১টি ভবন (১০টি ফ্ল্যাট পর্যন্ত) সম্পূর্ণ ফ্রি ব্যবহার করতে পারবেন এবং আপনার রেফারকৃত নতুন পেইড গ্রাহক ১ মাসের ফ্রি ট্রায়াল পাবেন।
+              আপনার নিজস্ব এজেন্ট পোর্টাল থেকে প্রতিটি রেফারেল ও কমিশন রিয়েল-টাইমে ট্র্যাক করুন এবং ব্যালেন্স ন্যূনতম ৳ {toBn(MIN_WITHDRAWAL_BDT)} হলেই বিকাশ বা নগদে উত্তোলন করুন।
             </p>
           </div>
 
