@@ -7,6 +7,7 @@ import { useApp } from '@/context/AppContext';
 import { useAuth, UserRole } from '@/context/AuthContext';
 import BrandLogo from '@/components/BrandLogo';
 import PwaInstallButton from '@/components/PwaInstallButton';
+import { toBn } from '@/lib/bengali';
 import {
   Building2,
   LayoutDashboard,
@@ -227,8 +228,8 @@ export default function Navbar() {
                         <option value="__add_new__">+ নতুন বাড়ি যুক্ত করুন</option>
                       )}
                     </select>
-                    <span className="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-bold ml-2 hidden lg:inline-block">
-                      {occupiedCount}/{propertyFlats.length} ভাড়া
+                    <span className="text-xs bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-md font-bold ml-2 hidden lg:inline-block">
+                      {toBn(occupiedCount)}/{toBn(propertyFlats.length)} ভাড়া
                     </span>
                   </div>
                 )}
@@ -288,13 +289,13 @@ export default function Navbar() {
                       />
                       <span className="hidden md:inline">
                         {isPending
-                          ? 'পেমেন্ট যাচাই চলছে (Processing)'
+                          ? 'পেমেন্ট যাচাই চলছে'
                           : isExpired
                           ? 'মেয়াদ শেষ (রিনিউ করুন)'
                           : subscription.planName}
                       </span>
                       <span className="md:hidden">
-                        {isPending ? 'প্রসেসিং' : isExpired ? 'রিনিউ' : 'প্যাকেজ'}
+                        {isPending ? 'যাচাই চলছে' : isExpired ? 'রিনিউ' : 'প্যাকেজ'}
                       </span>
                     </button>
                   );
@@ -303,15 +304,15 @@ export default function Navbar() {
                 {/* User Profile & Logout */}
                 <div className="flex items-center gap-2 pl-2 border-l border-slate-300">
                   <div className="hidden sm:block text-right">
-                    <p className="text-xs font-bold text-slate-950 leading-tight">
+                    <p className="text-[13px] font-extrabold text-slate-950 leading-tight">
                       {isDemoMode
                         ? 'ডেমো অ্যাকাউন্ট'
                         : isManager && managerStaff
                         ? managerStaff.name
                         : currentUser?.name || 'বাড়িওয়ালা'}
                     </p>
-                    <p className={`text-[10px] font-bold ${isDemoMode ? 'text-emerald-800' : isOwner ? 'text-amber-900' : 'text-blue-900'}`}>
-                      {isDemoMode ? 'লাইভ ডেমো (Sandbox)' : isOwner ? 'বাড়িওয়ালা (Owner)' : 'ম্যানেজার (Staff)'}
+                    <p className={`text-xs font-bold ${isDemoMode ? 'text-emerald-800' : isOwner ? 'text-amber-900' : 'text-blue-900'}`}>
+                      {isDemoMode ? 'লাইভ ডেমো অ্যাকাউন্ট' : isOwner ? 'বাড়িওয়ালা (মালিক)' : 'ম্যানেজার (সহকারী)'}
                     </p>
                   </div>
                   <button
@@ -371,8 +372,8 @@ export default function Navbar() {
                     <option value="__add_new__">+ নতুন বাড়ি যুক্ত করুন</option>
                   )}
                 </select>
-                <span className="text-[10px] bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-md font-bold shrink-0">
-                  {occupiedCount}/{propertyFlats.length} ভাড়া
+                <span className="text-xs bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-md font-bold shrink-0">
+                  {toBn(occupiedCount)}/{toBn(propertyFlats.length)} ভাড়া
                 </span>
               </>
             )}

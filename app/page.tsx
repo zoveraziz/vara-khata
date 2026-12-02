@@ -358,22 +358,22 @@ export default function HomePage() {
                     <div className="p-3.5 rounded-2xl bg-white md:bg-slate-50 border border-slate-300 md:border-slate-200 shadow-sm md:shadow-none">
                       <span className="text-xs text-slate-700 block font-bold">চলতি মাসের আদায়</span>
                       <span className="text-lg sm:text-2xl font-black text-slate-900 block mt-1 whitespace-nowrap">৳ ১,৮৫,৪০০</span>
-                      <span className="text-[11px] text-emerald-800 font-bold mt-0.5 inline-block whitespace-nowrap">↑ ৯৪% আদায় সম্পন্ন</span>
+                      <span className="text-xs text-emerald-800 font-bold mt-0.5 inline-block whitespace-nowrap">↑ ৯৪% আদায় সম্পন্ন</span>
                     </div>
                     <div className="p-3.5 rounded-2xl bg-white md:bg-slate-50 border border-slate-300 md:border-slate-200 shadow-sm md:shadow-none">
                       <span className="text-xs text-slate-700 block font-bold">মোট বকেয়া</span>
                       <span className="text-lg sm:text-2xl font-black text-rose-700 block mt-1 whitespace-nowrap">৳ ১২,৫০০</span>
-                      <span className="text-[11px] text-rose-700 font-bold mt-0.5 inline-block whitespace-nowrap">১টি ফ্ল্যাট বকেয়া</span>
+                      <span className="text-xs text-rose-700 font-bold mt-0.5 inline-block whitespace-nowrap">১টি ফ্ল্যাট বকেয়া</span>
                     </div>
                     <div className="p-3.5 rounded-2xl bg-white md:bg-slate-50 border border-slate-300 md:border-slate-200 shadow-sm md:shadow-none">
                       <span className="text-xs text-slate-700 block font-bold">মোট ফ্ল্যাট ও ইউনিট</span>
                       <span className="text-lg sm:text-2xl font-black text-slate-900 block mt-1 whitespace-nowrap">১২টি</span>
-                      <span className="text-[11px] text-slate-700 font-bold mt-0.5 inline-block whitespace-nowrap">১০০% ভাড়াটিয়া যুক্ত</span>
+                      <span className="text-xs text-slate-700 font-bold mt-0.5 inline-block whitespace-nowrap">১০০% ভাড়াটিয়া যুক্ত</span>
                     </div>
                     <div className="p-3.5 rounded-2xl bg-white md:bg-slate-50 border border-slate-300 md:border-slate-200 shadow-sm md:shadow-none">
                       <span className="text-xs text-slate-700 block font-bold">অটো-রিমাইন্ডার</span>
                       <span className="text-lg sm:text-2xl font-black text-slate-900 block mt-1 whitespace-nowrap">সক্রিয়</span>
-                      <span className="text-[11px] text-emerald-800 font-bold mt-0.5 inline-block whitespace-nowrap">১-৫ তারিখ স্বয়ংক্রিয়</span>
+                      <span className="text-xs text-emerald-800 font-bold mt-0.5 inline-block whitespace-nowrap">১-৫ তারিখ স্বয়ংক্রিয়</span>
                     </div>
                   </div>
 
@@ -410,7 +410,7 @@ export default function HomePage() {
                                 </span>
                                 <div>
                                   <div className="font-bold text-slate-900">ফ্ল্যাট ১-এ (1A)</div>
-                                  <div className="text-[11px] text-slate-600 font-medium">মোঃ রফিকুল ইসলাম (ব্যাংকার)</div>
+                                  <div className="text-xs text-slate-600 font-medium">মোঃ রফিকুল ইসলাম (ব্যাংকার)</div>
                                 </div>
                               </div>
                             </td>
@@ -419,7 +419,7 @@ export default function HomePage() {
                             </td>
                             <td className="py-3.5 px-4 whitespace-nowrap">
                               <span className="text-emerald-800 font-bold">৳ ১,২০০</span>
-                              <span className="text-[11px] text-slate-600 block">(১২০ ইউনিট)</span>
+                              <span className="text-xs text-slate-600 block">(১২০ ইউনিট)</span>
                             </td>
                             <td className="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
                               ৳ ২১,১৮০
@@ -445,7 +445,7 @@ export default function HomePage() {
                                 </span>
                                 <div>
                                   <div className="font-bold text-slate-900">ফ্ল্যাট ২-বি (2B)</div>
-                                  <div className="text-[11px] text-slate-600 font-medium">তানভীর আহমেদ (ব্যবসায়ী)</div>
+                                  <div className="text-xs text-slate-600 font-medium">তানভীর আহমেদ (ব্যবসায়ী)</div>
                                 </div>
                               </div>
                             </td>
@@ -454,7 +454,7 @@ export default function HomePage() {
                             </td>
                             <td className="py-3.5 px-4 whitespace-nowrap">
                               <span className="text-emerald-800 font-bold">৳ ১,৩৫০</span>
-                              <span className="text-[11px] text-slate-600 block">(১৩৫ ইউনিট)</span>
+                              <span className="text-xs text-slate-600 block">(১৩৫ ইউনিট)</span>
                             </td>
                             <td className="py-3.5 px-4 font-black text-slate-900 whitespace-nowrap">
                               ৳ ১৯,৯৮০
@@ -480,7 +480,7 @@ export default function HomePage() {
                                 </span>
                                 <div>
                                   <div className="font-bold text-slate-900">ফ্ল্যাট ৩-সি (3C)</div>
-                                  <div className="text-[11px] text-slate-600 font-medium">ইঞ্জি. কবির হোসেন (প্রকৌশলী)</div>
+                                  <div className="text-xs text-slate-600 font-medium">ইঞ্জি. কবির হোসেন (প্রকৌশলী)</div>
                                 </div>
                               </div>
                             </td>
@@ -489,7 +489,7 @@ export default function HomePage() {
                             </td>
                             <td className="py-3.5 px-4 whitespace-nowrap">
                               <span className="text-emerald-800 font-bold">৳ ১,১০০</span>
-                              <span className="text-[11px] text-slate-600 block">(১১০ ইউনিট)</span>
+                              <span className="text-xs text-slate-600 block">(১১০ ইউনিট)</span>
                             </td>
                             <td className="py-3.5 px-4 font-black text-rose-700 whitespace-nowrap">
                               ৳ ২৩,৭৮০
@@ -523,10 +523,10 @@ export default function HomePage() {
                       </div>
                       <div>
                         <div className="font-bold text-sm text-slate-900">ভাড়া খাতা অটো-এসএমএস / WhatsApp</div>
-                        <div className="text-[10px] text-emerald-800 font-bold">অনলাইন • ভেরিফাইড সার্ভিস</div>
+                        <div className="text-xs text-emerald-800 font-bold">অনলাইন • ভেরিফাইড সার্ভিস</div>
                       </div>
                     </div>
-                    <span className="text-[10px] text-slate-500 font-medium">আজ সকাল ৯:৩০</span>
+                    <span className="text-xs text-slate-500 font-medium">আজ সকাল ৯:৩০</span>
                   </div>
 
                   <div className="bg-white border border-slate-300 md:border-slate-200 rounded-2xl p-4 space-y-3 text-xs sm:text-sm text-slate-800 leading-relaxed shadow-sm md:shadow-2xs">
@@ -558,7 +558,7 @@ export default function HomePage() {
                         <span className="text-emerald-800 whitespace-nowrap shrink-0 text-right">৳ ২১,৭৮০</span>
                       </div>
                     </div>
-                    <p className="text-[11px] text-slate-600 font-medium">
+                    <p className="text-xs text-slate-600 font-medium">
                       টাকা পরিশোধের শেষ তারিখ: ১০ জুন ২০২৬। ডিজিটাল মানি রিসিট দেখতে নিচে ক্লিক করুন:
                     </p>
                     <div className="pt-1">
@@ -589,7 +589,7 @@ export default function HomePage() {
                       ১০০% নির্ভুল হিসাব
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
                     খাতা-কলম বা ক্যালকুলেটর ছাড়াই ভাড়ার স্বয়ংক্রিয় যোগ-বিয়োগ ও মিটার বিল হিসাব।
                   </p>
                 </div>
@@ -607,7 +607,7 @@ export default function HomePage() {
                       সময়মতো ভাড়া আদায়
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
                     প্রতি মাসের ১ থেকে ৫ তারিখে অটো এসএমএস ও হোয়াটসঅ্যাপে সম্মানজনক তাগাদা।
                   </p>
                 </div>
@@ -625,7 +625,7 @@ export default function HomePage() {
                       ১ ক্লিকে পুলিশ ফরম
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
                     ডিএমপি ও বাংলাদেশ পুলিশের অফিশিয়াল ভাড়াটিয়া তথ্য ফরম সরাসরি প্রিন্ট ও PDF।
                   </p>
                 </div>
@@ -643,7 +643,7 @@ export default function HomePage() {
                       আজীবন ক্লাউড ব্যাকআপ
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
                     মোবাইল নষ্ট বা চুরি হলেও যেকোনো ডিভাইস থেকে লগইন করলেই সব ডেটা সুরক্ষিত।
                   </p>
                 </div>
@@ -661,7 +661,7 @@ export default function HomePage() {
                       ভবনের খরচ ও নিট লাভ
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
                     দারোয়ান বেতন, লিফট-জেনারেটর ও মেরামত খরচ নথিভুক্ত করে পুরো ভবনের নিট লাভ ও অডিট রিপোর্ট (PDF) দেখুন।
                   </p>
                 </div>
@@ -679,7 +679,7 @@ export default function HomePage() {
                       নোটিশ বোর্ড ও পার্কিং
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
                     ভাড়াটিয়াদের জরুরি নোটিশ WhatsApp শেয়ার ও গেট প্রিন্ট, সাথে গাড়ি-বাইকের গ্যারেজ পার্কিং ও মাসিক ভাড়ার হিসাব।
                   </p>
                 </div>
@@ -728,7 +728,7 @@ export default function HomePage() {
                     </h3>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
                     {step.description}
                   </p>
                 </div>
@@ -782,7 +782,7 @@ export default function HomePage() {
                       <h4 className="text-sm font-bold text-rose-950">
                         {card.problemTitle}
                       </h4>
-                      <p className="text-xs sm:text-[13px] font-medium text-rose-800/90 mt-1 leading-relaxed">
+                      <p className="text-[13.5px] sm:text-sm font-medium text-rose-800/90 mt-1 leading-relaxed">
                         {card.problemDesc}
                       </p>
                     </div>
@@ -797,7 +797,7 @@ export default function HomePage() {
                       <h4 className="text-sm font-bold text-emerald-950">
                         {card.solutionTitle}
                       </h4>
-                      <p className="text-xs sm:text-[13px] font-medium text-emerald-800 mt-1 leading-relaxed">
+                      <p className="text-[13.5px] sm:text-sm font-medium text-emerald-800 mt-1 leading-relaxed">
                         {card.solutionDesc}
                       </p>
                     </div>
@@ -817,7 +817,7 @@ export default function HomePage() {
               <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 transform skew-x-12 pointer-events-none"></div>
 
               <div className="space-y-1.5 text-center sm:text-left relative z-10 max-w-2xl lg:max-w-3xl">
-                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-700/50 text-emerald-200 text-[11px] font-bold border border-emerald-500/40">
+                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-700/50 text-emerald-200 text-xs font-bold border border-emerald-500/40">
                   <Globe className="w-3.5 h-3.5" />
                   <span>{siteContent.nrb.badge}</span>
                 </div>
@@ -880,7 +880,7 @@ export default function HomePage() {
                 }`}
               >
                 <div
-                  className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-white font-black text-[11px] uppercase tracking-wider shadow-sm ${
+                  className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-white font-black text-xs uppercase tracking-wider shadow-sm ${
                     plan.isPopular ? 'bg-emerald-800' : 'bg-slate-800'
                   }`}
                 >
@@ -971,7 +971,7 @@ export default function HomePage() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-700 leading-relaxed font-medium border-t border-slate-100">
+                    <div className="px-4 sm:px-5 pb-5 pt-1 text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium border-t border-slate-100">
                       {faq.a}
                     </div>
                   )}
@@ -1082,7 +1082,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-[11px] text-slate-500 font-semibold">
+          <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs text-slate-500 font-semibold">
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/privacy-policy" className="hover:text-emerald-800 transition-colors">
                 গোপনীয়তা নীতিমালা (Privacy Policy)

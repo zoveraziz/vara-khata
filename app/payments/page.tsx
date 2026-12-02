@@ -208,7 +208,7 @@ export default function PaymentsPage() {
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
           {/* মালিক কত টাকা বুঝে পাইছেন */}
           <div className="bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl text-left sm:text-right">
-            <span className="text-[11px] text-emerald-800 font-bold block">মালিক কত টাকা বুঝে পাইছেন:</span>
+            <span className="text-xs text-emerald-800 font-bold block">মালিক কত টাকা বুঝে পাইছেন:</span>
             <span className="text-lg font-black text-emerald-950">৳ {totalHandedOver.toLocaleString()}</span>
           </div>
 
@@ -303,12 +303,12 @@ export default function PaymentsPage() {
                     <tr key={pay.id} className="hover:bg-slate-50/70 transition">
                       <td className="py-3.5 px-4 font-mono whitespace-nowrap">
                         <div className="font-bold text-slate-900">{pay.receiptNo}</div>
-                        <div className="text-[11px] text-slate-500 font-sans">{pay.date}</div>
+                        <div className="text-xs text-slate-500 font-sans">{pay.date}</div>
                       </td>
 
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="font-bold text-slate-900">{flat?.name}</div>
-                        <div className="text-[11px] text-slate-500">{tenant?.name}</div>
+                        <div className="text-xs text-slate-500">{tenant?.name}</div>
                       </td>
 
                       <td className="py-3.5 px-4 whitespace-nowrap">
@@ -412,7 +412,7 @@ export default function PaymentsPage() {
                   />
                 </div>
                 {handoverAmount > 0 && (
-                  <p className="mt-1 text-[11px] text-emerald-800 font-semibold italic">
+                  <p className="mt-1 text-xs text-emerald-800 font-semibold italic">
                     কথায়: {numberToBanglaWords(handoverAmount)}
                   </p>
                 )}
@@ -542,10 +542,10 @@ export default function PaymentsPage() {
             <div className="border-2 border-slate-800 p-6 rounded-xl bg-white relative">
               {/* Header */}
               <div className="text-center pb-4 border-b-2 border-slate-800">
-                <div className="inline-block px-3 py-1 bg-slate-900 text-white text-[11px] font-bold rounded uppercase tracking-wider mb-2">
+                <div className="inline-block px-3 py-1 bg-slate-900 text-white text-xs font-bold rounded uppercase tracking-wider mb-2">
                   ভাড়া খাতা — অফিসিয়াল ক্যাশ হস্তান্তর ভাউচার
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black text-slate-950">
+                <h2 className="text-xl sm:text-xl sm:text-[22px] font-black text-slate-950">
                   {activeProperty?.name || 'বাড়িওয়ালার প্রোপার্টি'}
                 </h2>
                 <p className="text-xs text-slate-600 mt-0.5">
@@ -579,14 +579,14 @@ export default function PaymentsPage() {
                   <div className="font-black text-sm text-slate-900 mt-0.5">
                     {selectedHandoverForVoucher.managerName}
                   </div>
-                  <span className="text-[11px] text-slate-500">পদবি: কেয়ারটেকার / ম্যানেজার</span>
+                  <span className="text-xs text-slate-500">পদবি: কেয়ারটেকার / ম্যানেজার</span>
                 </div>
                 <div className="text-right">
                   <span className="text-slate-500 block font-medium">টাকা গ্রহণকারী (মালিক):</span>
                   <div className="font-black text-sm text-slate-900 mt-0.5">
                     {selectedHandoverForVoucher.receivedBy}
                   </div>
-                  <span className="text-[11px] text-slate-500">পদবি: বাড়িওয়ালা / প্রোপার্টি মালিক</span>
+                  <span className="text-xs text-slate-500">পদবি: বাড়িওয়ালা / প্রোপার্টি মালিক</span>
                 </div>
               </div>
 
@@ -620,7 +620,7 @@ export default function PaymentsPage() {
               </div>
 
               {/* Formal Legal Declaration */}
-              <p className="text-[11px] text-slate-500 italic text-justify py-3">
+              <p className="text-xs text-slate-500 italic text-justify py-3">
                 * প্রত্যয়ন: অত্র ভাউচারের বর্ণিত টাকা ম্যানেজার কর্তৃক বাড়িওয়ালার কাছে সম্পূর্ণভাবে হস্তান্তর করা হইল এবং বাড়িওয়ালা স্বহস্তে উক্ত অর্থ বুঝিয়া পাইয়া হিসাব সমন্বয় করিলেন।
               </p>
 
@@ -630,19 +630,19 @@ export default function PaymentsPage() {
                   <div className="border-t border-slate-800 pt-1.5 font-black text-slate-900">
                     {selectedHandoverForVoucher.managerName}
                   </div>
-                  <div className="text-[11px] text-slate-500">হস্তান্তরকারীর স্বাক্ষর (ম্যানেজার)</div>
+                  <div className="text-xs text-slate-500">হস্তান্তরকারীর স্বাক্ষর (ম্যানেজার)</div>
                 </div>
 
                 <div>
                   <div className="border-t border-slate-800 pt-1.5 font-black text-slate-900">
                     {selectedHandoverForVoucher.receivedBy}
                   </div>
-                  <div className="text-[11px] text-slate-500">গ্রহীতার স্বাক্ষর (বাড়িওয়ালা)</div>
+                  <div className="text-xs text-slate-500">গ্রহীতার স্বাক্ষর (বাড়িওয়ালা)</div>
                 </div>
               </div>
 
               {/* Digital Footer Watermark */}
-              <div className="mt-8 pt-2 border-t border-dashed border-slate-300 flex justify-between items-center text-[10px] text-slate-400">
+              <div className="mt-8 pt-2 border-t border-dashed border-slate-300 flex justify-between items-center text-xs text-slate-400">
                 <span>সফটওয়্যার: ভাড়া খাতা (Vara Khata)</span>
                 <span>ইস্যুর তারিখ: {selectedHandoverForVoucher.date}</span>
               </div>

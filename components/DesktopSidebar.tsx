@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import BrandLogo from '@/components/BrandLogo';
 import { useApp } from '@/context/AppContext';
+import { toBn } from '@/lib/bengali';
 import {
   LayoutDashboard,
   DoorOpen,
@@ -66,7 +67,7 @@ export default function DesktopSidebar() {
       <nav className="flex-1 overflow-y-auto px-3.5 py-5 space-y-6">
         {NAV_GROUPS.map((group) => (
           <div key={group.title}>
-            <p className="px-3 mb-2 text-[11px] font-extrabold text-slate-600 tracking-wide">
+            <p className="px-3 mb-2 text-xs font-extrabold text-slate-600 tracking-wide">
               {group.title}
             </p>
             <div className="space-y-1.5">
@@ -80,7 +81,7 @@ export default function DesktopSidebar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] transition-all group ${
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all group ${
                       isActive
                         ? 'bg-emerald-700 text-white font-bold shadow-sm shadow-emerald-900/15'
                         : 'text-slate-900 hover:bg-emerald-50 hover:text-emerald-950 font-bold'
@@ -110,21 +111,21 @@ export default function DesktopSidebar() {
         {activeProperty && (
           <div className="rounded-xl bg-white border border-slate-200/90 px-3 py-2.5 shadow-2xs">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-slate-500">সক্রিয় ভবন</span>
-              <span className="text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/70 px-1.5 py-0.5 rounded-md">
-                {occupiedCount}/{propertyFlats.length} ভাড়া
+              <span className="text-xs font-bold text-slate-600">সক্রিয় ভবন</span>
+              <span className="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/70 px-2 py-0.5 rounded-md">
+                {toBn(occupiedCount)}/{toBn(propertyFlats.length)} ভাড়া
               </span>
             </div>
-            <p className="text-xs font-extrabold text-slate-900 truncate mt-0.5">
+            <p className="text-[13px] font-extrabold text-slate-900 truncate mt-1">
               {activeProperty.name}
             </p>
           </div>
         )}
         <Link
           href="/contact"
-          className="flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-emerald-800 hover:bg-emerald-50 border border-transparent hover:border-emerald-200/80 transition"
+          className="flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl text-[13px] font-bold text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 border border-transparent hover:border-emerald-200/80 transition"
         >
-          <HelpCircle className="w-3.5 h-3.5" />
+          <HelpCircle className="w-4 h-4" />
           <span>সহায়তা ও সাপোর্ট</span>
         </Link>
       </div>

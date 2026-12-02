@@ -28,7 +28,7 @@ import PaymentModal from '@/components/PaymentModal';
 import ReceiptModal from '@/components/ReceiptModal';
 import ElectricityModal from '@/components/ElectricityModal';
 import EditBillModal from '@/components/EditBillModal';
-import { toBn } from '@/lib/formatters';
+import { toBn, toBnRaw, toBnFlatBadge } from '@/lib/bengali';
 
 export default function DashboardPage() {
   const { currentUser } = useAuth();
@@ -169,10 +169,10 @@ export default function DashboardPage() {
               <Calendar className="w-3.5 h-3.5 text-emerald-200" />
               <span>চলতি মাস: {currentMonthLabel}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white drop-shadow-2xs">
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow-2xs">
               {activeProperty ? activeProperty.name : 'ভাড়া খাতা — একদম ফ্রেশ ড্যাশবোর্ড'}
             </h1>
-            <p className="text-emerald-50 text-xs sm:text-sm mt-1 max-w-xl font-medium leading-relaxed">
+            <p className="text-emerald-50 text-[13.5px] sm:text-sm mt-1.5 max-w-xl font-medium leading-relaxed">
               {activeProperty
                 ? `${activeProperty.address} — খাতা-কলম ছাড়াই সব ফ্ল্যাটের ভাড়া ও বিলের স্বয়ংক্রিয় হিসাব।`
                 : 'শুরু করতে প্রথমে আপনার বাড়ি বা ভবন যুক্ত করুন, এরপর ফ্ল্যাট, ভাড়াটিয়া এবং মাসিক বিল এন্ট্রি দিন।'}
@@ -215,66 +215,66 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Collected */}
         <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-md md:shadow-sm hover:shadow-md transition">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">আদায়কৃত ভাড়া</span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">আদায়কৃত ভাড়া</span>
+            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
               <Wallet className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-2xl font-black text-slate-900 mt-2">
+          <p className="text-xl sm:text-[22px] font-black text-slate-900 mt-2.5 tracking-tight">
             ৳ {toBn(totalCollected)}
           </p>
-          <div className="mt-2 flex items-center gap-2 text-xs text-emerald-800 font-bold">
-            <TrendingUp className="w-3.5 h-3.5" />
+          <div className="mt-2 flex items-center gap-1.5 text-[13px] text-emerald-800 font-bold">
+            <TrendingUp className="w-4 h-4 shrink-0" />
             <span>সংগ্রহের হার: {toBn(collectionRate)}%</span>
           </div>
         </div>
 
         {/* Total Due */}
         <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-md md:shadow-sm hover:shadow-md transition">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">মোট বকেয়া</span>
-            <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">মোট বকেয়া</span>
+            <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-2xl font-black text-rose-600 mt-2">
+          <p className="text-xl sm:text-[22px] font-black text-rose-600 mt-2.5 tracking-tight">
             ৳ {toBn(totalDue)}
           </p>
-          <p className="mt-2 text-xs text-slate-700 font-medium">
+          <p className="mt-2 text-[13px] text-slate-700 font-medium">
             পূর্বের বকেয়া সহ চলতি মাসের বাকি টাকা
           </p>
         </div>
 
         {/* Flats Occupancy */}
         <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-md md:shadow-sm hover:shadow-md transition">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">ফ্ল্যাট পরিসংখ্যান</span>
-            <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">ফ্ল্যাট পরিসংখ্যান</span>
+            <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
               <Building className="w-5 h-5" />
             </div>
           </div>
-          <div className="flex items-baseline gap-2 mt-2">
-            <span className="text-2xl font-black text-slate-900">{toBn(occupiedCount)}</span>
+          <div className="flex items-baseline gap-1.5 mt-2.5">
+            <span className="text-xl sm:text-[22px] font-black text-slate-900">{toBn(occupiedCount)}</span>
             <span className="text-sm font-bold text-slate-700">/ {toBn(propertyFlats.length)} টি ভাড়া হয়েছে</span>
           </div>
-          <p className="mt-2 text-xs text-amber-800 font-bold">
+          <p className="mt-2 text-[13px] text-amber-800 font-bold">
             {toBn(vacantCount)} টি ফ্ল্যাট বর্তমানে খালি রয়েছে
           </p>
         </div>
 
         {/* Total Invoiced */}
         <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-md md:shadow-sm hover:shadow-md transition">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">মোট ভাড়ার দাবি</span>
-            <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">মোট ভাড়ার দাবি</span>
+            <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center shrink-0">
               <Receipt className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-2xl font-black text-slate-900 mt-2">
+          <p className="text-xl sm:text-[22px] font-black text-slate-900 mt-2.5 tracking-tight">
             ৳ {toBn(totalBilled)}
           </p>
-          <p className="mt-2 text-xs text-slate-700 font-medium">
+          <p className="mt-2 text-[13px] text-slate-700 font-medium">
             ভাড়া + বিদ্যুৎ + গ্যাস + ইউটিলিটি
           </p>
         </div>
@@ -287,11 +287,11 @@ export default function DashboardPage() {
             <Bell className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-slate-900 text-sm">
-                স্বয়ংক্রিয় ভাড়া রিমাইন্ডার (১–{reminderSettings.endDay} তারিখ)
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-extrabold text-slate-900 text-sm sm:text-[15px]">
+                স্বয়ংক্রিয় ভাড়া রিমাইন্ডার (১–{toBn(reminderSettings.endDay)} তারিখ)
               </span>
-              <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
+              <span className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
                 reminderSettings.enabled
                   ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                   : 'bg-rose-100 text-rose-800 border border-rose-300'
@@ -299,11 +299,11 @@ export default function DashboardPage() {
                 {reminderSettings.enabled ? 'সক্রিয়' : 'নিষ্ক্রিয়'}
               </span>
             </div>
-            <p className="text-xs text-slate-600 mt-0.5">
+            <p className="text-[13px] text-slate-700 font-medium mt-1 leading-relaxed">
               {propertyBills.length === 0
                 ? 'এখনো কোনো ভাড়ার বিল তৈরি হয়নি। বাড়ি, ফ্ল্যাট ও ভাড়াটিয়া যুক্ত করে বিল তৈরি করুন।'
                 : unpaidBillsCount > 0
-                ? `চলতি মাসে ${toBn(unpaidBillsCount)} জন ভাড়াটিয়ার ভাড়া বকেয়া রয়েছে। ${reminderSettings.channel === 'both' ? 'SMS ও WhatsApp' : reminderSettings.channel === 'sms' ? 'Mobile SMS' : 'WhatsApp'} এর মাধ্যমে অটো নোটিফিকেশন যাবে।`
+                ? `চলতি মাসে ${toBn(unpaidBillsCount)} জন ভাড়াটিয়ার ভাড়া বকেয়া রয়েছে। ${reminderSettings.channel === 'both' ? 'এসএমএস ও হোয়াটসঅ্যাপ' : reminderSettings.channel === 'sms' ? 'মোবাইল এসএমএস' : 'হোয়াটসঅ্যাপ'}-এর মাধ্যমে অটো নোটিফিকেশন যাবে।`
                 : 'সকল ভাড়াটিয়ার চলতি মাসের ভাড়া পরিশোধ সম্পন্ন হয়েছে। কোনো মেসেজ পেন্ডিং নেই।'}
             </p>
           </div>
@@ -311,10 +311,10 @@ export default function DashboardPage() {
 
         <Link
           href="/reminders"
-          className="flex items-center gap-1.5 bg-white hover:bg-emerald-50 text-emerald-800 font-bold px-4 py-2 rounded-xl text-xs border border-emerald-200 shadow-2xs transition whitespace-nowrap"
+          className="flex items-center gap-1.5 bg-white hover:bg-emerald-50 text-emerald-800 font-bold px-4 py-2.5 rounded-xl text-[13px] border border-emerald-200 shadow-2xs transition whitespace-nowrap"
         >
           <span>রিমাইন্ডার ড্যাশবোর্ড ও সেটিংস</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
+          <ArrowUpRight className="w-4 h-4" />
         </Link>
       </div>
 
@@ -327,7 +327,7 @@ export default function DashboardPage() {
               <Receipt className="w-5 h-5 text-emerald-700" />
               চলতি মাসের ভাড়ার হিসাব ও কালেকশন
             </h2>
-            <p className="text-xs text-slate-700 font-medium mt-0.5">
+            <p className="text-[13px] text-slate-700 font-medium mt-0.5">
               টাকা পাওয়া মাত্রই ‘পেমেন্ট গ্রহণ’ বাটনে ক্লিক করে সাথে সাথে কনফার্ম করুন।
             </p>
           </div>
@@ -339,34 +339,34 @@ export default function DashboardPage() {
               placeholder="ফ্ল্যাট বা ভাড়াটিয়া খুঁজুন..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-64 pl-9 pr-3.5 py-1.5 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-medium"
+              className="w-full sm:w-64 pl-9 pr-3.5 py-2 border border-slate-300 rounded-xl text-[13px] focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-medium"
             />
           </div>
         </div>
 
         {/* Table Content */}
-        <div className="sm:hidden px-4 py-2 bg-emerald-50 border-b border-emerald-200 text-[11px] text-emerald-900 font-bold flex items-center justify-between">
+        <div className="sm:hidden px-4 py-2.5 bg-emerald-50 border-b border-emerald-200 text-xs text-emerald-900 font-bold flex items-center justify-between">
           <span>👉 সম্পূর্ণ টেবিল পাশাপাশি দেখতে ডানে স্ক্রোল করুন</span>
-          <span className="text-[10px] font-black bg-white px-2 py-0.5 rounded border border-emerald-300">৭টি কলাম</span>
+          <span className="text-xs font-black bg-white px-2 py-0.5 rounded border border-emerald-300">৭টি কলাম</span>
         </div>
 
         <div className="overflow-x-auto w-full">
-          <table className="w-full min-w-[960px] text-left text-xs border-collapse">
+          <table className="w-full min-w-[960px] text-left text-[13px] border-collapse">
             <thead>
-              <tr className="bg-slate-100 text-slate-900 border-b border-slate-300 font-extrabold uppercase tracking-wider whitespace-nowrap">
-                <th className="py-3 px-4 whitespace-nowrap">ফ্ল্যাট ও ভাড়াটিয়া</th>
-                <th className="py-3 px-4 whitespace-nowrap">মূল ভাড়া</th>
-                <th className="py-3 px-4 whitespace-nowrap">সাব-মিটার বিদ্যুৎ</th>
-                <th className="py-3 px-4 whitespace-nowrap">বকেয়া ও মোট বিল</th>
-                <th className="py-3 px-4 whitespace-nowrap">আদায় ও বাকি</th>
-                <th className="py-3 px-4 text-center whitespace-nowrap">স্ট্যাটাস</th>
-                <th className="py-3 px-4 text-right whitespace-nowrap">অ্যাকশন (পেমেন্ট ও রসিদ)</th>
+              <tr className="bg-slate-100 text-slate-900 border-b border-slate-300 font-extrabold whitespace-nowrap">
+                <th className="py-3.5 px-4 whitespace-nowrap">ফ্ল্যাট ও ভাড়াটিয়া</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">মূল ভাড়া</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">সাব-মিটার বিদ্যুৎ</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">বকেয়া ও মোট বিল</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">আদায় ও বাকি</th>
+                <th className="py-3.5 px-4 text-center whitespace-nowrap">স্ট্যাটাস</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">অ্যাকশন (পেমেন্ট ও রসিদ)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filteredBills.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-500 font-bold">
+                  <td colSpan={7} className="py-12 text-center text-sm text-slate-600 font-bold">
                     কোনো ভাড়ার বিল পাওয়া যায়নি। উপরের "এক ক্লিকে মাসের বিল জেনারেট" বাটনে ক্লিক করুন।
                   </td>
                 </tr>
@@ -380,39 +380,39 @@ export default function DashboardPage() {
                       {/* Flat & Tenant Info */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex items-center gap-2.5">
-                          <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-black text-xs flex items-center justify-center shrink-0">
-                            {flat?.name?.replace(/[^a-zA-Z0-9]/g, '').slice(-2) || 'FL'}
+                          <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-black text-xs flex items-center justify-center shrink-0">
+                            {toBnFlatBadge(flat?.name)}
                           </span>
                           <div>
                             <div className="font-extrabold text-sm text-slate-900">{flat?.name}</div>
-                            <div className="text-xs text-slate-700 font-bold">{tenant?.name}</div>
-                            <div className="text-[11px] text-slate-600 font-mono font-semibold">{tenant?.phone}</div>
+                            <div className="text-[13px] text-slate-800 font-bold">{tenant?.name}</div>
+                            <div className="text-xs text-slate-600 font-semibold">{toBnRaw(tenant?.phone)}</div>
                           </div>
                         </div>
                       </td>
 
                       {/* Base Rent */}
-                      <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">
-                        ৳ {bill.baseRent.toLocaleString()}
+                      <td className="py-3.5 px-4 font-bold text-sm text-slate-900 whitespace-nowrap">
+                        ৳ {toBn(bill.baseRent)}
                       </td>
 
                       {/* Sub-meter Electricity */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex items-center gap-1.5 whitespace-nowrap">
                           <div>
-                            <div className="font-bold text-slate-900">
-                              ৳ {bill.electricityBill.toLocaleString()}
+                            <div className="font-bold text-sm text-slate-900">
+                              ৳ {toBn(bill.electricityBill)}
                             </div>
-                            <div className="text-[11px] text-slate-700 font-medium">
-                              {bill.electricityUnits} ইউনিট (@৳{bill.unitPrice})
+                            <div className="text-xs text-slate-700 font-medium">
+                              {toBn(bill.electricityUnits)} ইউনিট (৳{toBn(bill.unitPrice)}/ইউনিট)
                             </div>
                           </div>
                           <button
                             onClick={() => setSelectedBillForElectricity(bill)}
                             title="সাব-মিটার রিডিং হিসাব করুন"
-                            className="p-1 rounded-lg text-amber-600 hover:bg-amber-100 transition shrink-0"
+                            className="p-1.5 rounded-lg text-amber-600 hover:bg-amber-100 transition shrink-0"
                           >
-                            <Zap className="w-3.5 h-3.5" />
+                            <Zap className="w-4 h-4" />
                           </button>
                         </div>
                       </td>
@@ -420,29 +420,29 @@ export default function DashboardPage() {
                       {/* Total Bill Breakdown */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="font-black text-sm text-slate-900">
-                          ৳ {bill.totalAmount.toLocaleString()}
+                          ৳ {toBn(bill.totalAmount)}
                         </div>
                         {bill.previousDue > 0 && (
-                          <div className="text-[10px] text-rose-700 font-extrabold">
-                            (বকেয়া: +৳{bill.previousDue.toLocaleString()})
+                          <div className="text-xs text-rose-700 font-extrabold">
+                            (বকেয়া: +৳{toBn(bill.previousDue)})
                           </div>
                         )}
-                        <div className="text-[10px] text-slate-700 font-medium">
-                          গ্যাস: ৳{bill.gasBill} | কমন: ৳{bill.waterBill + bill.serviceCharge}
+                        <div className="text-xs text-slate-700 font-medium">
+                          গ্যাস: ৳{toBn(bill.gasBill)} | কমন: ৳{toBn(bill.waterBill + bill.serviceCharge)}
                         </div>
                       </td>
 
                       {/* Paid & Due */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="text-emerald-800 font-bold">
-                          আদায়: ৳ {bill.paidAmount.toLocaleString()}
+                        <div className="text-emerald-800 font-bold text-[13px]">
+                          আদায়: ৳ {toBn(bill.paidAmount)}
                         </div>
                         {bill.dueAmount > 0 ? (
-                          <div className="text-rose-700 font-extrabold text-xs">
-                            বাকি: ৳ {bill.dueAmount.toLocaleString()}
+                          <div className="text-rose-700 font-extrabold text-[13px]">
+                            বাকি: ৳ {toBn(bill.dueAmount)}
                           </div>
                         ) : (
-                          <div className="text-slate-500 font-bold text-[11px]">কোনো বাকি নেই</div>
+                          <div className="text-slate-600 font-semibold text-xs">কোনো বাকি নেই</div>
                         )}
                       </td>
 
@@ -457,7 +457,7 @@ export default function DashboardPage() {
                           <button
                             onClick={() => setSelectedBillForEdit(bill)}
                             title="ভাড়া বা ইউটিলিটি বিল এডিট করুন"
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 rounded-lg font-bold text-xs transition shrink-0"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 rounded-lg font-bold text-[13px] transition shrink-0"
                           >
                             <PenLine className="w-3.5 h-3.5" />
                             <span>এডিট</span>
@@ -466,7 +466,7 @@ export default function DashboardPage() {
                           {bill.dueAmount > 0 && (
                             <button
                               onClick={() => setSelectedBillForPayment(bill)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold text-xs shadow-sm transition active:scale-95 shrink-0"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold text-[13px] shadow-sm transition active:scale-95 shrink-0"
                             >
                               <CreditCard className="w-3.5 h-3.5" />
                               <span>পেমেন্ট গ্রহণ</span>
@@ -475,8 +475,8 @@ export default function DashboardPage() {
 
                           <button
                             onClick={() => setSelectedBillForReceipt(bill)}
-                            title="রশিদ দেখুন বা WhatsApp-এ পাঠান"
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-slate-300 hover:bg-slate-100 text-slate-800 rounded-lg font-bold text-xs transition shrink-0"
+                            title="রশিদ দেখুন বা হোয়াটসঅ্যাপে পাঠান"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-slate-300 hover:bg-slate-100 text-slate-800 rounded-lg font-bold text-[13px] transition shrink-0"
                           >
                             <FileText className="w-3.5 h-3.5 text-slate-700" />
                             <span>রশিদ</span>
@@ -496,24 +496,24 @@ export default function DashboardPage() {
       <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div>
-            <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
+            <h3 className="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
               <CheckCircle className="w-5 h-5 text-emerald-600" />
               সম্প্রতি গৃহীত পেমেন্ট হিস্ট্রি
             </h3>
-            <p className="text-xs text-slate-700 font-medium">নগদ, বিকাশ, নগদ ও ব্যাংকের মাধ্যমে গৃহীত ভাড়ার তালিকা</p>
+            <p className="text-[13px] text-slate-700 font-medium">নগদ, বিকাশ ও ব্যাংকের মাধ্যমে গৃহীত ভাড়ার তালিকা</p>
           </div>
           <Link
             href="/payments"
-            className="text-xs font-bold text-emerald-800 hover:underline flex items-center gap-1"
+            className="text-[13px] font-bold text-emerald-800 hover:underline flex items-center gap-1"
           >
             <span>সব দেখুন</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
 
         <div className="divide-y divide-slate-100 mt-2">
           {payments.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-500 font-semibold">
+            <div className="py-8 text-center text-sm text-slate-600 font-semibold">
               এখনো কোনো পেমেন্ট রেকর্ড নেই। ভাড়া আদায় হলে এখানে সাম্প্রতিক রসিদগুলো দেখাবে।
             </div>
           ) : (
@@ -535,26 +535,26 @@ export default function DashboardPage() {
               }
             })();
             return (
-              <div key={pay.id} className="py-3 flex items-center justify-between gap-3">
+              <div key={pay.id} className="py-3.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className={`w-9 h-9 rounded-xl border flex items-center justify-center font-bold text-base shadow-sm shrink-0 ${methodDetails.style}`} title={methodDetails.label}>
+                  <div className={`w-10 h-10 rounded-xl border flex items-center justify-center font-bold text-base shadow-sm shrink-0 ${methodDetails.style}`} title={methodDetails.label}>
                     {methodDetails.icon}
                   </div>
                   <div className="min-w-0">
-                    <div className="font-bold text-slate-900 text-sm truncate">
+                    <div className="font-extrabold text-slate-900 text-sm sm:text-[15px] truncate">
                       {tenant?.name} ({flat?.name})
                     </div>
-                    <div className="text-xs text-slate-700 font-medium truncate">
-                      রশিদ নং: {pay.receiptNo} | তারিখ: {pay.date} | গ্রহণকারী: {pay.collectedBy}
+                    <div className="text-[13px] text-slate-700 font-medium truncate">
+                      রশিদ নং: {toBnRaw(pay.receiptNo)} | তারিখ: {toBnRaw(pay.date)} | গ্রহণকারী: {pay.collectedBy}
                     </div>
-                    {pay.remarks && <div className="text-[11px] text-slate-600 font-medium italic truncate">নোট: {pay.remarks}</div>}
+                    {pay.remarks && <div className="text-xs text-slate-600 font-medium italic truncate mt-0.5">নোট: {pay.remarks}</div>}
                   </div>
                 </div>
                 <div className="text-right shrink-0 whitespace-nowrap">
                   <span className="font-extrabold text-base text-emerald-700 block whitespace-nowrap">
-                    + ৳ {pay.amount.toLocaleString()}
+                    + ৳ {toBn(pay.amount)}
                   </span>
-                  <span className={`inline-block text-[11px] font-semibold px-2 py-0.5 rounded-md border mt-0.5 whitespace-nowrap ${methodDetails.style}`}>
+                  <span className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-md border mt-0.5 whitespace-nowrap ${methodDetails.style}`}>
                     {methodDetails.label}
                   </span>
                 </div>

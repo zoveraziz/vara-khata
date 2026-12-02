@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
 import { ExpenseCategory } from '@/types';
-import { toBn } from '@/lib/formatters';
+import { toBn, toBnRaw } from '@/lib/bengali';
 import {
   Wallet,
   TrendingUp,
@@ -195,7 +195,7 @@ export default function ExpensesPage() {
             <BarChart3 className="w-6 h-6 text-emerald-700" />
             বাড়ির খরচ খাতা ও আয়-ব্যয় রিপোর্ট
           </h1>
-          <p className="text-xs text-slate-600 font-medium mt-1">
+          <p className="text-[13.5px] sm:text-sm text-slate-600 font-medium mt-1">
             {activeProperty
               ? `${activeProperty.name} — মেরামত, স্টাফ বেতন, লিফট-জেনারেটর খরচ ও নিট লাভের পূর্ণাঙ্গ হিসাব।`
               : 'আপনার বাড়ির যাবতীয় খরচ লিখে রাখুন এবং মাসিক ও বাৎসরিক নিট লাভ দেখুন।'}
@@ -205,15 +205,15 @@ export default function ExpensesPage() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3.5 py-2 border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl text-xs font-bold transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl text-[13px] font-bold transition cursor-pointer"
           >
             <Printer className="w-4 h-4" />
-            <span>রিপোর্ট প্রিন্ট / PDF</span>
+            <span>রিপোর্ট প্রিন্ট / পিডিএফ</span>
           </button>
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-[13px] sm:text-sm font-bold shadow-sm transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>নতুন খরচ যোগ করুন</span>
@@ -232,36 +232,36 @@ export default function ExpensesPage() {
       {/* Top 4 KPI Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700">মোট ভাড়া আয়</span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">মোট ভাড়া আয়</span>
+            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
               <TrendingUp className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-2xl font-black text-emerald-800 mt-2">৳ {toBn(totalIncome)}</p>
-          <p className="text-[11px] text-slate-600 font-medium mt-1">
+          <p className="text-xl sm:text-[22px] font-black text-emerald-800 mt-2.5 tracking-tight">৳ {toBn(totalIncome)}</p>
+          <p className="text-[13px] text-slate-700 font-medium mt-1.5">
             মোট {toBn(propertyPayments.length)}টি পেমেন্ট থেকে প্রাপ্ত
           </p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700">মোট বাড়ির খরচ</span>
-            <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">মোট বাড়ির খরচ</span>
+            <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0">
               <TrendingDown className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-2xl font-black text-rose-700 mt-2">৳ {toBn(totalExpense)}</p>
-          <p className="text-[11px] text-slate-600 font-medium mt-1">
+          <p className="text-xl sm:text-[22px] font-black text-rose-700 mt-2.5 tracking-tight">৳ {toBn(totalExpense)}</p>
+          <p className="text-[13px] text-slate-700 font-medium mt-1.5">
             মেরামত, বেতন ও মেইনটেন্যান্স বাবদ
           </p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700">নিট লাভ / উদ্বৃত্ত</span>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">নিট লাভ / উদ্বৃত্ত</span>
             <div
-              className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+              className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                 netProfit >= 0 ? 'bg-teal-100 text-teal-800' : 'bg-rose-100 text-rose-800'
               }`}
             >
@@ -269,28 +269,28 @@ export default function ExpensesPage() {
             </div>
           </div>
           <p
-            className={`text-2xl font-black mt-2 ${
+            className={`text-xl sm:text-[22px] font-black mt-2.5 tracking-tight ${
               netProfit >= 0 ? 'text-slate-900' : 'text-rose-700'
             }`}
           >
             {netProfit < 0 ? '- ' : ''}৳ {toBn(Math.abs(netProfit))}
           </p>
-          <p className="text-[11px] text-emerald-800 font-bold mt-1">
+          <p className="text-[13px] text-emerald-800 font-bold mt-1.5">
             মোট আয় থেকে সকল খরচ বাদ দিয়ে
           </p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700">মোট খরচের এন্ট্রি</span>
-            <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">মোট খরচের এন্ট্রি</span>
+            <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
               <Receipt className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-2xl font-black text-slate-900 mt-2">
+          <p className="text-xl sm:text-[22px] font-black text-slate-900 mt-2.5 tracking-tight">
             {toBn(propertyExpenses.length)} টি
           </p>
-          <p className="text-[11px] text-slate-600 font-medium mt-1">
+          <p className="text-[13px] text-slate-700 font-medium mt-1.5">
             {toBn(categoryBreakdown.length)}টি খাতে নথিভুক্ত খরচ
           </p>
         </div>
@@ -386,23 +386,23 @@ export default function ExpensesPage() {
                     const meta = CATEGORY_META[exp.category] || CATEGORY_META.other;
                     return (
                       <tr key={exp.id} className="hover:bg-slate-50/70 transition">
-                        <td className="py-3.5 px-4 font-mono font-bold text-slate-700 whitespace-nowrap">
-                          {exp.date}
+                        <td className="py-3.5 px-4 font-bold text-slate-700 text-[13px] whitespace-nowrap">
+                          {toBnRaw(exp.date)}
                         </td>
                         <td className="py-3.5 px-4">
                           <div className="font-extrabold text-slate-900 text-sm">{exp.title}</div>
                           {exp.note && (
-                            <div className="text-[11px] text-slate-600 mt-0.5">{exp.note}</div>
+                            <div className="text-xs text-slate-600 mt-0.5">{exp.note}</div>
                           )}
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <span
-                            className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-bold border ${meta.color}`}
+                            className={`inline-block px-2.5 py-1 rounded-full text-xs font-bold border ${meta.color}`}
                           >
                             {meta.label}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-slate-800 whitespace-nowrap">
+                        <td className="py-3.5 px-4 font-bold text-slate-800 text-[13px] whitespace-nowrap">
                           {exp.paidBy}
                         </td>
                         <td className="py-3.5 px-4 text-right font-black text-rose-700 text-sm whitespace-nowrap">
@@ -412,7 +412,7 @@ export default function ExpensesPage() {
                           <button
                             onClick={() => {
                               if (isManager) {
-                                alert('খরচ ডিলিট করার অনুমতি শুধুমাত্র বাড়ির মালিকের (Owner) রয়েছে।');
+                                alert('খরচ ডিলিট করার অনুমতি শুধুমাত্র বাড়ির মালিকের রয়েছে।');
                                 return;
                               }
                               if (confirm('আপনি কি এই খরচের এন্ট্রিটি মুছতে চান?')) {

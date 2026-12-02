@@ -83,7 +83,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 href="/register"
                 onClick={() => exitDemoMode()}
-                className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-full text-[11px] font-black transition shadow-xs"
+                className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-black transition shadow-xs"
               >
                 <span>ফ্রি অ্যাকাউন্ট খুলুন</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -91,7 +91,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 href="/login"
                 onClick={() => exitDemoMode()}
-                className="inline-flex items-center bg-white/10 hover:bg-white/20 text-slate-100 border border-white/20 px-3 py-1 rounded-full text-[11px] font-bold transition"
+                className="inline-flex items-center bg-white/10 hover:bg-white/20 text-slate-100 border border-white/20 px-3 py-1 rounded-full text-xs font-bold transition"
               >
                 লগইন
               </Link>
@@ -147,15 +147,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-5 sm:py-6 lg:py-7">
             {children}
           </main>
-          <footer className="bg-white border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 print:hidden">
-            <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 flex flex-col sm:flex-row justify-between items-center gap-2">
+          <footer className="bg-white border-t border-slate-200/80 py-6 text-center text-[13px] text-slate-600 print:hidden">
+            <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 flex flex-col sm:flex-row justify-between items-center gap-2.5">
               <p>
-                © ২০২৬ <strong className="text-slate-800 font-bold">ভাড়া খাতা (VaraKhata)</strong> — বাংলাদেশের বাড়িওয়ালা ও মার্কেট মালিকদের বিশ্বস্ত সহচর।
-                <Link href="/admin" className="text-slate-400 hover:text-emerald-700 underline text-[11px] ml-3 transition-colors">
+                © ২০২৬ <strong className="text-slate-900 font-bold">ভাড়া খাতা</strong> — বাংলাদেশের বাড়িওয়ালা ও মার্কেট মালিকদের বিশ্বস্ত সহচর।
+                <Link href="/admin" className="text-slate-500 hover:text-emerald-700 underline text-xs ml-3 transition-colors">
                   অ্যাডমিন প্যানেল
                 </Link>
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold text-slate-600">
+              <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-slate-700">
                 <Link href="/privacy-policy" className="hover:text-emerald-700 transition-colors">গোপনীয়তা</Link>
                 <span>•</span>
                 <Link href="/terms" className="hover:text-emerald-700 transition-colors">শর্তাবলি</Link>

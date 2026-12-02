@@ -150,7 +150,7 @@ export default function RegisterPage() {
             <div>
               <div className="flex justify-between items-center mb-1">
                 <label className="block text-xs font-bold text-slate-700">একটি পাসওয়ার্ড দিন</label>
-                <span className="text-[11px] text-slate-400">(ঐচ্ছিক)</span>
+                <span className="text-xs text-slate-400">(ঐচ্ছিক)</span>
               </div>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />

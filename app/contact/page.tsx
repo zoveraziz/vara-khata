@@ -53,7 +53,7 @@ export default function ContactPage() {
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900">
             যোগাযোগ ও গ্রাহক সহায়তা (Support)
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 font-medium max-w-xl mx-auto">
+          <p className="text-[13.5px] sm:text-sm text-slate-600 font-medium max-w-xl mx-auto">
             সফটওয়্যার ব্যবহার, নতুন প্যাকেজ অ্যাক্টিভেশন বা যেকোনো পরামর্শের জন্য আমাদের সাথে সরাসরি যোগাযোগ করুন।
           </p>
         </div>
@@ -96,7 +96,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-sm font-black text-slate-900">সাপোর্ট সময়সূচি</h3>
-                  <p className="text-xs text-slate-600 mt-0.5 font-medium">
+                  <p className="text-[13px] text-slate-700 mt-0.5 font-medium">
                     প্রতিদিন সকাল ৯:০০টা থেকে রাত ১০:০০টা (সপ্তাহে ৭ দিন)
                   </p>
                 </div>
@@ -108,7 +108,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-sm font-black text-slate-900">অবস্থান</h3>
-                  <p className="text-xs text-slate-600 mt-0.5 font-medium">সিলেট, বাংলাদেশ</p>
+                  <p className="text-[13px] text-slate-700 mt-0.5 font-medium">সিলেট, বাংলাদেশ</p>
                 </div>
               </div>
             </div>
