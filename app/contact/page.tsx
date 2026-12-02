@@ -108,7 +108,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-sm font-black text-slate-900">অবস্থান</h3>
-                  <p className="text-xs text-slate-600 mt-0.5 font-medium">ঢাকা, বাংলাদেশ</p>
+                  <p className="text-xs text-slate-600 mt-0.5 font-medium">সিলেট, বাংলাদেশ</p>
                 </div>
               </div>
             </div>
