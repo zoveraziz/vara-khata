@@ -148,7 +148,7 @@ export default function Navbar() {
 
         {/* Row 1: Brand Logo, Property Switcher & User Profile */}
         <div className="border-b border-slate-200/80 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full max-w-7xl lg:max-w-none mx-auto px-4 sm:px-6 lg:px-6">
             <div className="flex items-center justify-between h-16">
               
               {/* Brand Logo & Name (Mobile/Tablet) + Active Page Title (Desktop Sidebar Mode) */}

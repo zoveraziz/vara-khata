@@ -66,7 +66,7 @@ export default function DesktopSidebar() {
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
         {NAV_GROUPS.map((group) => (
           <div key={group.title}>
-            <p className="px-3 mb-1.5 text-[11px] font-bold text-slate-400 tracking-wide">
+            <p className="px-3 mb-1.5 text-[11px] font-extrabold text-slate-600 tracking-wide">
               {group.title}
             </p>
             <div className="space-y-1">
@@ -80,17 +80,17 @@ export default function DesktopSidebar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] transition-all group ${
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] transition-all group ${
                       isActive
                         ? 'bg-emerald-700 text-white font-bold shadow-sm shadow-emerald-900/15'
-                        : 'text-slate-700 hover:bg-emerald-50/80 hover:text-emerald-900 font-semibold'
+                        : 'text-slate-900 hover:bg-emerald-50 hover:text-emerald-950 font-bold'
                     }`}
                   >
                     <Icon
                       className={`w-[18px] h-[18px] shrink-0 transition-colors ${
                         isActive
                           ? 'text-white'
-                          : 'text-slate-400 group-hover:text-emerald-700'
+                          : 'text-slate-700 group-hover:text-emerald-800'
                       }`}
                     />
                     <span className="truncate">{item.name}</span>
