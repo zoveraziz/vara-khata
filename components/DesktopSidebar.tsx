@@ -63,13 +63,13 @@ export default function DesktopSidebar() {
       </div>
 
       {/* Grouped Navigation Links */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      <nav className="flex-1 overflow-y-auto px-3.5 py-5 space-y-6">
         {NAV_GROUPS.map((group) => (
           <div key={group.title}>
-            <p className="px-3 mb-1.5 text-[11px] font-extrabold text-slate-600 tracking-wide">
+            <p className="px-3 mb-2 text-[11px] font-extrabold text-slate-600 tracking-wide">
               {group.title}
             </p>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
                 const isActive =

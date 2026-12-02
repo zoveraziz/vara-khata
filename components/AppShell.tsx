@@ -144,11 +144,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex-1 flex flex-col min-w-0">
           <Navbar />
           <SubscriptionModal />
-          <main className="flex-1 w-full max-w-[1440px] lg:max-w-none mx-auto p-4 sm:p-6 lg:px-6 lg:py-6">
+          <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-5 sm:py-6 lg:py-7">
             {children}
           </main>
           <footer className="bg-white border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 print:hidden">
-            <div className="w-full px-4 sm:px-6 lg:px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 flex flex-col sm:flex-row justify-between items-center gap-2">
               <p>
                 © ২০২৬ <strong className="text-slate-800 font-bold">ভাড়া খাতা (VaraKhata)</strong> — বাংলাদেশের বাড়িওয়ালা ও মার্কেট মালিকদের বিশ্বস্ত সহচর।
                 <Link href="/admin" className="text-slate-400 hover:text-emerald-700 underline text-[11px] ml-3 transition-colors">
