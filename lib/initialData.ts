@@ -1,4 +1,4 @@
-import { Property, Flat, Tenant, Bill, PaymentRecord, ReminderSettings, ReminderLog, CashHandoverRecord } from '@/types';
+import { Property, Flat, Tenant, Bill, PaymentRecord, ReminderSettings, ReminderLog, CashHandoverRecord, ExpenseRecord, BuildingNotice, ParkingSlot } from '@/types';
 
 // Fresh start: zero pre-filled demo entries
 export const initialProperties: Property[] = [];
@@ -24,6 +24,12 @@ export const initialReminderSettings: ReminderSettings = {
 export const initialReminderLogs: ReminderLog[] = [];
 
 export const initialHandovers: CashHandoverRecord[] = [];
+
+export const initialExpenses: ExpenseRecord[] = [];
+
+export const initialNotices: BuildingNotice[] = [];
+
+export const initialParkingSlots: ParkingSlot[] = [];
 
 export const FRESH_RESET_KEY = 'vk_fresh_reset_v1';
 

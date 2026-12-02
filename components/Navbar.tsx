@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useApp } from '@/context/AppContext';
 import { useAuth, UserRole } from '@/context/AuthContext';
 import BrandLogo from '@/components/BrandLogo';
+import PwaInstallButton from '@/components/PwaInstallButton';
 import {
   Building2,
   LayoutDashboard,
@@ -24,6 +25,8 @@ import {
   Check,
   ChevronDown,
   Crown,
+  BarChart3,
+  Megaphone,
 } from 'lucide-react';
 
 // Modular Role Toggle: Set to false to keep UI 100% clean and simple until landlord requests activation
@@ -58,14 +61,18 @@ export default function Navbar() {
   const [staffPhone, setStaffPhone] = useState(managerStaff?.phone || '');
   const [staffSavedMsg, setStaffSavedMsg] = useState(false);
 
-  // Don't render App Navbar on public Landing Page or Login / Register
+  // Don't render App Navbar on public Landing Page or Login / Register / Legal
   if (
     pathname === '/' ||
     pathname === '/landing' ||
     pathname === '/login' ||
     pathname === '/register' ||
     pathname === '/receipt' ||
-    pathname === '/admin'
+    pathname === '/admin' ||
+    pathname === '/privacy-policy' ||
+    pathname === '/terms' ||
+    pathname === '/refund-policy' ||
+    pathname === '/contact'
   ) {
     return null;
   }
@@ -78,8 +85,10 @@ export default function Navbar() {
     { name: 'ড্যাশবোর্ড', href: '/dashboard', icon: LayoutDashboard },
     { name: 'ফ্ল্যাট ও ইউনিট', href: '/flats', icon: DoorOpen },
     { name: 'ভাড়াটিয়া তালিকা', href: '/tenants', icon: Users2 },
-    { name: 'মাসিক বিল ও হিসাব', href: '/bills', icon: Receipt },
+    { name: 'মাসিক বিল', href: '/bills', icon: Receipt },
     { name: 'পেমেন্ট রেকর্ড', href: '/payments', icon: CreditCard },
+    { name: 'খরচ ও রিপোর্ট', href: '/expenses', icon: BarChart3 },
+    { name: 'নোটিশ ও পার্কিং', href: '/notices', icon: Megaphone },
     { name: 'অটো রিমাইন্ডার', href: '/reminders', icon: Bell },
     { name: 'টু-লেট নোটিশ', href: '/to-let', icon: FileSpreadsheet },
   ];
@@ -351,9 +360,9 @@ export default function Navbar() {
         </div>
 
         {/* Row 2: Dedicated Navigation Tab Bar */}
-        <div className="bg-slate-100/90 border-b border-slate-200 py-2.5 hidden md:block">
+        <div className="bg-slate-100/90 border-b border-slate-200 py-2 hidden md:block">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav className="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+            <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = pathname === item.href;
@@ -361,13 +370,13 @@ export default function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all border shadow-2xs ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all border shadow-2xs ${
                       isActive
                         ? 'bg-white text-emerald-950 border-2 border-emerald-600 shadow-sm font-black ring-1 ring-emerald-500/40'
                         : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50 hover:text-black hover:border-slate-400 font-bold'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-700' : 'text-slate-950'}`} />
+                    <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-emerald-700' : 'text-slate-950'}`} />
                     <span className="whitespace-nowrap text-slate-950">{item.name}</span>
                   </Link>
                 );
@@ -409,8 +418,9 @@ export default function Navbar() {
               })}
             </div>
 
-            {/* Bottom Actions: User Role & Logout in a Rounded Box */}
-            <div className="pt-1">
+            {/* Bottom Actions: Install PWA & User Role & Logout */}
+            <div className="pt-1 space-y-2">
+              <PwaInstallButton variant="mobile-menu" />
               <div className="bg-white border border-slate-300 rounded-2xl p-3 flex items-center justify-between shadow-2xs">
                 <span className="text-xs font-bold text-slate-950 flex items-center gap-1.5">
                   <span className="text-sm">{isOwner ? '👑' : '👔'}</span>

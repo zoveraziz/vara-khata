@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useSiteContent } from '@/context/SiteContentContext';
 import BrandLogo from '@/components/BrandLogo';
+import PwaInstallButton from '@/components/PwaInstallButton';
 
 export default function HomePage() {
   const { content: siteContent } = useSiteContent();
@@ -184,6 +185,9 @@ export default function HomePage() {
               <Sparkles className="w-4 h-4 text-emerald-700" />
               <span>সরাসরি লাইভ ডেমো</span>
             </Link>
+
+            {/* Tab 5.5: PWA Install App Button */}
+            <PwaInstallButton variant="mobile-menu" />
 
             {/* Tab 6: Login Button */}
             <Link
@@ -1008,33 +1012,57 @@ export default function HomePage() {
                   <Mail className="w-4 h-4 text-slate-500" />
                   <span>ইমেইল: {siteContent.contact.email}</span>
                 </a>
+                <PwaInstallButton variant="header" />
               </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* 10. Footer (Clean White/Slate) */}
-      <footer className="bg-white border-t border-slate-200 py-12 relative z-10 text-xs text-slate-600 font-medium">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <Link href="/" className="flex items-center group">
-            <BrandLogo size="sm" showSubtitle={true} lang={lang} />
-          </Link>
+      {/* 10. Footer (Clean White/Slate with Legal & Support Links) */}
+      <footer className="bg-white border-t border-slate-200 py-10 relative z-10 text-xs text-slate-600 font-medium">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+            <Link href="/" className="flex items-center group">
+              <BrandLogo size="sm" showSubtitle={true} lang={lang} />
+            </Link>
 
-          <div className="flex items-center gap-6">
-            {siteContent.footer.links.map((link, idx) => (
-              <Link
-                key={idx}
-                href={link.href}
-                className="hover:text-emerald-800 transition-colors font-bold text-slate-700"
-              >
-                {link.label}
-              </Link>
-            ))}
+            <div className="flex flex-wrap items-center justify-center gap-5">
+              {siteContent.footer.links.map((link, idx) => (
+                <Link
+                  key={idx}
+                  href={link.href}
+                  className="hover:text-emerald-800 transition-colors font-bold text-slate-700"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="text-slate-600">
+              {siteContent.brand.copyright}
+            </div>
           </div>
 
-          <div className="text-slate-600">
-            {siteContent.brand.copyright}
+          <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-[11px] text-slate-500 font-semibold">
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link href="/privacy-policy" className="hover:text-emerald-800 transition-colors">
+                গোপনীয়তা নীতিমালা (Privacy Policy)
+              </Link>
+              <span>•</span>
+              <Link href="/terms" className="hover:text-emerald-800 transition-colors">
+                ব্যবহারের শর্তাবলি (Terms)
+              </Link>
+              <span>•</span>
+              <Link href="/refund-policy" className="hover:text-emerald-800 transition-colors">
+                রিফান্ড নীতিমালা (Refund Policy)
+              </Link>
+              <span>•</span>
+              <Link href="/contact" className="hover:text-emerald-800 transition-colors">
+                যোগাযোগ ও সাপোর্ট
+              </Link>
+            </div>
+            <span className="text-emerald-800 font-bold">বাংলাদেশের স্মার্ট প্রপটেক প্ল্যাটফর্ম</span>
           </div>
         </div>
       </footer>

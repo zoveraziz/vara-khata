@@ -21,7 +21,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     pathname === '/login' ||
     pathname === '/register' ||
     pathname === '/receipt' ||
-    pathname === '/admin';
+    pathname === '/admin' ||
+    pathname === '/privacy-policy' ||
+    pathname === '/terms' ||
+    pathname === '/refund-policy' ||
+    pathname === '/contact';
 
   // Handle ?demo=true query param & protect real app routes from unauthenticated access
   useEffect(() => {
@@ -147,9 +151,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               অ্যাডমিন প্যানেল
             </Link>
           </p>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <p className="text-emerald-700 font-bold">১০০% সুরক্ষিত ও নির্ভুল হিসাব</p>
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold text-slate-600">
+            <Link href="/privacy-policy" className="hover:text-emerald-700 transition-colors">গোপনীয়তা</Link>
+            <span>•</span>
+            <Link href="/terms" className="hover:text-emerald-700 transition-colors">শর্তাবলি</Link>
+            <span>•</span>
+            <Link href="/refund-policy" className="hover:text-emerald-700 transition-colors">রিফান্ড</Link>
+            <span>•</span>
+            <Link href="/contact" className="hover:text-emerald-700 transition-colors">যোগাযোগ</Link>
           </div>
         </div>
       </footer>

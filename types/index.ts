@@ -165,3 +165,48 @@ export interface SubscriptionRequest {
   submittedAt: string;
   status: 'pending' | 'approved' | 'rejected';
 }
+
+export type ExpenseCategory =
+  | 'repair'
+  | 'salary'
+  | 'utility'
+  | 'lift_generator'
+  | 'cleaning'
+  | 'tax_govt'
+  | 'other';
+
+export interface ExpenseRecord {
+  id: string;
+  propertyId: string;
+  title: string;
+  category: ExpenseCategory;
+  amount: number;
+  date: string;
+  paidBy: string;
+  note?: string;
+}
+
+export type NoticeCategory = 'general' | 'maintenance' | 'meeting' | 'urgent';
+
+export interface BuildingNotice {
+  id: string;
+  propertyId: string;
+  title: string;
+  body: string;
+  category: NoticeCategory;
+  date: string;
+  createdAt: string;
+}
+
+export interface ParkingSlot {
+  id: string;
+  propertyId: string;
+  slotNo: string;
+  vehicleType: 'car' | 'bike';
+  vehicleNo?: string;
+  ownerName?: string;
+  phone?: string;
+  flatName?: string;
+  monthlyRent: number;
+  status: 'occupied' | 'vacant';
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Property, Flat, Tenant, Bill, PaymentRecord, PaymentMethod, PaymentStatus, ReminderSettings, ReminderLog, Subscription, SubscriptionPlanId, SubscriptionStatus, SubscriptionRequest } from '@/types';
+import { Property, Flat, Tenant, Bill, PaymentRecord, PaymentMethod, PaymentStatus, ReminderSettings, ReminderLog, Subscription, SubscriptionPlanId, SubscriptionStatus, SubscriptionRequest, ExpenseRecord, BuildingNotice, ParkingSlot } from '@/types';
 import {
   initialProperties,
   initialFlats,
@@ -10,6 +10,9 @@ import {
   initialPayments,
   initialReminderSettings,
   initialReminderLogs,
+  initialExpenses,
+  initialNotices,
+  initialParkingSlots,
   ensureFreshResetOnce,
 } from '@/lib/initialData';
 import {
@@ -21,6 +24,9 @@ import {
   demoReminderSettings,
   demoReminderLogs,
   demoSubscription,
+  demoExpenses,
+  demoNotices,
+  demoParkingSlots,
 } from '@/lib/demoData';
 import { useAuth } from '@/context/AuthContext';
 
@@ -104,6 +110,22 @@ interface AppContextType {
   }) => void;
   approveSubscriptionRequest: (requestId: string) => void;
   rejectSubscriptionRequest: (requestId: string) => void;
+
+  // Expense Tracker Actions & State
+  expenses: ExpenseRecord[];
+  addExpense: (expense: Omit<ExpenseRecord, 'id'>) => void;
+  deleteExpense: (id: string) => void;
+
+  // Building Notice Board Actions & State
+  notices: BuildingNotice[];
+  addNotice: (notice: Omit<BuildingNotice, 'id' | 'createdAt'>) => void;
+  deleteNotice: (id: string) => void;
+
+  // Garage & Parking Actions & State
+  parkingSlots: ParkingSlot[];
+  addParkingSlot: (slot: Omit<ParkingSlot, 'id'>) => void;
+  updateParkingSlot: (id: string, updates: Partial<ParkingSlot>) => void;
+  deleteParkingSlot: (id: string) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -185,6 +207,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [showSubscriptionModal, setShowSubscriptionModal] = useState<boolean>(false);
   const [subscriptionModalReason, setSubscriptionModalReason] = useState<string>('');
   const [subscriptionRequests, setSubscriptionRequests] = useState<SubscriptionRequest[]>([]);
+  const [expenses, setExpenses] = useState<ExpenseRecord[]>(initialExpenses);
+  const [notices, setNotices] = useState<BuildingNotice[]>(initialNotices);
+  const [parkingSlots, setParkingSlots] = useState<ParkingSlot[]>(initialParkingSlots);
 
   // Isolated storage router: Demo Mode -> sessionStorage ('vk_demo_*'), Real User -> localStorage ('vk_u_<id>_*')
   const saveToStorage = (key: string, data: any) => {
@@ -251,6 +276,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setReminderLogs(readDemo<ReminderLog[]>('vk_reminder_logs', demoReminderLogs));
         setSubscription(readDemo<Subscription>('vk_subscription_v1', demoSubscription));
         setSubscriptionRequests(readDemo<SubscriptionRequest[]>('vk_sub_requests_v1', []));
+        setExpenses(readDemo<ExpenseRecord[]>('vk_expenses', demoExpenses));
+        setNotices(readDemo<BuildingNotice[]>('vk_notices', demoNotices));
+        setParkingSlots(readDemo<ParkingSlot[]>('vk_parking', demoParkingSlots));
       } else if (currentUser) {
         // REAL USER ACCOUNT MODE (100% fresh per-user localStorage namespace)
         const prefix = `vk_u_${currentUser.id}_`;
@@ -298,6 +326,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setReminderLogs(readUser<ReminderLog[]>('vk_reminder_logs', []));
         setSubscription(readUser<Subscription>('vk_subscription_v1', defaultSubscription));
         setSubscriptionRequests(globalReqs);
+        setExpenses(readUser<ExpenseRecord[]>('vk_expenses', []));
+        setNotices(readUser<BuildingNotice[]>('vk_notices', []));
+        setParkingSlots(readUser<ParkingSlot[]>('vk_parking', []));
       } else {
         // Logged out & not in Demo Mode: keep completely clean empty state (and still expose globalReqs for /admin)
         setProperties([]);
@@ -310,6 +341,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setReminderLogs([]);
         setSubscription(defaultSubscription);
         setSubscriptionRequests(globalReqs);
+        setExpenses([]);
+        setNotices([]);
+        setParkingSlots([]);
       }
     } catch (e) {
       console.warn('AppContext storage load error', e);
@@ -931,6 +965,64 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  // Expense Handlers
+  const addExpense = (expenseData: Omit<ExpenseRecord, 'id'>) => {
+    const newExp: ExpenseRecord = {
+      ...expenseData,
+      id: `exp-${Date.now()}`,
+    };
+    const updated = [newExp, ...expenses];
+    setExpenses(updated);
+    saveToStorage('vk_expenses', updated);
+  };
+
+  const deleteExpense = (id: string) => {
+    const updated = expenses.filter((e) => e.id !== id);
+    setExpenses(updated);
+    saveToStorage('vk_expenses', updated);
+  };
+
+  // Building Notice Handlers
+  const addNotice = (noticeData: Omit<BuildingNotice, 'id' | 'createdAt'>) => {
+    const newNotice: BuildingNotice = {
+      ...noticeData,
+      id: `not-${Date.now()}`,
+      createdAt: new Date().toISOString().split('T')[0],
+    };
+    const updated = [newNotice, ...notices];
+    setNotices(updated);
+    saveToStorage('vk_notices', updated);
+  };
+
+  const deleteNotice = (id: string) => {
+    const updated = notices.filter((n) => n.id !== id);
+    setNotices(updated);
+    saveToStorage('vk_notices', updated);
+  };
+
+  // Garage / Parking Slot Handlers
+  const addParkingSlot = (slotData: Omit<ParkingSlot, 'id'>) => {
+    const newSlot: ParkingSlot = {
+      ...slotData,
+      id: `park-${Date.now()}`,
+    };
+    const updated = [...parkingSlots, newSlot];
+    setParkingSlots(updated);
+    saveToStorage('vk_parking', updated);
+  };
+
+  const updateParkingSlot = (id: string, updates: Partial<ParkingSlot>) => {
+    const updated = parkingSlots.map((s) => (s.id === id ? { ...s, ...updates } : s));
+    setParkingSlots(updated);
+    saveToStorage('vk_parking', updated);
+  };
+
+  const deleteParkingSlot = (id: string) => {
+    const updated = parkingSlots.filter((s) => s.id !== id);
+    setParkingSlots(updated);
+    saveToStorage('vk_parking', updated);
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -973,6 +1065,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         submitSubscriptionRequest,
         approveSubscriptionRequest,
         rejectSubscriptionRequest,
+        expenses,
+        addExpense,
+        deleteExpense,
+        notices,
+        addNotice,
+        deleteNotice,
+        parkingSlots,
+        addParkingSlot,
+        updateParkingSlot,
+        deleteParkingSlot,
       }}
     >
       {children}

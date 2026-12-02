@@ -1,4 +1,4 @@
-import { Property, Flat, Tenant, Bill, PaymentRecord, ReminderSettings, ReminderLog, Subscription } from '@/types';
+import { Property, Flat, Tenant, Bill, PaymentRecord, ReminderSettings, ReminderLog, Subscription, ExpenseRecord, BuildingNotice, ParkingSlot } from '@/types';
 
 // Isolated Demo Sandbox Data — NEVER touches real user accounts or database
 export const demoProperties: Property[] = [
@@ -331,3 +331,102 @@ export const demoSubscription: Subscription = {
   maxFlats: 15,
   price: 399,
 };
+
+export const demoExpenses: ExpenseRecord[] = [
+  {
+    id: 'demo-exp-1',
+    propertyId: 'demo-prop-1',
+    title: 'দারোয়ান ও কেয়ারটেকারের মাসিক বেতন',
+    category: 'salary',
+    amount: 8500,
+    date: '2026-12-01',
+    paidBy: 'বাড়িওয়ালা',
+    note: 'ডিসেম্বর ২০২৬ মাসের বেতন নগদ পরিশোধ',
+  },
+  {
+    id: 'demo-exp-2',
+    propertyId: 'demo-prop-1',
+    title: 'লিফট ও জেনারেটর সার্ভিসিং এবং ডিজেল',
+    category: 'lift_generator',
+    amount: 4200,
+    date: '2026-12-02',
+    paidBy: 'বাড়িওয়ালা',
+    note: 'জেনারেটর অয়েল চেঞ্জ ও ২৫ লিটার ডিজেল',
+  },
+  {
+    id: 'demo-exp-3',
+    propertyId: 'demo-prop-1',
+    title: 'ছাদের পানির পাম্প ও পাইপলাইন মেরামত',
+    category: 'repair',
+    amount: 2300,
+    date: '2026-11-26',
+    paidBy: 'ম্যানেজার',
+    note: 'মিস্ত্রি বিল ও নতুন সুইচ লাগানো',
+  },
+  {
+    id: 'demo-exp-4',
+    propertyId: 'demo-prop-1',
+    title: 'সিঁড়ি ও গ্যারেজ পরিচ্ছন্নতা সামগ্রী',
+    category: 'cleaning',
+    amount: 1200,
+    date: '2026-11-20',
+    paidBy: 'ম্যানেজার',
+    note: 'মাসিক পরিষ্কার ও ময়লা অপসারণ বিল',
+  },
+];
+
+export const demoNotices: BuildingNotice[] = [
+  {
+    id: 'demo-not-1',
+    propertyId: 'demo-prop-1',
+    title: 'পানির ট্যাংক পরিষ্কার সংক্রান্ত জরুরি নোটিশ',
+    body: 'সম্মানিত সকল ভাড়াটিয়াদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী শুক্রবার সকাল ৯:০০টা থেকে দুপুর ১২:০০টা পর্যন্ত ভবনের পানির রিজার্ভ ও ছাদের ট্যাংক পরিষ্কার করা হবে। উক্ত সময়ে পানি সরবরাহ সাময়িকভাবে বন্ধ থাকবে। অনুগ্রহ করে আগে থেকেই প্রয়োজনীয় পানি সংরক্ষণ করে রাখুন।',
+    category: 'maintenance',
+    date: '2026-12-02',
+    createdAt: '2026-12-02',
+  },
+  {
+    id: 'demo-not-2',
+    propertyId: 'demo-prop-1',
+    title: 'মাসের ৫ তারিখের মধ্যে ভাড়া ও ইউটিলিটি পরিশোধের অনুরোধ',
+    body: 'সকল ফ্ল্যাটের সম্মানিত ভাড়াটিয়াদের বিনীত অনুরোধ করা যাচ্ছে যে, ভবনের নিয়মিত রক্ষণাবেক্ষণ ও ইউটিলিটি বিল পরিশোধের সুবিধার্থে প্রতি মাসের ১ থেকে ৫ তারিখের মধ্যে মাসিক ভাড়া পরিশোধ করে ডিজিটাল মানি রিসিট সংগ্রহ করুন। ধন্যবাদ।',
+    category: 'general',
+    date: '2026-12-01',
+    createdAt: '2026-12-01',
+  },
+];
+
+export const demoParkingSlots: ParkingSlot[] = [
+  {
+    id: 'demo-park-1',
+    propertyId: 'demo-prop-1',
+    slotNo: 'P-01 (কার)',
+    vehicleType: 'car',
+    vehicleNo: 'ঢাকা মেট্রো-গ ৩৫-৪৪৯২',
+    ownerName: 'মোঃ রফিকুল ইসলাম',
+    phone: '01711987654',
+    flatName: 'ফ্ল্যাট ১-এ (1A)',
+    monthlyRent: 3000,
+    status: 'occupied',
+  },
+  {
+    id: 'demo-park-2',
+    propertyId: 'demo-prop-1',
+    slotNo: 'B-01 (বাইক)',
+    vehicleType: 'bike',
+    vehicleNo: 'ঢাকা মেট্রো-ল ৪৮-১২৯০',
+    ownerName: 'ইঞ্জিনিয়ার তানভীর আহমেদ',
+    phone: '01822334455',
+    flatName: 'ফ্ল্যাট ১-বি (1B)',
+    monthlyRent: 800,
+    status: 'occupied',
+  },
+  {
+    id: 'demo-park-3',
+    propertyId: 'demo-prop-1',
+    slotNo: 'P-02 (কার)',
+    vehicleType: 'car',
+    monthlyRent: 3000,
+    status: 'vacant',
+  },
+];
