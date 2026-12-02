@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Navbar from './Navbar';
+import DesktopSidebar from './DesktopSidebar';
 import SubscriptionModal from './SubscriptionModal';
 import { useApp } from '@/context/AppContext';
 import { useAuth } from '@/context/AuthContext';
@@ -138,30 +139,35 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      <Navbar />
-      <SubscriptionModal />
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
-        {children}
-      </main>
-      <footer className="bg-white border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 print:hidden">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p>
-            © ২০২৬ <strong className="text-slate-800 font-bold">ভাড়া খাতা (VaraKhata)</strong> — বাংলাদেশের বাড়িওয়ালা ও মার্কেট মালিকদের বিশ্বস্ত সহচর।
-            <Link href="/admin" className="text-slate-400 hover:text-emerald-700 underline text-[11px] ml-3 transition-colors">
-              অ্যাডমিন প্যানেল
-            </Link>
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold text-slate-600">
-            <Link href="/privacy-policy" className="hover:text-emerald-700 transition-colors">গোপনীয়তা</Link>
-            <span>•</span>
-            <Link href="/terms" className="hover:text-emerald-700 transition-colors">শর্তাবলি</Link>
-            <span>•</span>
-            <Link href="/refund-policy" className="hover:text-emerald-700 transition-colors">রিফান্ড</Link>
-            <span>•</span>
-            <Link href="/contact" className="hover:text-emerald-700 transition-colors">যোগাযোগ</Link>
-          </div>
+      <div className="flex flex-1 min-w-0">
+        <DesktopSidebar />
+        <div className="flex-1 flex flex-col min-w-0">
+          <Navbar />
+          <SubscriptionModal />
+          <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+            {children}
+          </main>
+          <footer className="bg-white border-t border-slate-200/80 py-6 text-center text-xs text-slate-500 print:hidden">
+            <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+              <p>
+                © ২০২৬ <strong className="text-slate-800 font-bold">ভাড়া খাতা (VaraKhata)</strong> — বাংলাদেশের বাড়িওয়ালা ও মার্কেট মালিকদের বিশ্বস্ত সহচর।
+                <Link href="/admin" className="text-slate-400 hover:text-emerald-700 underline text-[11px] ml-3 transition-colors">
+                  অ্যাডমিন প্যানেল
+                </Link>
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold text-slate-600">
+                <Link href="/privacy-policy" className="hover:text-emerald-700 transition-colors">গোপনীয়তা</Link>
+                <span>•</span>
+                <Link href="/terms" className="hover:text-emerald-700 transition-colors">শর্তাবলি</Link>
+                <span>•</span>
+                <Link href="/refund-policy" className="hover:text-emerald-700 transition-colors">রিফান্ড</Link>
+                <span>•</span>
+                <Link href="/contact" className="hover:text-emerald-700 transition-colors">যোগাযোগ</Link>
+              </div>
+            </div>
+          </footer>
         </div>
-      </footer>
+      </div>
     </>
   );
 }

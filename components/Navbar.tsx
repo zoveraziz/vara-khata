@@ -151,7 +151,7 @@ export default function Navbar() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between h-16">
               
-              {/* Brand Logo & Name */}
+              {/* Brand Logo & Name (Mobile/Tablet) + Active Page Title (Desktop Sidebar Mode) */}
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -161,9 +161,29 @@ export default function Navbar() {
                   {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
 
-                <Link href="/dashboard" className="flex items-center group">
+                <Link href="/dashboard" className="flex lg:hidden items-center group">
                   <BrandLogo size="md" showSubtitle={true} />
                 </Link>
+
+                {(() => {
+                  const activeNav =
+                    navItems.find(
+                      (item) =>
+                        pathname === item.href ||
+                        (item.href === '/tenants' && pathname.startsWith('/tenants/'))
+                    ) || navItems[0];
+                  const ActiveIcon = activeNav.icon;
+                  return (
+                    <div className="hidden lg:flex items-center gap-2.5">
+                      <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center shrink-0">
+                        <ActiveIcon className="w-4 h-4" />
+                      </span>
+                      <span className="text-base font-black text-slate-900 tracking-tight">
+                        {activeNav.name}
+                      </span>
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Right Side: Property Switcher & Role & User Info */}
@@ -359,8 +379,8 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Row 2: Dedicated Navigation Tab Bar */}
-        <div className="bg-slate-100/90 border-b border-slate-200 py-2 hidden md:block">
+        {/* Row 2: Dedicated Navigation Tab Bar (Tablet only; Desktop uses Left Grouped Sidebar) */}
+        <div className="bg-slate-100/90 border-b border-slate-200 py-2 hidden md:block lg:hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {navItems.map((item) => {
