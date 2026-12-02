@@ -6,7 +6,7 @@ import BrandLogo from '@/components/BrandLogo';
 import {
   PARTNER_COMMISSION_TIERS,
   MIN_WITHDRAWAL_BDT,
-  getPartnerTierRate,
+  calculateProgressiveMonthlyCommission,
   registerPartnerAgent,
 } from '@/lib/partnerStore';
 import { toBn, toBnRaw } from '@/lib/bengali';
@@ -36,9 +36,11 @@ export default function PartnerPage() {
   const [calcCount, setCalcCount] = useState<number>(150);
 
   const planPrice = calcPlan === 'samiti' ? 999 : 399;
-  const calcRate = getPartnerTierRate(calcCount);
-  const monthlyIncome = Math.round(calcCount * planPrice * (calcRate / 100));
-  const yearlyIncome = monthlyIncome * 12;
+  const {
+    monthlyIncome,
+    yearlyIncome,
+    topTierRate: calcRate,
+  } = calculateProgressiveMonthlyCommission(calcCount, planPrice);
 
   // Application Form State
   const [name, setName] = useState('');
@@ -307,7 +309,7 @@ export default function PartnerPage() {
             {/* Result Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
-                <div className="text-[13px] font-extrabold text-emerald-900">কমিশন হার</div>
+                <div className="text-[13px] font-extrabold text-emerald-900">সর্বোচ্চ সক্রিয় স্ল্যাব</div>
                 <div className="text-xl sm:text-[22px] font-black text-emerald-800 mt-1">
                   {toBn(calcRate)}%
                 </div>
@@ -325,6 +327,10 @@ export default function PartnerPage() {
                 </div>
               </div>
             </div>
+
+            <p className="text-xs text-slate-600 font-semibold leading-relaxed bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+              📌 <strong>ধাপে ধাপে (প্রগ্রেসিভ) হিসাব:</strong> প্রথম ১–১০০টি পেইড অ্যাকাউন্টে ১০%, ১০১–২০০তম অ্যাকাউন্টে ১৫%, ২০১–৩০০তম অ্যাকাউন্টে ২০%, ৩০১–৫০০তম অ্যাকাউন্টে ২৫% এবং ৫০১তম থেকে ওপরের অ্যাকাউন্টে ৩০% হারে কমিশন হিসাব হয়।
+            </p>
           </div>
 
           {/* 5-Tier Commission Structure */}
@@ -367,7 +373,7 @@ export default function PartnerPage() {
             </div>
 
             <p className="text-xs text-slate-600 font-medium leading-relaxed">
-              * ফ্রি বা ট্রায়াল অ্যাকাউন্টের জন্য কোনো কমিশন যুক্ত হয় না এবং এক অ্যাকাউন্টে একাধিক ভবন যোগ করলে স্ল্যাব বাড়ে না।
+              * কমিশন সিরিয়াল অনুযায়ী ধাপে ধাপে হিসাব হয় (১–১০০টিতে ১০%, পরের ১০১–২০০টিতে ১৫% ইত্যাদি)। ফ্রি বা ট্রায়াল অ্যাকাউন্টে কোনো কমিশন নেই এবং এক অ্যাকাউন্টে একাধিক ভবন যোগ করলে স্ল্যাব বাড়ে না।
             </p>
           </div>
         </section>

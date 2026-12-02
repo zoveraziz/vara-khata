@@ -30,6 +30,44 @@ export function getPartnerTierRate(activePaidAccounts: number): number {
   return 10;
 }
 
+/**
+ * Progressive (slab-by-slab) monthly commission calculation:
+ * - Accounts 1–100: 10%
+ * - Accounts 101–200: 15%
+ * - Accounts 201–300: 20%
+ * - Accounts 301–500: 25%
+ * - Accounts 501+: 30%
+ */
+export function calculateProgressiveMonthlyCommission(
+  activePaidAccounts: number,
+  planPrice: number
+): { monthlyIncome: number; yearlyIncome: number; topTierRate: number } {
+  let remaining = Math.max(0, activePaidAccounts);
+  let total = 0;
+
+  const slabs: Array<{ cap: number; rate: number }> = [
+    { cap: 100, rate: 0.10 }, // 1–100
+    { cap: 100, rate: 0.15 }, // 101–200
+    { cap: 100, rate: 0.20 }, // 201–300
+    { cap: 200, rate: 0.25 }, // 301–500
+    { cap: Infinity, rate: 0.30 }, // 501+
+  ];
+
+  for (const slab of slabs) {
+    if (remaining <= 0) break;
+    const inThisSlab = Math.min(remaining, slab.cap);
+    total += inThisSlab * planPrice * slab.rate;
+    remaining -= inThisSlab;
+  }
+
+  const monthlyIncome = Math.round(total);
+  return {
+    monthlyIncome,
+    yearlyIncome: monthlyIncome * 12,
+    topTierRate: getPartnerTierRate(activePaidAccounts),
+  };
+}
+
 export function normalizePhone(phone: string): string {
   return phone.replace(/[^\d]/g, '').replace(/^88/, '');
 }
