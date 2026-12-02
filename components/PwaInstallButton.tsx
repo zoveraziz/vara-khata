@@ -82,7 +82,7 @@ export default function PwaInstallButton({
 
   const buttonClasses =
     variant === 'mobile-menu'
-      ? `w-full px-4 py-2.5 rounded-xl text-sm font-bold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all flex items-center justify-center gap-2 shadow-2xs cursor-pointer ${className}`
+      ? `w-full px-4 py-3 rounded-2xl text-[15px] font-extrabold text-black bg-white hover:bg-slate-50 border border-slate-300 transition-all flex items-center justify-center gap-2 shadow-2xs cursor-pointer ${className}`
       : variant === 'banner'
       ? `inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition cursor-pointer ${className}`
       : `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 transition shadow-2xs cursor-pointer ${className}`;
