@@ -764,13 +764,13 @@ export default function HomePage() {
                   key={i}
                   className="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all space-y-3.5"
                 >
-                  <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
-                    <span className="text-xs font-bold text-slate-700 tracking-wide">
+                  <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
+                    <span className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 flex items-center justify-center font-black text-xs shrink-0">
+                      {['০১', '০২', '০৩', '০৪', '০৫', '০৬'][i] ?? `০${i + 1}`}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-snug">
                       {card.topic}
-                    </span>
-                    <span className="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">
-                      {card.tag}
-                    </span>
+                    </h3>
                   </div>
 
                   {/* Problem (Red) */}
@@ -778,11 +778,11 @@ export default function HomePage() {
                     <span className="w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center font-black text-xs shrink-0 mt-0.5 shadow-2xs">
                       ✕
                     </span>
-                    <div className="leading-tight">
-                      <h4 className="text-sm font-black text-rose-950">
+                    <div className="leading-snug">
+                      <h4 className="text-sm font-bold text-rose-950">
                         {card.problemTitle}
                       </h4>
-                      <p className="text-xs font-semibold text-rose-800/90 mt-1">
+                      <p className="text-xs sm:text-[13px] font-medium text-rose-800/90 mt-1 leading-relaxed">
                         {card.problemDesc}
                       </p>
                     </div>
@@ -793,11 +793,11 @@ export default function HomePage() {
                     <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-xs shrink-0 mt-0.5 shadow-2xs">
                       ✓
                     </span>
-                    <div className="leading-tight">
-                      <h4 className="text-sm font-black text-emerald-950">
+                    <div className="leading-snug">
+                      <h4 className="text-sm font-bold text-emerald-950">
                         {card.solutionTitle}
                       </h4>
-                      <p className="text-xs font-semibold text-emerald-800 mt-1">
+                      <p className="text-xs sm:text-[13px] font-medium text-emerald-800 mt-1 leading-relaxed">
                         {card.solutionDesc}
                       </p>
                     </div>
