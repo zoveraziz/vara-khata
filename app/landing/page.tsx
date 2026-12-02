@@ -23,6 +23,8 @@ import {
   Calculator,
   Bell,
   Database,
+  BarChart3,
+  Megaphone,
 } from 'lucide-react';
 import { useSiteContent } from '@/context/SiteContentContext';
 import BrandLogo from '@/components/BrandLogo';
@@ -571,9 +573,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 4 Key Pillar Value Props (২x২ গ্রিড: প্রতি লাইনে ২টি করে ৪টি শক্তিশালী সুবিধা ও সুরক্ষা পিলার) */}
-          <div className="mt-12 sm:mt-14 max-w-5xl mx-auto pt-8 border-t border-slate-200">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          {/* 6 Key Pillar Value Props (৩x২ গ্রিড: ৬টি শক্তিশালী সুবিধা ও সুরক্ষা পিলার) */}
+          <div className="mt-12 sm:mt-14 max-w-6xl mx-auto pt-8 border-t border-slate-200">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               
               {/* Box 1: ১০০% নির্ভুল হিসাব */}
               <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
@@ -643,6 +645,42 @@ export default function HomePage() {
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
                     মোবাইল নষ্ট বা চুরি হলেও যেকোনো ডিভাইস থেকে লগইন করলেই সব ডেটা সুরক্ষিত।
+                  </p>
+                </div>
+              </div>
+
+              {/* Box 5: ভবনের খরচ ও নিট লাভ */}
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div>
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                      <BarChart3 className="w-4.5 h-4.5" />
+                    </span>
+                    <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
+                      ভবনের খরচ ও নিট লাভ
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                    দারোয়ান বেতন, লিফট-জেনারেটর ও মেরামত খরচ নথিভুক্ত করে পুরো ভবনের নিট লাভ ও অডিট রিপোর্ট (PDF) দেখুন।
+                  </p>
+                </div>
+              </div>
+
+              {/* Box 6: নোটিশ বোর্ড ও পার্কিং */}
+              <div className="relative rounded-2xl p-5 sm:p-6 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div>
+                  <div className="flex items-center gap-3 mb-2.5">
+                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                      <Megaphone className="w-4.5 h-4.5" />
+                    </span>
+                    <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
+                      নোটিশ বোর্ড ও পার্কিং
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+                    ভাড়াটিয়াদের জরুরি নোটিশ WhatsApp শেয়ার ও গেট প্রিন্ট, সাথে গাড়ি-বাইকের গ্যারেজ পার্কিং ও মাসিক ভাড়ার হিসাব।
                   </p>
                 </div>
               </div>
