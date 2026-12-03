@@ -1621,6 +1621,92 @@ export default function AdminPage() {
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:border-emerald-700 focus:outline-none leading-relaxed"
                 />
               </div>
+
+              {/* Social Media Links */}
+              <div className="pt-4 border-t border-slate-200 space-y-4">
+                <div>
+                  <h4 className="text-sm font-black text-slate-900">
+                    🌐 সোশ্যাল মিডিয়া লিংকসমূহ (ফুটার ও যোগাযোগ পেজ)
+                  </h4>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    আপনার ফেসবুক পেজ, ইউটিউব চ্যানেল বা ইনস্টাগ্রাম লিংক এখানে বসিয়ে সেভ করলেই পুরো ওয়েবসাইটে লাইভ আপডেট হবে।
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-bold text-slate-800 block mb-1">
+                      Facebook পেজ লিংক
+                    </label>
+                    <input
+                      type="url"
+                      placeholder="https://www.facebook.com/yourpage"
+                      value={(formData.contact as any).facebookUrl || ''}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          contact: { ...formData.contact, facebookUrl: e.target.value } as any,
+                        })
+                      }
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-emerald-700 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-slate-800 block mb-1">
+                      YouTube চ্যানেল লিংক
+                    </label>
+                    <input
+                      type="url"
+                      placeholder="https://www.youtube.com/@yourchannel"
+                      value={(formData.contact as any).youtubeUrl || ''}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          contact: { ...formData.contact, youtubeUrl: e.target.value } as any,
+                        })
+                      }
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-emerald-700 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-slate-800 block mb-1">
+                      Instagram লিংক
+                    </label>
+                    <input
+                      type="url"
+                      placeholder="https://www.instagram.com/yourhandle"
+                      value={(formData.contact as any).instagramUrl || ''}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          contact: { ...formData.contact, instagramUrl: e.target.value } as any,
+                        })
+                      }
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-emerald-700 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-slate-800 block mb-1">
+                      LinkedIn লিংক (ঐচ্ছিক)
+                    </label>
+                    <input
+                      type="url"
+                      placeholder="https://www.linkedin.com/company/..."
+                      value={(formData.contact as any).linkedinUrl || ''}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          contact: { ...formData.contact, linkedinUrl: e.target.value } as any,
+                        })
+                      }
+                      className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-medium text-slate-900 focus:bg-white focus:border-emerald-700 focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 

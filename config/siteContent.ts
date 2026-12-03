@@ -467,6 +467,10 @@ export const siteContent = {
     hours: 'সকাল ৯টা – রাত ১০টা (সপ্তাহের ৭ দিন)',
     whatsappNumber: '8801721838990',
     whatsappMessage: 'হ্যালো, আমি ভাড়া খাতা সফটওয়্যার সম্পর্কে বিস্তারিত জানতে চাই।',
+    facebookUrl: 'https://www.facebook.com',
+    youtubeUrl: 'https://www.youtube.com',
+    instagramUrl: 'https://www.instagram.com',
+    linkedinUrl: '',
   },
 
   // ১৫. সমর্থিত পেমেন্ট মাধ্যম ও পার্টনার্স (Payment Methods & Trust Strip)

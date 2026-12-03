@@ -29,6 +29,7 @@ import {
 import { useSiteContent } from '@/context/SiteContentContext';
 import BrandLogo from '@/components/BrandLogo';
 import PwaInstallButton from '@/components/PwaInstallButton';
+import SocialLinksBar from '@/components/SocialLinksBar';
 
 export default function HomePage() {
   const { content: siteContent } = useSiteContent();
@@ -1077,8 +1078,11 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="text-slate-600">
-              {siteContent.brand.copyright}
+            <div className="flex flex-col sm:flex-row items-center gap-4">
+              <SocialLinksBar />
+              <div className="text-slate-600">
+                {siteContent.brand.copyright}
+              </div>
             </div>
           </div>
 

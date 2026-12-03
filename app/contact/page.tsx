@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
+import SocialLinksBar from '@/components/SocialLinksBar';
 import { useSiteContent } from '@/context/SiteContentContext';
 import { Phone, Mail, MessageCircle, MapPin, Clock, ArrowLeft, Send, CheckCircle2 } from 'lucide-react';
 
@@ -110,6 +111,11 @@ export default function ContactPage() {
                   <h3 className="text-sm font-black text-slate-900">অবস্থান</h3>
                   <p className="text-[13px] text-slate-700 mt-0.5 font-medium">সিলেট, বাংলাদেশ</p>
                 </div>
+              </div>
+
+              <div className="pt-3 border-t border-slate-100 space-y-2.5">
+                <h3 className="text-sm font-black text-slate-900">সোশ্যাল মিডিয়ায় যুক্ত থাকুন</h3>
+                <SocialLinksBar showLabels={true} />
               </div>
             </div>
           </div>
