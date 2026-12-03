@@ -22,32 +22,23 @@ export default function SocialLinksBar({ showLabels = false, className = '' }: S
   )}`;
 
   const items = [
-    {
-      key: 'facebook',
-      label: 'Facebook',
-      href: contact.facebookUrl?.trim() || 'https://www.facebook.com',
-      aria: 'ভাড়া খাতা ফেসবুক পেজ',
-      hoverClass: 'hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2]',
-      iconColor: 'text-[#1877F2] group-hover:text-white',
-      svg: (
-        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.76v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93Z" />
-        </svg>
-      ),
-    },
-    {
-      key: 'youtube',
-      label: 'YouTube',
-      href: contact.youtubeUrl?.trim() || 'https://www.youtube.com',
-      aria: 'ভাড়া খাতা ইউটিউব চ্যানেল',
-      hoverClass: 'hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000]',
-      iconColor: 'text-[#FF0000] group-hover:text-white',
-      svg: (
-        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
-        </svg>
-      ),
-    },
+    ...(contact.facebookUrl?.trim()
+      ? [
+          {
+            key: 'facebook',
+            label: 'Facebook',
+            href: contact.facebookUrl.trim(),
+            aria: 'ভাড়া খাতা ফেসবুক পেজ',
+            hoverClass: 'hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2]',
+            iconColor: 'text-[#1877F2] group-hover:text-white',
+            svg: (
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.76v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93Z" />
+              </svg>
+            ),
+          },
+        ]
+      : []),
     {
       key: 'whatsapp',
       label: 'WhatsApp',
@@ -61,19 +52,40 @@ export default function SocialLinksBar({ showLabels = false, className = '' }: S
         </svg>
       ),
     },
-    {
-      key: 'instagram',
-      label: 'Instagram',
-      href: contact.instagramUrl?.trim() || 'https://www.instagram.com',
-      aria: 'ভাড়া খাতা ইনস্টাগ্রাম',
-      hoverClass: 'hover:bg-[#E1306C] hover:text-white hover:border-[#E1306C]',
-      iconColor: 'text-[#E1306C] group-hover:text-white',
-      svg: (
-        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07ZM12 6.84A5.16 5.16 0 1 0 17.16 12 5.16 5.16 0 0 0 12 6.84Zm0 8.51A3.35 3.35 0 1 1 15.35 12 3.35 3.35 0 0 1 12 15.35Zm6.56-8.71a1.2 1.2 0 1 1-1.2-1.2 1.2 1.2 0 0 1 1.2 1.2Z" />
-        </svg>
-      ),
-    },
+    ...(contact.youtubeUrl?.trim()
+      ? [
+          {
+            key: 'youtube',
+            label: 'YouTube',
+            href: contact.youtubeUrl.trim(),
+            aria: 'ভাড়া খাতা ইউটিউব চ্যানেল',
+            hoverClass: 'hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000]',
+            iconColor: 'text-[#FF0000] group-hover:text-white',
+            svg: (
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
+              </svg>
+            ),
+          },
+        ]
+      : []),
+    ...(contact.instagramUrl?.trim()
+      ? [
+          {
+            key: 'instagram',
+            label: 'Instagram',
+            href: contact.instagramUrl.trim(),
+            aria: 'ভাড়া খাতা ইনস্টাগ্রাম',
+            hoverClass: 'hover:bg-[#E1306C] hover:text-white hover:border-[#E1306C]',
+            iconColor: 'text-[#E1306C] group-hover:text-white',
+            svg: (
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07ZM12 6.84A5.16 5.16 0 1 0 17.16 12 5.16 5.16 0 0 0 12 6.84Zm0 8.51A3.35 3.35 0 1 1 15.35 12 3.35 3.35 0 0 1 12 15.35Zm6.56-8.71a1.2 1.2 0 1 1-1.2-1.2 1.2 1.2 0 0 1 1.2 1.2Z" />
+              </svg>
+            ),
+          },
+        ]
+      : []),
     ...(contact.linkedinUrl?.trim()
       ? [
           {

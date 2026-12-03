@@ -468,8 +468,8 @@ export const siteContent = {
     whatsappNumber: '8801605934513',
     whatsappMessage: 'হ্যালো, আমি ভাড়া খাতা সফটওয়্যার সম্পর্কে বিস্তারিত জানতে চাই।',
     facebookUrl: 'https://www.facebook.com/profile.php?id=61596953196883',
-    youtubeUrl: 'https://www.youtube.com',
-    instagramUrl: 'https://www.instagram.com',
+    youtubeUrl: '',
+    instagramUrl: '',
     linkedinUrl: '',
   },
 
