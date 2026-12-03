@@ -397,7 +397,7 @@ export default function HomePage() {
                     </h3>
                   </div>
                   <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
-                    দারোয়ান, লিফট ও মেরামত বাদ দিয়ে মাসিক অডিট রিপোর্ট।
+                    দারোয়ান, লিফট ও মেরামতসহ যাবতীয় খরচ বাদে মাসিক নিট লাভের অডিট রিপোর্ট।
                   </p>
                 </div>
               </div>
