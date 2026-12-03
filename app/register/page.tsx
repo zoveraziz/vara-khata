@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import BrandLogo from '@/components/BrandLogo';
-import { recordReferredLandlord, normalizeAgentCode } from '@/lib/partnerStore';
+import { recordReferredLandlordCloud, normalizeAgentCode } from '@/lib/partnerStore';
 import {
   Building2,
   Lock,
@@ -53,11 +53,12 @@ export default function RegisterPage() {
         propertyName,
         propertyAddress,
         password,
+        referralCode: referralCode.trim() || undefined,
       });
 
       if (res.success) {
         if (referralCode.trim()) {
-          recordReferredLandlord(
+          await recordReferredLandlordCloud(
             {
               agentCode: referralCode.trim(),
               landlordName: name,

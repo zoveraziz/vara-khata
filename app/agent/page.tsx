@@ -7,12 +7,12 @@ import { PartnerAgent, ReferredLandlord, PartnerWithdrawal, SubscriptionPlanId }
 import {
   MIN_WITHDRAWAL_BDT,
   getAgentWalletSummary,
-  loadPartnerAgents,
-  loadPartnerWithdrawals,
-  loadReferredLandlords,
+  fetchPartnerAgentsCloud,
+  fetchPartnerWithdrawalsCloud,
+  fetchReferredLandlordsCloud,
   normalizePhone,
-  recordReferredLandlord,
-  savePartnerWithdrawals,
+  recordReferredLandlordCloud,
+  requestPartnerWithdrawalCloud,
 } from '@/lib/partnerStore';
 import { toBn, toBnRaw } from '@/lib/bengali';
 import {
@@ -66,9 +66,13 @@ export default function AgentPortalPage() {
   const [wdError, setWdError] = useState('');
   const [wdSuccess, setWdSuccess] = useState('');
 
-  const refreshData = (demoMode: boolean) => {
-    setReferrals(loadReferredLandlords(demoMode));
-    setWithdrawals(loadPartnerWithdrawals(demoMode));
+  const refreshData = async (demoMode: boolean) => {
+    const [refs, wds] = await Promise.all([
+      fetchReferredLandlordsCloud(demoMode),
+      fetchPartnerWithdrawalsCloud(demoMode),
+    ]);
+    setReferrals(refs);
+    setWithdrawals(wds);
   };
 
   useEffect(() => {
@@ -76,32 +80,34 @@ export default function AgentPortalPage() {
     if (typeof window !== 'undefined') {
       setSiteOrigin(window.location.origin);
       const params = new URLSearchParams(window.location.search);
-      if (params.get('demo') === 'true') {
-        setIsDemo(true);
-        const demoAgents = loadPartnerAgents(true);
-        if (demoAgents.length > 0) {
-          setActiveAgent(demoAgents[0]);
-          setWdMethod(demoAgents[0].payoutMethod);
-          setWdNumber(demoAgents[0].payoutNumber);
-        }
-        refreshData(true);
-      } else {
-        const savedPhone = sessionStorage.getItem('vk_logged_agent_phone');
-        if (savedPhone) {
-          const allAgents = loadPartnerAgents(false);
-          const found = allAgents.find((a) => normalizePhone(a.phone) === normalizePhone(savedPhone));
-          if (found) {
-            setActiveAgent(found);
-            setWdMethod(found.payoutMethod);
-            setWdNumber(found.payoutNumber);
-            refreshData(false);
+      (async () => {
+        if (params.get('demo') === 'true') {
+          setIsDemo(true);
+          const demoAgents = await fetchPartnerAgentsCloud(true);
+          if (demoAgents.length > 0) {
+            setActiveAgent(demoAgents[0]);
+            setWdMethod(demoAgents[0].payoutMethod);
+            setWdNumber(demoAgents[0].payoutNumber);
+          }
+          await refreshData(true);
+        } else {
+          const savedPhone = sessionStorage.getItem('vk_logged_agent_phone');
+          if (savedPhone) {
+            const allAgents = await fetchPartnerAgentsCloud(false);
+            const found = allAgents.find((a) => normalizePhone(a.phone) === normalizePhone(savedPhone));
+            if (found) {
+              setActiveAgent(found);
+              setWdMethod(found.payoutMethod);
+              setWdNumber(found.payoutNumber);
+              await refreshData(false);
+            }
           }
         }
-      }
+      })();
     }
   }, []);
 
-  const handleAgentLogin = (e: React.FormEvent) => {
+  const handleAgentLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
     const clean = normalizePhone(loginPhone);
@@ -109,7 +115,7 @@ export default function AgentPortalPage() {
       setLoginError('সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।');
       return;
     }
-    const allAgents = loadPartnerAgents(false);
+    const allAgents = await fetchPartnerAgentsCloud(false);
     const found = allAgents.find((a) => normalizePhone(a.phone) === clean);
     if (!found) {
       setLoginError('এই মোবাইল নম্বরে কোনো পার্টনার অ্যাকাউন্ট পাওয়া যায়নি। আগে পার্টনার আবেদন করুন।');
@@ -122,18 +128,18 @@ export default function AgentPortalPage() {
     if (typeof window !== 'undefined') {
       sessionStorage.setItem('vk_logged_agent_phone', found.phone);
     }
-    refreshData(false);
+    await refreshData(false);
   };
 
-  const enterDemoAgent = () => {
+  const enterDemoAgent = async () => {
     setIsDemo(true);
-    const demoAgents = loadPartnerAgents(true);
+    const demoAgents = await fetchPartnerAgentsCloud(true);
     if (demoAgents.length > 0) {
       setActiveAgent(demoAgents[0]);
       setWdMethod(demoAgents[0].payoutMethod);
       setWdNumber(demoAgents[0].payoutNumber);
     }
-    refreshData(true);
+    await refreshData(true);
   };
 
   const handleAgentLogout = () => {
@@ -164,7 +170,7 @@ export default function AgentPortalPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleAddLandlord = (e: React.FormEvent) => {
+  const handleAddLandlord = async (e: React.FormEvent) => {
     e.preventDefault();
     setAddError('');
     setAddSuccess('');
@@ -173,7 +179,7 @@ export default function AgentPortalPage() {
       setAddError('বাড়িওয়ালার নাম, মোবাইল নম্বর ও ভবনের নাম পূরণ করুন।');
       return;
     }
-    const res = recordReferredLandlord(
+    const res = await recordReferredLandlordCloud(
       {
         agentCode: activeAgent.code,
         landlordName: lName,
@@ -191,7 +197,7 @@ export default function AgentPortalPage() {
       return;
     }
 
-    refreshData(isDemo);
+    await refreshData(isDemo);
     setLName('');
     setLPhone('');
     setLBuilding('');
@@ -202,7 +208,7 @@ export default function AgentPortalPage() {
     }, 1800);
   };
 
-  const handleRequestWithdrawal = (e: React.FormEvent) => {
+  const handleRequestWithdrawal = async (e: React.FormEvent) => {
     e.preventDefault();
     setWdError('');
     setWdSuccess('');
@@ -233,9 +239,8 @@ export default function AgentPortalPage() {
       requestedAt: todayIso,
     };
 
-    const nextList = [newWd, ...withdrawals];
-    savePartnerWithdrawals(nextList, isDemo);
-    setWithdrawals(nextList);
+    await requestPartnerWithdrawalCloud(newWd, isDemo);
+    setWithdrawals((prev) => [newWd, ...prev]);
     setWdAmount('');
     setWdSuccess('আপনার উত্তোলন আবেদন অ্যাডমিন প্যানেলে পাঠানো হয়েছে! ২৪ ঘণ্টার মধ্যে বিকাশ/নগদে পেমেন্ট সম্পন্ন হবে।');
     setTimeout(() => {

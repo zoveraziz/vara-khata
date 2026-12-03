@@ -7,7 +7,7 @@ import {
   PARTNER_COMMISSION_TIERS,
   MIN_WITHDRAWAL_BDT,
   calculateProgressiveMonthlyCommission,
-  registerPartnerAgent,
+  registerPartnerAgentCloud,
 } from '@/lib/partnerStore';
 import { toBn, toBnRaw } from '@/lib/bengali';
 import {
@@ -52,7 +52,7 @@ export default function PartnerPage() {
   const [errorMsg, setErrorMsg] = useState('');
   const [submittedCode, setSubmittedCode] = useState<string | null>(null);
 
-  const handleApply = (e: React.FormEvent) => {
+  const handleApply = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
     if (!name.trim() || !phone.trim() || !nid.trim() || !district.trim()) {
@@ -60,7 +60,7 @@ export default function PartnerPage() {
       return;
     }
 
-    const res = registerPartnerAgent(
+    const res = await registerPartnerAgentCloud(
       {
         name,
         phone,

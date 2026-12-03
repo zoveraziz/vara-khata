@@ -1,7 +1,8 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { Property, Flat, Tenant, Bill, PaymentRecord, PaymentMethod, PaymentStatus, ReminderSettings, ReminderLog, Subscription, SubscriptionPlanId, SubscriptionStatus, SubscriptionRequest, ExpenseRecord, BuildingNotice, ParkingSlot } from '@/types';
+import { getSupabase } from '@/lib/supabase';
 import {
   initialProperties,
   initialFlats,
@@ -211,6 +212,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [notices, setNotices] = useState<BuildingNotice[]>(initialNotices);
   const [parkingSlots, setParkingSlots] = useState<ParkingSlot[]>(initialParkingSlots);
 
+  // Track which real user's workspace has finished hydrating from Supabase before enabling debounced writes
+  const cloudHydratedUserRef = useRef<string | null>(null);
+
   // Isolated storage router: Demo Mode -> sessionStorage ('vk_demo_*'), Real User -> localStorage ('vk_u_<id>_*')
   const saveToStorage = (key: string, data: any) => {
     try {
@@ -331,6 +335,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setParkingSlots(readUser<ParkingSlot[]>('vk_parking', []));
       } else {
         // Logged out & not in Demo Mode: keep completely clean empty state (and still expose globalReqs for /admin)
+        cloudHydratedUserRef.current = null;
         setProperties([]);
         setActivePropertyIdState('');
         setFlats([]);
@@ -348,7 +353,164 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch (e) {
       console.warn('AppContext storage load error', e);
     }
+
+    // Hydrate real-time cloud data from Supabase (NEVER touches Demo Mode)
+    let cancelled = false;
+    const hydrateFromCloud = async () => {
+      if (isDemoMode) return;
+      const sb = getSupabase();
+
+      // 1. Always fetch global subscription requests for /admin
+      try {
+        const { data: cloudReqs } = await sb
+          .from('vk_subscription_requests')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (!cancelled && cloudReqs) {
+          const mappedReqs: SubscriptionRequest[] = cloudReqs.map((r: any) => ({
+            id: r.id,
+            userName: r.user_name,
+            userPhone: r.user_phone,
+            propertyName: r.property_name || '',
+            planId: r.plan_id as SubscriptionPlanId,
+            planName: r.plan_name,
+            amount: Number(r.amount) || 0,
+            method: r.method || 'bkash',
+            senderPhone: r.sender_phone || '',
+            trxId: r.trx_id || '',
+            submittedAt: r.submitted_at || '',
+            status: (r.status || 'pending') as 'pending' | 'approved' | 'rejected',
+          }));
+          setSubscriptionRequests(mappedReqs);
+          try {
+            localStorage.setItem('vk_sub_requests_v1', JSON.stringify(mappedReqs));
+          } catch {}
+        }
+      } catch (e) {
+        console.warn('Supabase subscription requests load error:', e);
+      }
+
+      // 2. Fetch logged-in user's workspace from PostgreSQL
+      if (!currentUser) {
+        cloudHydratedUserRef.current = null;
+        return;
+      }
+
+      try {
+        const { data: ws, error } = await sb
+          .from('vk_user_workspaces')
+          .select('*')
+          .eq('user_id', currentUser.id)
+          .maybeSingle();
+
+        if (!cancelled && !error && ws) {
+          const cloudProps: Property[] = Array.isArray(ws.properties) ? ws.properties : [];
+          const cloudFlats: Flat[] = Array.isArray(ws.flats) ? ws.flats : [];
+          const cloudTenants: Tenant[] = Array.isArray(ws.tenants) ? ws.tenants : [];
+          const cloudBills: Bill[] = recalculateDues(Array.isArray(ws.bills) ? ws.bills : []);
+          const cloudPayments: PaymentRecord[] = Array.isArray(ws.payments) ? ws.payments : [];
+          const cloudExpenses: ExpenseRecord[] = Array.isArray(ws.expenses) ? ws.expenses : [];
+          const cloudNotices: BuildingNotice[] = Array.isArray(ws.notices) ? ws.notices : [];
+          const cloudParking: ParkingSlot[] = Array.isArray(ws.parking_slots) ? ws.parking_slots : [];
+          const cloudRemSettings: ReminderSettings = ws.reminder_settings || initialReminderSettings;
+          const cloudRemLogs: ReminderLog[] = Array.isArray(ws.reminder_logs) ? ws.reminder_logs : [];
+          const cloudSub: Subscription = ws.subscription || defaultSubscription;
+
+          setProperties(cloudProps);
+          setActivePropertyIdState((prev) =>
+            prev && cloudProps.some((p) => p.id === prev) ? prev : cloudProps[0]?.id || ''
+          );
+          setFlats(cloudFlats);
+          setTenants(cloudTenants);
+          setBills(cloudBills);
+          setPayments(cloudPayments);
+          setExpenses(cloudExpenses);
+          setNotices(cloudNotices);
+          setParkingSlots(cloudParking);
+          setReminderSettings(cloudRemSettings);
+          setReminderLogs(cloudRemLogs);
+          setSubscription(cloudSub);
+
+          // Mirror fresh cloud snapshot into per-user local cache
+          const prefix = `vk_u_${currentUser.id}_`;
+          try {
+            localStorage.setItem(`${prefix}vk_properties`, JSON.stringify(cloudProps));
+            localStorage.setItem(`${prefix}vk_flats`, JSON.stringify(cloudFlats));
+            localStorage.setItem(`${prefix}vk_tenants`, JSON.stringify(cloudTenants));
+            localStorage.setItem(`${prefix}vk_bills_v2`, JSON.stringify(cloudBills));
+            localStorage.setItem(`${prefix}vk_payments_v2`, JSON.stringify(cloudPayments));
+            localStorage.setItem(`${prefix}vk_expenses`, JSON.stringify(cloudExpenses));
+            localStorage.setItem(`${prefix}vk_notices`, JSON.stringify(cloudNotices));
+            localStorage.setItem(`${prefix}vk_parking`, JSON.stringify(cloudParking));
+            localStorage.setItem(`${prefix}vk_reminder_settings`, JSON.stringify(cloudRemSettings));
+            localStorage.setItem(`${prefix}vk_reminder_logs`, JSON.stringify(cloudRemLogs));
+            localStorage.setItem(`${prefix}vk_subscription_v1`, JSON.stringify(cloudSub));
+          } catch {}
+        }
+      } catch (e) {
+        console.warn('Supabase workspace hydrate error:', e);
+      } finally {
+        if (!cancelled) {
+          cloudHydratedUserRef.current = currentUser.id;
+        }
+      }
+    };
+
+    hydrateFromCloud();
+    return () => {
+      cancelled = true;
+    };
   }, [authReady, isDemoMode, currentUser?.id]);
+
+  // Debounced Cloud Sync: pushes real user workspace changes to Supabase PostgreSQL
+  useEffect(() => {
+    if (!authReady || isDemoMode || !currentUser) return;
+    if (cloudHydratedUserRef.current !== currentUser.id) return;
+
+    const timer = setTimeout(async () => {
+      try {
+        const sb = getSupabase();
+        await sb.from('vk_user_workspaces').upsert(
+          {
+            user_id: currentUser.id,
+            properties,
+            flats,
+            tenants,
+            bills,
+            payments,
+            expenses,
+            notices,
+            parking_slots: parkingSlots,
+            reminder_settings: reminderSettings,
+            reminder_logs: reminderLogs,
+            subscription,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'user_id' }
+        );
+      } catch (e) {
+        console.warn('Supabase workspace sync warning:', e);
+      }
+    }, 450);
+
+    return () => clearTimeout(timer);
+  }, [
+    authReady,
+    isDemoMode,
+    currentUser?.id,
+    properties,
+    flats,
+    tenants,
+    bills,
+    payments,
+    expenses,
+    notices,
+    parkingSlots,
+    reminderSettings,
+    reminderLogs,
+    subscription,
+  ]);
 
   // Property handlers
   const addProperty = (prop: Omit<Property, 'id' | 'createdAt'>) => {
@@ -919,6 +1081,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setSubscriptionRequests(updatedRequests);
     saveToStorage('vk_sub_requests_v1', updatedRequests);
 
+    // Push request globally to Supabase so Admin sees it immediately from any device
+    if (!isDemoMode) {
+      const sb = getSupabase();
+      sb.from('vk_subscription_requests')
+        .upsert(
+          {
+            id: newReq.id,
+            user_id: currentUser?.id || null,
+            user_name: newReq.userName,
+            user_phone: newReq.userPhone,
+            property_name: newReq.propertyName,
+            plan_id: newReq.planId,
+            plan_name: newReq.planName,
+            amount: newReq.amount,
+            method: newReq.method,
+            sender_phone: newReq.senderPhone,
+            trx_id: newReq.trxId,
+            submitted_at: newReq.submittedAt,
+            status: 'pending',
+          },
+          { onConflict: 'id' }
+        )
+        .then(({ error }) => {
+          if (error) console.warn('Supabase sub request upsert error:', error.message);
+        });
+    }
+
     // Set subscription to pending
     setSubscription((prev) => {
       const pendingSub: Subscription = {
@@ -945,6 +1134,48 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setSubscriptionRequests(updatedRequests);
     saveToStorage('vk_sub_requests_v1', updatedRequests);
 
+    if (!isDemoMode) {
+      const sb = getSupabase();
+      sb.from('vk_subscription_requests')
+        .update({ status: 'approved' })
+        .eq('id', requestId)
+        .then(async () => {
+          // Also activate the target landlord's cloud workspace subscription remotely
+          try {
+            const { data: reqRow } = await sb
+              .from('vk_subscription_requests')
+              .select('user_id')
+              .eq('id', requestId)
+              .maybeSingle();
+            if (reqRow?.user_id) {
+              const now = new Date();
+              const validUntil = new Date(now);
+              validUntil.setDate(validUntil.getDate() + 30);
+              const maxFlatsMap: Record<SubscriptionPlanId, number> = { free: 3, pro: 15, samiti: 999 };
+              const priceMap: Record<SubscriptionPlanId, number> = { free: 0, pro: 399, samiti: 999 };
+              const newSub: Subscription = {
+                planId: target.planId,
+                planName: target.planName,
+                status: 'active',
+                startDate: now.toISOString(),
+                validUntil: validUntil.toISOString(),
+                maxFlats: maxFlatsMap[target.planId] || 15,
+                price: priceMap[target.planId] || 399,
+                trxId: target.trxId,
+                paymentMethod: target.method,
+                lastPaymentDate: now.toISOString().split('T')[0],
+              };
+              await sb
+                .from('vk_user_workspaces')
+                .update({ subscription: newSub, updated_at: now.toISOString() })
+                .eq('user_id', reqRow.user_id);
+            }
+          } catch (e) {
+            console.warn('Remote subscription activation warning:', e);
+          }
+        });
+    }
+
     activateSubscription(target.planId, target.trxId, target.method);
   };
 
@@ -954,6 +1185,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     );
     setSubscriptionRequests(updatedRequests);
     saveToStorage('vk_sub_requests_v1', updatedRequests);
+
+    if (!isDemoMode) {
+      const sb = getSupabase();
+      sb.from('vk_subscription_requests')
+        .update({ status: 'rejected' })
+        .eq('id', requestId)
+        .then(({ error }) => {
+          if (error) console.warn('Supabase sub reject warning:', error.message);
+        });
+    }
 
     setSubscription((prev) => {
       const expiredSub: Subscription = {

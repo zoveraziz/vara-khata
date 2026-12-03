@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { siteContent as defaultContent } from '@/config/siteContent';
+import { getSupabase } from '@/lib/supabase';
 
 export type SiteContentType = typeof defaultContent;
 
@@ -90,6 +91,83 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
     } catch (e) {
       console.error('Failed to parse custom site content from localStorage:', e);
     }
+
+    // Hydrate global CMS customizations from Supabase PostgreSQL
+    let cancelled = false;
+    (async () => {
+      try {
+        const sb = getSupabase();
+        const { data } = await sb
+          .from('vk_site_content')
+          .select('content, updated_at')
+          .eq('id', 'main')
+          .maybeSingle();
+
+        if (!cancelled && data?.content) {
+          const parsed = data.content;
+          setContent((prev) => ({
+            ...prev,
+            ...parsed,
+            brand: { ...prev.brand, ...parsed.brand },
+            header: { ...prev.header, ...parsed.header },
+            hero: { ...prev.hero, ...parsed.hero },
+            howItWorks: {
+              ...prev.howItWorks,
+              ...parsed.howItWorks,
+              steps: parsed.howItWorks?.steps || prev.howItWorks.steps,
+            },
+            comparison: {
+              ...prev.comparison,
+              ...parsed.comparison,
+              cards: parsed.comparison?.cards || prev.comparison.cards,
+              oldWay: { ...prev.comparison.oldWay, ...parsed.comparison?.oldWay },
+              newWay: { ...prev.comparison.newWay, ...parsed.comparison?.newWay },
+            },
+            features: {
+              ...prev.features,
+              ...parsed.features,
+              items: parsed.features?.items || prev.features.items,
+              meter: { ...prev.features.meter, ...parsed.features?.meter },
+              reminder: { ...prev.features.reminder, ...parsed.features?.reminder },
+              receipt: { ...prev.features.receipt, ...parsed.features?.receipt },
+              police: { ...prev.features.police, ...parsed.features?.police },
+            },
+            calculator: { ...prev.calculator, ...parsed.calculator },
+            pricing: {
+              ...prev.pricing,
+              ...parsed.pricing,
+              valueBanner: parsed.pricing?.valueBanner || prev.pricing.valueBanner,
+              plans: parsed.pricing?.plans || prev.pricing.plans,
+            },
+            faqs: parsed.faqs || prev.faqs,
+            finalCta: { ...prev.finalCta, ...parsed.finalCta },
+            footer: {
+              ...prev.footer,
+              ...parsed.footer,
+              links: parsed.footer?.links || prev.footer.links,
+            },
+            nrb: {
+              ...prev.nrb,
+              ...parsed.nrb,
+              features: parsed.nrb?.features || prev.nrb?.features,
+            },
+            contact: { ...prev.contact, ...parsed.contact },
+            paymentPartners: {
+              ...prev.paymentPartners,
+              ...parsed.paymentPartners,
+              methods: parsed.paymentPartners?.methods || prev.paymentPartners?.methods,
+            },
+          }));
+          setIsCustomized(true);
+        }
+      } catch (e) {
+        console.warn('Supabase site content load warning:', e);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const updateContent = (newContent: SiteContentType) => {
@@ -109,6 +187,12 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
     } catch (e) {
       console.error('Failed to save custom site content to localStorage:', e);
     }
+    const sb = getSupabase();
+    sb.from('vk_site_content')
+      .upsert({ id: 'main', content: newContent, updated_at: new Date().toISOString() }, { onConflict: 'id' })
+      .then(({ error }) => {
+        if (error) console.warn('Supabase site content save warning:', error.message);
+      });
   };
 
   const resetContent = () => {
@@ -121,6 +205,13 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
     } catch (e) {
       console.error('Failed to reset site content in localStorage:', e);
     }
+    const sb = getSupabase();
+    sb.from('vk_site_content')
+      .delete()
+      .eq('id', 'main')
+      .then(({ error }) => {
+        if (error) console.warn('Supabase site content reset warning:', error.message);
+      });
   };
 
   return (

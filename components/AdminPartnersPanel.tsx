@@ -3,13 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import { PartnerAgent, ReferredLandlord, PartnerWithdrawal } from '@/types';
 import {
-  approveReferredPayment,
+  approveReferredPaymentCloud,
+  fetchPartnerAgentsCloud,
+  fetchPartnerWithdrawalsCloud,
+  fetchReferredLandlordsCloud,
   getAgentWalletSummary,
-  loadPartnerAgents,
-  loadPartnerWithdrawals,
-  loadReferredLandlords,
-  savePartnerAgents,
-  savePartnerWithdrawals,
+  updatePartnerAgentStatusCloud,
+  updatePartnerWithdrawalStatusCloud,
 } from '@/lib/partnerStore';
 import { toBn, toBnRaw } from '@/lib/bengali';
 import {
@@ -32,19 +32,25 @@ export default function AdminPartnersPanel() {
   const [withdrawals, setWithdrawals] = useState<PartnerWithdrawal[]>([]);
   const [feedback, setFeedback] = useState<string | null>(null);
 
-  const reload = (demoMode: boolean) => {
-    setAgents(loadPartnerAgents(demoMode));
-    setReferrals(loadReferredLandlords(demoMode));
-    setWithdrawals(loadPartnerWithdrawals(demoMode));
+  const reload = async (demoMode: boolean) => {
+    const [ags, refs, wds] = await Promise.all([
+      fetchPartnerAgentsCloud(demoMode),
+      fetchReferredLandlordsCloud(demoMode),
+      fetchPartnerWithdrawalsCloud(demoMode),
+    ]);
+    setAgents(ags);
+    setReferrals(refs);
+    setWithdrawals(wds);
   };
 
   useEffect(() => {
     setTodayIso(new Date().toISOString().split('T')[0]);
-    const realAgents = loadPartnerAgents(false);
-    // If no real agents yet, default smoothly to demo sandbox preview with toggle
-    const initialDemo = realAgents.length === 0;
-    setViewDemo(initialDemo);
-    reload(initialDemo);
+    (async () => {
+      const realAgents = await fetchPartnerAgentsCloud(false);
+      const initialDemo = realAgents.length === 0;
+      setViewDemo(initialDemo);
+      await reload(initialDemo);
+    })();
   }, []);
 
   const flash = (msg: string) => {
@@ -52,14 +58,9 @@ export default function AdminPartnersPanel() {
     setTimeout(() => setFeedback(null), 3500);
   };
 
-  const handleAgentStatus = (id: string, status: PartnerAgent['status']) => {
-    const next = agents.map((a) =>
-      a.id === id
-        ? { ...a, status, approvedAt: status === 'approved' ? todayIso : a.approvedAt }
-        : a
-    );
-    savePartnerAgents(next, viewDemo);
-    setAgents(next);
+  const handleAgentStatus = async (id: string, status: PartnerAgent['status']) => {
+    await updatePartnerAgentStatusCloud(id, status, todayIso, viewDemo);
+    await reload(viewDemo);
     flash(
       status === 'approved'
         ? '✓ পার্টনার অ্যাকাউন্ট অনুমোদিত হয়েছে! এখন এজেন্ট পোর্টাল ও রেফারেল লিংক সচল।'
@@ -67,22 +68,19 @@ export default function AdminPartnersPanel() {
     );
   };
 
-  const handleApproveReferralPayment = (refId: string, planId: 'pro' | 'samiti') => {
-    const res = approveReferredPayment(refId, planId, todayIso, viewDemo);
+  const handleApproveReferralPayment = async (refId: string, planId: 'pro' | 'samiti') => {
+    const res = await approveReferredPaymentCloud(refId, planId, todayIso, viewDemo);
     if (res.success && res.updated) {
-      reload(viewDemo);
+      await reload(viewDemo);
       flash(
         `✓ ${res.updated.landlordName}-এর ${res.updated.planName} অনুমোদিত! এজেন্ট (${res.updated.agentCode}) এর ওয়ালেটে +৳${toBn(res.updated.commissionAmount)} (${toBn(res.updated.commissionRate)}% স্ল্যাব) অটো যোগ হয়েছে।`
       );
     }
   };
 
-  const handleWithdrawalStatus = (id: string, status: 'paid' | 'rejected') => {
-    const next = withdrawals.map((w) =>
-      w.id === id ? { ...w, status, paidAt: status === 'paid' ? todayIso : undefined } : w
-    );
-    savePartnerWithdrawals(next, viewDemo);
-    setWithdrawals(next);
+  const handleWithdrawalStatus = async (id: string, status: 'paid' | 'rejected') => {
+    await updatePartnerWithdrawalStatusCloud(id, status, todayIso, viewDemo);
+    await reload(viewDemo);
     flash(
       status === 'paid'
         ? '✓ বিকাশ/নগদ উত্তোলন রিকোয়েস্ট পরিশোধিত হিসেবে মার্ক করা হয়েছে।'

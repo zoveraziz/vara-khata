@@ -1,4 +1,5 @@
 import { PartnerAgent, ReferredLandlord, PartnerWithdrawal, SubscriptionPlanId } from '@/types';
+import { getSupabase } from '@/lib/supabase';
 
 const AGENTS_KEY = 'vk_partner_agents_v1';
 const REFERRALS_KEY = 'vk_partner_referrals_v1';
@@ -450,4 +451,411 @@ export function getAgentWalletSummary(
     myRefs,
     myWithdrawals,
   };
+}
+
+// ============================================================================
+// SUPABASE CLOUD SYNC HELPERS (Real cross-device tracking across Bangladesh)
+// Demo mode (isDemo = true) stays 100% isolated in sessionStorage.
+// ============================================================================
+
+function mapAgentRow(r: any): PartnerAgent {
+  return {
+    id: r.id,
+    code: r.code,
+    name: r.name,
+    phone: r.phone,
+    nid: r.nid,
+    district: r.district || '',
+    payoutMethod: (r.payout_method === 'nagad' ? 'nagad' : 'bkash') as 'bkash' | 'nagad',
+    payoutNumber: r.payout_number || r.phone,
+    status: (r.status || 'pending') as PartnerAgent['status'],
+    createdAt: r.created_at,
+    approvedAt: r.approved_at || undefined,
+  };
+}
+
+function mapReferralRow(r: any): ReferredLandlord {
+  return {
+    id: r.id,
+    agentCode: r.agent_code,
+    landlordName: r.landlord_name,
+    landlordPhone: r.landlord_phone,
+    buildingName: r.building_name || '',
+    planId: (r.plan_id || 'free') as SubscriptionPlanId,
+    planName: r.plan_name || 'বেসিক প্ল্যান (ফ্রি)',
+    planPrice: Number(r.plan_price) || 0,
+    paymentStatus: (r.payment_status || 'free') as ReferredLandlord['paymentStatus'],
+    commissionRate: Number(r.commission_rate) || 0,
+    commissionAmount: Number(r.commission_amount) || 0,
+    joinedAt: r.joined_at,
+    approvedAt: r.approved_at || undefined,
+  };
+}
+
+function mapWithdrawalRow(r: any): PartnerWithdrawal {
+  return {
+    id: r.id,
+    agentCode: r.agent_code,
+    agentName: r.agent_name,
+    amount: Number(r.amount) || 0,
+    method: (r.method === 'nagad' ? 'nagad' : 'bkash') as 'bkash' | 'nagad',
+    payoutNumber: r.payout_number,
+    status: (r.status || 'pending') as PartnerWithdrawal['status'],
+    requestedAt: r.requested_at,
+    paidAt: r.paid_at || undefined,
+  };
+}
+
+export async function fetchPartnerAgentsCloud(isDemo = false): Promise<PartnerAgent[]> {
+  if (isDemo) return loadPartnerAgents(true);
+  try {
+    const sb = getSupabase();
+    const { data, error } = await sb
+      .from('vk_partner_agents')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (!error && data) {
+      const mapped = data.map(mapAgentRow);
+      savePartnerAgents(mapped, false);
+      return mapped;
+    }
+  } catch (e) {
+    console.warn('fetchPartnerAgentsCloud fallback:', e);
+  }
+  return loadPartnerAgents(false);
+}
+
+export async function registerPartnerAgentCloud(
+  input: {
+    name: string;
+    phone: string;
+    nid: string;
+    district: string;
+    payoutMethod: 'bkash' | 'nagad';
+    payoutNumber: string;
+  },
+  todayIso: string
+): Promise<{ success: boolean; agent?: PartnerAgent; error?: string }> {
+  const cleanPhone = normalizePhone(input.phone);
+  if (cleanPhone.length < 11) {
+    return { success: false, error: 'সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।' };
+  }
+  const sb = getSupabase();
+  try {
+    const { data: existing } = await sb
+      .from('vk_partner_agents')
+      .select('id')
+      .eq('phone', cleanPhone)
+      .maybeSingle();
+    if (existing) {
+      return {
+        success: false,
+        error: 'এই মোবাইল নম্বর দিয়ে আগেই পার্টনার আবেদন করা হয়েছে। এজেন্ট পোর্টালে লগইন করুন।',
+      };
+    }
+
+    const { count } = await sb.from('vk_partner_agents').select('*', { count: 'exact', head: true });
+    const code = `VK-${105 + (count || 0) + Math.floor(Math.random() * 4)}`;
+    const newAgent: PartnerAgent = {
+      id: `ag-${Date.now()}`,
+      code,
+      name: input.name.trim(),
+      phone: cleanPhone,
+      nid: input.nid.trim(),
+      district: input.district.trim(),
+      payoutMethod: input.payoutMethod,
+      payoutNumber: normalizePhone(input.payoutNumber || cleanPhone),
+      status: 'pending',
+      createdAt: todayIso,
+    };
+
+    const { error } = await sb.from('vk_partner_agents').insert({
+      id: newAgent.id,
+      code: newAgent.code,
+      name: newAgent.name,
+      phone: newAgent.phone,
+      nid: newAgent.nid,
+      district: newAgent.district,
+      payout_method: newAgent.payoutMethod,
+      payout_number: newAgent.payoutNumber,
+      status: newAgent.status,
+      created_at: newAgent.createdAt,
+    });
+
+    if (error) {
+      return { success: false, error: 'আবেদন সংরক্ষণে সমস্যা হয়েছে। আবার চেষ্টা করুন।' };
+    }
+    const local = loadPartnerAgents(false);
+    savePartnerAgents([newAgent, ...local.filter((a) => a.phone !== cleanPhone)], false);
+    return { success: true, agent: newAgent };
+  } catch (e) {
+    console.warn('registerPartnerAgentCloud fallback:', e);
+    return registerPartnerAgent(input, todayIso);
+  }
+}
+
+export async function updatePartnerAgentStatusCloud(
+  id: string,
+  status: PartnerAgent['status'],
+  todayIso: string,
+  isDemo = false
+): Promise<void> {
+  const agents = loadPartnerAgents(isDemo).map((a) =>
+    a.id === id ? { ...a, status, approvedAt: status === 'approved' ? todayIso : a.approvedAt } : a
+  );
+  savePartnerAgents(agents, isDemo);
+  if (isDemo) return;
+  try {
+    const sb = getSupabase();
+    await sb
+      .from('vk_partner_agents')
+      .update({
+        status,
+        ...(status === 'approved' ? { approved_at: todayIso } : {}),
+      })
+      .eq('id', id);
+  } catch (e) {
+    console.warn('updatePartnerAgentStatusCloud warning:', e);
+  }
+}
+
+export async function fetchReferredLandlordsCloud(isDemo = false): Promise<ReferredLandlord[]> {
+  if (isDemo) return loadReferredLandlords(true);
+  try {
+    const sb = getSupabase();
+    const { data, error } = await sb
+      .from('vk_referred_landlords')
+      .select('*')
+      .order('joined_at', { ascending: false });
+    if (!error && data) {
+      const mapped = data.map(mapReferralRow);
+      saveReferredLandlords(mapped, false);
+      return mapped;
+    }
+  } catch (e) {
+    console.warn('fetchReferredLandlordsCloud fallback:', e);
+  }
+  return loadReferredLandlords(false);
+}
+
+export async function recordReferredLandlordCloud(
+  input: {
+    agentCode: string;
+    landlordName: string;
+    landlordPhone: string;
+    buildingName: string;
+    planId?: SubscriptionPlanId;
+    paymentStatus?: 'free' | 'pending_payment';
+  },
+  todayIso: string,
+  isDemo = false
+): Promise<{ success: boolean; referral?: ReferredLandlord; error?: string }> {
+  if (isDemo) return recordReferredLandlord(input, todayIso, true);
+  const code = normalizeAgentCode(input.agentCode);
+  const cleanLandlordPhone = normalizePhone(input.landlordPhone);
+  if (!code) return { success: false, error: 'বৈধ এজেন্ট কোড প্রয়োজন।' };
+
+  const sb = getSupabase();
+  try {
+    const { data: agentRow } = await sb
+      .from('vk_partner_agents')
+      .select('phone')
+      .eq('code', code)
+      .maybeSingle();
+
+    if (agentRow && normalizePhone(agentRow.phone) === cleanLandlordPhone) {
+      return {
+        success: false,
+        error: 'নিরাপত্তা নীতিমালা অনুযায়ী নিজের মোবাইল নম্বর দিয়ে নিজে রেফারেল করা যাবে না।',
+      };
+    }
+
+    const { data: dupRow } = await sb
+      .from('vk_referred_landlords')
+      .select('id')
+      .eq('landlord_phone', cleanLandlordPhone)
+      .maybeSingle();
+    if (dupRow) {
+      return {
+        success: false,
+        error: 'এই বাড়িওয়ালার মোবাইল নম্বর ইতিমধ্যেই রেফারেল তালিকায় রয়েছে।',
+      };
+    }
+
+    const planId: SubscriptionPlanId = input.planId || 'free';
+    const planMeta =
+      planId === 'samiti'
+        ? { name: 'এন্টারপ্রাইজ প্ল্যান', price: 999 }
+        : planId === 'pro'
+        ? { name: 'প্রিমিয়াম প্ল্যান', price: 399 }
+        : { name: 'বেসিক প্ল্যান (ফ্রি)', price: 0 };
+
+    const newRef: ReferredLandlord = {
+      id: `ref-${Date.now()}`,
+      agentCode: code,
+      landlordName: input.landlordName.trim(),
+      landlordPhone: cleanLandlordPhone,
+      buildingName: input.buildingName.trim() || 'নতুন ভবন',
+      planId,
+      planName: planMeta.name,
+      planPrice: planMeta.price,
+      paymentStatus: planId === 'free' ? 'free' : input.paymentStatus || 'pending_payment',
+      commissionRate: 0,
+      commissionAmount: 0,
+      joinedAt: todayIso,
+    };
+
+    const { error } = await sb.from('vk_referred_landlords').insert({
+      id: newRef.id,
+      agent_code: newRef.agentCode,
+      landlord_name: newRef.landlordName,
+      landlord_phone: newRef.landlordPhone,
+      building_name: newRef.buildingName,
+      plan_id: newRef.planId,
+      plan_name: newRef.planName,
+      plan_price: newRef.planPrice,
+      payment_status: newRef.paymentStatus,
+      commission_rate: 0,
+      commission_amount: 0,
+      joined_at: newRef.joinedAt,
+    });
+
+    if (error) {
+      return { success: false, error: 'রেফারেল রেকর্ড সংরক্ষণে সমস্যা হয়েছে।' };
+    }
+    const local = loadReferredLandlords(false);
+    saveReferredLandlords([newRef, ...local], false);
+    return { success: true, referral: newRef };
+  } catch (e) {
+    console.warn('recordReferredLandlordCloud fallback:', e);
+    return recordReferredLandlord(input, todayIso, false);
+  }
+}
+
+export async function approveReferredPaymentCloud(
+  referralId: string,
+  planId: 'pro' | 'samiti',
+  todayIso: string,
+  isDemo = false
+): Promise<{ success: boolean; updated?: ReferredLandlord }> {
+  if (isDemo) return approveReferredPayment(referralId, planId, todayIso, true);
+  try {
+    const allRefs = await fetchReferredLandlordsCloud(false);
+    const target = allRefs.find((r) => r.id === referralId);
+    if (!target) return { success: false };
+
+    const activePaidForAgent =
+      allRefs.filter(
+        (r) =>
+          normalizeAgentCode(r.agentCode) === normalizeAgentCode(target.agentCode) &&
+          r.paymentStatus === 'paid' &&
+          r.id !== referralId
+      ).length + 1;
+
+    const rate = getPartnerTierRate(activePaidForAgent);
+    const planPrice = planId === 'samiti' ? 999 : 399;
+    const planName = planId === 'samiti' ? 'এন্টারপ্রাইজ প্ল্যান' : 'প্রিমিয়াম প্ল্যান';
+    const commissionAmount = Math.round(planPrice * (rate / 100));
+
+    const sb = getSupabase();
+    await sb
+      .from('vk_referred_landlords')
+      .update({
+        plan_id: planId,
+        plan_name: planName,
+        plan_price: planPrice,
+        payment_status: 'paid',
+        commission_rate: rate,
+        commission_amount: commissionAmount,
+        approved_at: todayIso,
+      })
+      .eq('id', referralId);
+
+    const updated: ReferredLandlord = {
+      ...target,
+      planId,
+      planName,
+      planPrice,
+      paymentStatus: 'paid',
+      commissionRate: rate,
+      commissionAmount,
+      approvedAt: todayIso,
+    };
+    saveReferredLandlords(
+      allRefs.map((r) => (r.id === referralId ? updated : r)),
+      false
+    );
+    return { success: true, updated };
+  } catch (e) {
+    console.warn('approveReferredPaymentCloud fallback:', e);
+    return approveReferredPayment(referralId, planId, todayIso, false);
+  }
+}
+
+export async function fetchPartnerWithdrawalsCloud(isDemo = false): Promise<PartnerWithdrawal[]> {
+  if (isDemo) return loadPartnerWithdrawals(true);
+  try {
+    const sb = getSupabase();
+    const { data, error } = await sb
+      .from('vk_partner_withdrawals')
+      .select('*')
+      .order('requested_at', { ascending: false });
+    if (!error && data) {
+      const mapped = data.map(mapWithdrawalRow);
+      savePartnerWithdrawals(mapped, false);
+      return mapped;
+    }
+  } catch (e) {
+    console.warn('fetchPartnerWithdrawalsCloud fallback:', e);
+  }
+  return loadPartnerWithdrawals(false);
+}
+
+export async function requestPartnerWithdrawalCloud(
+  wd: PartnerWithdrawal,
+  isDemo = false
+): Promise<void> {
+  const next = [wd, ...loadPartnerWithdrawals(isDemo)];
+  savePartnerWithdrawals(next, isDemo);
+  if (isDemo) return;
+  try {
+    const sb = getSupabase();
+    await sb.from('vk_partner_withdrawals').insert({
+      id: wd.id,
+      agent_code: wd.agentCode,
+      agent_name: wd.agentName,
+      amount: wd.amount,
+      method: wd.method,
+      payout_number: wd.payoutNumber,
+      status: wd.status,
+      requested_at: wd.requestedAt,
+    });
+  } catch (e) {
+    console.warn('requestPartnerWithdrawalCloud warning:', e);
+  }
+}
+
+export async function updatePartnerWithdrawalStatusCloud(
+  id: string,
+  status: 'paid' | 'rejected',
+  todayIso: string,
+  isDemo = false
+): Promise<void> {
+  const next = loadPartnerWithdrawals(isDemo).map((w) =>
+    w.id === id ? { ...w, status, paidAt: status === 'paid' ? todayIso : undefined } : w
+  );
+  savePartnerWithdrawals(next, isDemo);
+  if (isDemo) return;
+  try {
+    const sb = getSupabase();
+    await sb
+      .from('vk_partner_withdrawals')
+      .update({
+        status,
+        paid_at: status === 'paid' ? todayIso : null,
+      })
+      .eq('id', id);
+  } catch (e) {
+    console.warn('updatePartnerWithdrawalStatusCloud warning:', e);
+  }
 }
