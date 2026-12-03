@@ -1582,7 +1582,7 @@ export default function AdminPage() {
                         contact: { ...formData.contact, whatsappNumber: e.target.value },
                       })
                     }
-                    placeholder="যেমন: 8801721838990"
+                    placeholder="যেমন: 8801605734513"
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:bg-white focus:border-emerald-700 focus:outline-none"
                   />
                 </div>

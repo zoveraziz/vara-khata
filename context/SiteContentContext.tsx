@@ -16,8 +16,8 @@ interface SiteContentContextType {
 
 const SiteContentContext = createContext<SiteContentContextType | undefined>(undefined);
 
-const STORAGE_KEY = 'vara_khata_custom_site_content_v18';
-const TIME_KEY = 'vara_khata_site_content_updated_at_v18';
+const STORAGE_KEY = 'vara_khata_custom_site_content_v19';
+const TIME_KEY = 'vara_khata_site_content_updated_at_v19';
 
 export function SiteContentProvider({ children }: { children: React.ReactNode }) {
   const [content, setContent] = useState<SiteContentType>(defaultContent);
