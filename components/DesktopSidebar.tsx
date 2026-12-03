@@ -55,7 +55,7 @@ export default function DesktopSidebar() {
   const occupiedCount = propertyFlats.filter((f) => f.status === 'occupied').length;
 
   return (
-    <aside className="hidden lg:flex flex-col w-[252px] shrink-0 bg-white border-r border-slate-200/90 sticky top-0 h-screen z-30 print:hidden select-none">
+    <aside className="hidden md:flex flex-col w-[224px] lg:w-[252px] shrink-0 bg-white border-r border-slate-200/90 sticky top-0 h-screen z-30 print:hidden select-none">
       {/* Brand Header aligned with Top Navbar (h-16) */}
       <div className="h-16 px-5 border-b border-slate-200/80 flex items-center shrink-0">
         <Link href="/dashboard" className="flex items-center group">
