@@ -15,8 +15,8 @@ export default function ContactPage() {
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
 
-  const whatsappNum = content.contact?.whatsappNumber || '8801605734513';
-  const displayPhone = content.contact?.phone || '01605-734513';
+  const whatsappNum = content.contact?.whatsappNumber || '8801605934513';
+  const displayPhone = content.contact?.phone || '01605-934513';
   const displayEmail = content.contact?.email || 'varakhata.bd@gmail.com';
 
   const handleSubmit = (e: React.FormEvent) => {

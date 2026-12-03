@@ -1036,13 +1036,13 @@ export default function HomePage() {
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2.5">
                 <a
-                  href={`https://wa.me/${siteContent.contact.whatsappNumber || '8801605734513'}?text=${encodeURIComponent(siteContent.contact.whatsappMessage || 'হ্যালো, আমি ভাড়া খাতা সফটওয়্যার সম্পর্কে জানতে চাই')}`}
+                  href={`https://wa.me/${siteContent.contact.whatsappNumber || '8801605934513'}?text=${encodeURIComponent(siteContent.contact.whatsappMessage || 'হ্যালো, আমি ভাড়া খাতা সফটওয়্যার সম্পর্কে জানতে চাই')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#15803d] font-bold border border-[#25D366]/30 transition"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span>হোয়াটসঅ্যাপ: {siteContent.contact.phone || '01605-734513'}</span>
+                  <span>হোয়াটসঅ্যাপ: {siteContent.contact.phone || '01605-934513'}</span>
                 </a>
                 <a
                   href={`mailto:${siteContent.contact.email}`}

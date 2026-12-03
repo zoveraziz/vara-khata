@@ -17,7 +17,7 @@ export default function SocialLinksBar({ showLabels = false, className = '' }: S
     linkedinUrl?: string;
   };
 
-  const waHref = `https://wa.me/${contact.whatsappNumber || '8801605734513'}?text=${encodeURIComponent(
+  const waHref = `https://wa.me/${contact.whatsappNumber || '8801605934513'}?text=${encodeURIComponent(
     contact.whatsappMessage || 'হ্যালো, আমি ভাড়া খাতা সম্পর্কে জানতে চাই।'
   )}`;
 
