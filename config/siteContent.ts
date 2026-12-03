@@ -467,7 +467,7 @@ export const siteContent = {
     hours: 'সকাল ৯টা – রাত ১০টা (সপ্তাহের ৭ দিন)',
     whatsappNumber: '8801721838990',
     whatsappMessage: 'হ্যালো, আমি ভাড়া খাতা সফটওয়্যার সম্পর্কে বিস্তারিত জানতে চাই।',
-    facebookUrl: 'https://www.facebook.com',
+    facebookUrl: 'https://www.facebook.com/profile.php?id=61596953196883',
     youtubeUrl: 'https://www.youtube.com',
     instagramUrl: 'https://www.instagram.com',
     linkedinUrl: '',
