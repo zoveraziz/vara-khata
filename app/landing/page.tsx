@@ -204,7 +204,7 @@ export default function HomePage() {
       </header>
 
       {/* 2. Hero Section (Eye-friendly, Calm & High Contrast Text) */}
-      <section className="relative pt-6 sm:pt-8 md:pt-7 pb-16 md:pb-24 overflow-hidden z-10">
+      <section className="relative pt-8 sm:pt-10 md:pt-10 pb-16 md:pb-24 overflow-hidden z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Main Hero Split Grid: Left Content (7 cols), Right Visual (5 cols) */}
@@ -254,8 +254,8 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Column: Part 1 — Clear Crisp Photo (Balanced Width, Zero Left-Side Blur) + Sharp Floating Cards */}
-            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-4 md:pt-0">
+            {/* Right Column: Part 1 — Clear Crisp Photo (Balanced Width, Zero Left-Side Blur) + Symmetrical Non-Overlapping Floating Cards */}
+            <div className="md:col-span-5 relative z-10 flex items-center justify-center md:justify-end pt-6 md:pt-2">
               <div className="relative w-full max-w-sm sm:max-w-[420px] lg:max-w-[455px] select-none">
                 {/* Main Crisp Photo Frame (No washed-out white fade on the left) */}
                 <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-white ring-1 ring-slate-200/90 bg-slate-100">
@@ -267,15 +267,15 @@ export default function HomePage() {
                     height={896}
                   />
 
-                  {/* Bottom-Left Floating Dark Pill (Lifted slightly on narrow mobile to avoid overlapping the bottom-right card) */}
-                  <div className="absolute bottom-14 left-3 sm:bottom-4 sm:left-4 bg-slate-900/90 backdrop-blur-md text-white px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-lg border border-white/15">
+                  {/* Bottom-Left Floating Dark Pill (Permanently elevated above bottom-right card on ALL viewports: mobile, 980px desktop-site, and PC) */}
+                  <div className="absolute bottom-16 sm:bottom-[68px] left-3 sm:left-4 z-10 bg-slate-900/92 backdrop-blur-md text-white px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1.5 shadow-lg border border-white/15 whitespace-nowrap">
                     <MessageCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span>হোয়াটসঅ্যাপে রসিদ সেন্ড</span>
                   </div>
                 </div>
 
-                {/* Top-Left Floating Reminder Pill */}
-                <div className="absolute top-3 -left-1 sm:top-4 sm:-left-5 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-lg flex items-center gap-2.5 z-20">
+                {/* Top-Left Floating Reminder Pill (Symmetrical mirror of bottom-right card straddling top border) */}
+                <div className="absolute -top-4 -left-1 sm:-top-5 sm:-left-3 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl px-3 py-2 sm:px-3.5 sm:py-2.5 shadow-xl flex items-center gap-2.5 z-20">
                   <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
                     <Bell className="w-4 h-4" />
                   </div>
