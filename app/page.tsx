@@ -325,7 +325,7 @@ export default function HomePage() {
                 <span>এক নজরে ভাড়া খাতা</span>
               </span>
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
-                আমাদের মূল সুবিধাসমূহ
+                এক প্ল্যাটফর্মেই পূর্ণাঙ্গ ভাড়া ব্যবস্থাপনা
               </h2>
             </div>
 
