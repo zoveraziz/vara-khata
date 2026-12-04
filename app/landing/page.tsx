@@ -206,17 +206,17 @@ export default function HomePage() {
         )}
       </header>
 
-      {/* 2. Hero Section (White Prism Aurora + 44px Check Grid ending cleanly at the 2 Showcase Tabs) */}
+      {/* 2. Hero Section (White Prism Aurora + 44px Check Grid ending cleanly right above the Showcase Tabs) */}
       <section className="relative bg-white border-b border-slate-200/90 overflow-hidden z-10">
-        {/* Top Prism + Check Grid Wrapper (Covers Headline, Photo & the 2 Tab Pills ONLY) */}
+        {/* Top Prism + Check Grid Wrapper (Covers ONLY Headline, CTAs & Landlord Photo) */}
         <div
-          className="relative pt-8 sm:pt-10 md:pt-10 pb-6 sm:pb-7 overflow-hidden"
+          className="relative pt-8 sm:pt-10 md:pt-10 pb-12 sm:pb-14 border-b border-slate-200/80 overflow-hidden"
           style={{
             background:
               'radial-gradient(ellipse 60% 65% at 88% 15%, rgba(37, 99, 235, 0.13) 0%, transparent 65%), radial-gradient(ellipse 55% 60% at 10% 85%, rgba(13, 148, 136, 0.12) 0%, transparent 65%), #ffffff',
           }}
         >
-          {/* Subtle 44px × 44px Architectural Check Grid with Smooth Bottom Fade */}
+          {/* Subtle 44px × 44px Architectural Check Grid with Smooth Fade */}
           <div
             aria-hidden="true"
             className="absolute inset-0 pointer-events-none"
@@ -231,7 +231,7 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           {/* Main Hero Split Grid: Left Content (7 cols), Right Visual (5 cols) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-4 items-center mb-10 md:mb-14">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-4 items-center">
             
             {/* Left Column: Headlines, Trust Marks & Action Buttons */}
             <div className="md:col-span-7 relative z-20 space-y-4 sm:space-y-5 text-center md:text-left md:pr-4 lg:pr-6">
@@ -336,10 +336,15 @@ export default function HomePage() {
             </div>
 
           </div>
+          </div>
+        </div>
 
-            {/* View Selector Tabs (End of Hero Prism + Grid Zone) */}
-            <div className="flex justify-center pt-2">
-              <div className="bg-slate-200/75 backdrop-blur-xs p-1 rounded-2xl border border-slate-200/90 flex items-center gap-1 sm:gap-1.5 shadow-2xs">
+        {/* 3. Centerpiece Showcase Band (Tabs + Stage Card Together on Clean Pure White Background) */}
+        <div className="bg-white pt-10 sm:pt-12 pb-14 md:pb-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* View Selector Tabs */}
+            <div className="flex justify-center mb-5">
+              <div className="bg-slate-200/75 p-1 rounded-2xl border border-slate-200/90 flex items-center gap-1 sm:gap-1.5 shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setHeroView('dashboard')}
@@ -367,12 +372,7 @@ export default function HomePage() {
                 </button>
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* 3. Centerpiece Showcase Stage Card (Clean Pure White Background — Zero Grid Behind Table) */}
-        <div className="bg-white pt-4 pb-14 md:pb-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <HeroLiveShowcase heroView={heroView} />
           </div>
         </div>
