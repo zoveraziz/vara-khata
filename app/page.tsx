@@ -37,7 +37,10 @@ export default function HomePage() {
   // 1. Mobile Menu Dropdown State
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // 2. FAQ Accordion State
+  // 2. Hero Showcase Tab State (Tabs sit at the bottom of the Hero grid band; card sits cleanly below)
+  const [heroView, setHeroView] = useState<'dashboard' | 'whatsapp'>('dashboard');
+
+  // 3. FAQ Accordion State
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // 4. Language Translation State
@@ -203,27 +206,29 @@ export default function HomePage() {
         )}
       </header>
 
-      {/* 2. Hero Section (White Prism Aurora Background + 44px Architectural Grid Overlay) */}
-      <section
-        className="relative pt-8 sm:pt-10 md:pt-10 pb-14 md:pb-20 overflow-hidden z-10 border-b border-slate-200/90"
-        style={{
-          background:
-            'radial-gradient(ellipse 60% 55% at 88% 12%, rgba(37, 99, 235, 0.13) 0%, transparent 65%), radial-gradient(ellipse 55% 50% at 10% 88%, rgba(13, 148, 136, 0.12) 0%, transparent 65%), #ffffff',
-        }}
-      >
-        {/* Subtle 44px × 44px Architectural Check Grid with Radial Fade Mask */}
+      {/* 2. Hero Section (White Prism Aurora + 44px Check Grid ending cleanly at the 2 Showcase Tabs) */}
+      <section className="relative bg-white border-b border-slate-200/90 overflow-hidden z-10">
+        {/* Top Prism + Check Grid Wrapper (Covers Headline, Photo & the 2 Tab Pills ONLY) */}
         <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
+          className="relative pt-8 sm:pt-10 md:pt-10 pb-6 sm:pb-7 overflow-hidden"
           style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(203, 213, 225, 0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(203, 213, 225, 0.65) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-            maskImage: 'radial-gradient(ellipse 95% 90% at 50% 30%, #000 55%, transparent 100%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 95% 90% at 50% 30%, #000 55%, transparent 100%)',
+            background:
+              'radial-gradient(ellipse 60% 65% at 88% 15%, rgba(37, 99, 235, 0.13) 0%, transparent 65%), radial-gradient(ellipse 55% 60% at 10% 85%, rgba(13, 148, 136, 0.12) 0%, transparent 65%), #ffffff',
           }}
-        />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        >
+          {/* Subtle 44px × 44px Architectural Check Grid with Smooth Bottom Fade */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(203, 213, 225, 0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(203, 213, 225, 0.65) 1px, transparent 1px)',
+              backgroundSize: '44px 44px',
+              maskImage: 'radial-gradient(ellipse 95% 90% at 50% 35%, #000 55%, transparent 100%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 95% 90% at 50% 35%, #000 55%, transparent 100%)',
+            }}
+          />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           {/* Main Hero Split Grid: Left Content (7 cols), Right Visual (5 cols) */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-4 items-center mb-10 md:mb-14">
@@ -332,9 +337,44 @@ export default function HomePage() {
 
           </div>
 
-          {/* 3. Centerpiece Interactive 3-Tab Live Showcase */}
-          <HeroLiveShowcase />
+            {/* View Selector Tabs (End of Hero Prism + Grid Zone) */}
+            <div className="flex justify-center pt-2">
+              <div className="bg-slate-200/75 backdrop-blur-xs p-1 rounded-2xl border border-slate-200/90 flex items-center gap-1 sm:gap-1.5 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => setHeroView('dashboard')}
+                  className={`px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    heroView === 'dashboard'
+                      ? 'bg-white text-slate-900 shadow-2xs border border-slate-200/80'
+                      : 'text-slate-700 hover:text-slate-950'
+                  }`}
+                >
+                  <Building2 className={`w-4 h-4 ${heroView === 'dashboard' ? 'text-emerald-700' : 'text-slate-600'}`} />
+                  <span>{siteContent.hero.tabDashboard}</span>
+                </button>
 
+                <button
+                  type="button"
+                  onClick={() => setHeroView('whatsapp')}
+                  className={`px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                    heroView === 'whatsapp'
+                      ? 'bg-white text-slate-900 shadow-2xs border border-slate-200/80'
+                      : 'text-slate-700 hover:text-slate-950'
+                  }`}
+                >
+                  <MessageCircle className={`w-4 h-4 ${heroView === 'whatsapp' ? 'text-emerald-700' : 'text-slate-600'}`} />
+                  <span>{siteContent.hero.tabWhatsapp}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. Centerpiece Showcase Stage Card (Clean Pure White Background — Zero Grid Behind Table) */}
+        <div className="bg-white pt-4 pb-14 md:pb-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <HeroLiveShowcase heroView={heroView} />
+          </div>
         </div>
       </section>
 

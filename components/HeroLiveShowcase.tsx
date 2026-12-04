@@ -1,49 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { Building2, MessageCircle, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useSiteContent } from '@/context/SiteContentContext';
 
-export default function HeroLiveShowcase() {
+interface HeroLiveShowcaseProps {
+  heroView: 'dashboard' | 'whatsapp';
+}
+
+export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
   const { content: siteContent } = useSiteContent();
 
-  // Original 2 clean tabs: Landlord Dashboard & Auto WhatsApp Receipt
-  const [heroView, setHeroView] = useState<'dashboard' | 'whatsapp'>('dashboard');
-
   return (
-    <div className="mt-8 max-w-5xl mx-auto">
-      {/* View Selector Tabs (Original Clean 2-Tab Segment Control) */}
-      <div className="flex justify-center mb-5">
-        <div className="bg-slate-200/70 p-1 rounded-2xl border border-slate-200 flex items-center gap-1 sm:gap-1.5">
-          <button
-            type="button"
-            onClick={() => setHeroView('dashboard')}
-            className={`px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
-              heroView === 'dashboard'
-                ? 'bg-white text-slate-900 shadow-2xs border border-slate-200/80'
-                : 'text-slate-700 hover:text-slate-950'
-            }`}
-          >
-            <Building2 className={`w-4 h-4 ${heroView === 'dashboard' ? 'text-emerald-700' : 'text-slate-600'}`} />
-            <span>{siteContent.hero.tabDashboard}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setHeroView('whatsapp')}
-            className={`px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
-              heroView === 'whatsapp'
-                ? 'bg-white text-slate-900 shadow-2xs border border-slate-200/80'
-                : 'text-slate-700 hover:text-slate-950'
-            }`}
-          >
-            <MessageCircle className={`w-4 h-4 ${heroView === 'whatsapp' ? 'text-emerald-700' : 'text-slate-600'}`} />
-            <span>{siteContent.hero.tabWhatsapp}</span>
-          </button>
-        </div>
-      </div>
-
+    <div className="max-w-5xl mx-auto">
       {/* Showcase Stage Card (Clean Matte White, Thin 1px Border & Soft Executive Shadow) */}
       <div className="relative rounded-3xl bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] p-4 sm:p-7 overflow-hidden">
         {/* VIEW 1: Landlord Dashboard Preview (Original Clean Style + 100% Exact Arithmetic) */}
