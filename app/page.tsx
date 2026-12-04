@@ -59,7 +59,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#f8fafc] text-slate-900 font-sans selection:bg-emerald-100 selection:text-emerald-900 antialiased overflow-x-clip">
+    <div className="min-h-screen w-full bg-white text-slate-900 font-sans selection:bg-blue-100 selection:text-slate-950 antialiased overflow-x-clip">
       
       {/* 1. Header (Clean White, Subtle Slate Border, Mobile Responsive Dropdown) */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs transition-all">
@@ -203,9 +203,27 @@ export default function HomePage() {
         )}
       </header>
 
-      {/* 2. Hero Section (Eye-friendly, Calm & High Contrast Text) */}
-      <section className="relative pt-8 sm:pt-10 md:pt-10 pb-16 md:pb-24 overflow-hidden z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 2. Hero Section (White Prism Aurora Background + 44px Architectural Grid Overlay) */}
+      <section
+        className="relative pt-8 sm:pt-10 md:pt-10 pb-14 md:pb-20 overflow-hidden z-10 border-b border-slate-200/90"
+        style={{
+          background:
+            'radial-gradient(ellipse 60% 55% at 88% 12%, rgba(37, 99, 235, 0.13) 0%, transparent 65%), radial-gradient(ellipse 55% 50% at 10% 88%, rgba(13, 148, 136, 0.12) 0%, transparent 65%), #ffffff',
+        }}
+      >
+        {/* Subtle 44px × 44px Architectural Check Grid with Radial Fade Mask */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(203, 213, 225, 0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(203, 213, 225, 0.65) 1px, transparent 1px)',
+            backgroundSize: '44px 44px',
+            maskImage: 'radial-gradient(ellipse 95% 90% at 50% 30%, #000 55%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 95% 90% at 50% 30%, #000 55%, transparent 100%)',
+          }}
+        />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           {/* Main Hero Split Grid: Left Content (7 cols), Right Visual (5 cols) */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-4 items-center mb-10 md:mb-14">
@@ -317,134 +335,130 @@ export default function HomePage() {
           {/* 3. Centerpiece Interactive 3-Tab Live Showcase */}
           <HeroLiveShowcase />
 
-          {/* 6 Core Features Grid (আমাদের মূল সুবিধাসমূহ — ৩x২ সংক্ষিপ্ত কার্ড) */}
-          <div className="mt-12 sm:mt-14 max-w-6xl mx-auto pt-9 border-t border-slate-200">
-            <div className="text-center mb-7 space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-900 text-xs font-bold border border-emerald-200/80">
-                <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
-                <span>এক নজরে ভাড়া খাতা</span>
-              </span>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
-                এক প্ল্যাটফর্মেই পূর্ণাঙ্গ ভাড়া ব্যবস্থাপনা
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-              {/* Box 1: স্বয়ংক্রিয় ভাড়া ও সাব-মিটার বিল */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <Calculator className="w-4.5 h-4.5" />
-                    </span>
-                    <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
-                      স্বয়ংক্রিয় ভাড়া ও সাব-মিটার বিল
-                    </h3>
-                  </div>
-                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
-                    চলতি রিডিং দিলেই বিদ্যুৎ বিলসহ মোট ভাড়া অটো তৈরি।
-                  </p>
-                </div>
-              </div>
-
-              {/* Box 2: অটো তাগাদা ও ডিজিটাল রসিদ */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <Bell className="w-4.5 h-4.5" />
-                    </span>
-                    <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
-                      অটো তাগাদা ও ডিজিটাল রসিদ
-                    </h3>
-                  </div>
-                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
-                    মাসের শুরুতে হোয়াটসঅ্যাপে সম্মানজনক বিল ও মানি রিসিট।
-                  </p>
-                </div>
-              </div>
-
-              {/* Box 3: ১ ক্লিকে পুলিশ ভাড়াটিয়া ফরম */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <ShieldCheck className="w-4.5 h-4.5" />
-                    </span>
-                    <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
-                      ১ ক্লিকে পুলিশ ভাড়াটিয়া ফরম
-                    </h3>
-                  </div>
-                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
-                    ডিএমপি ও বাংলাদেশ পুলিশের অফিশিয়াল ফরম প্রিন্ট ও PDF।
-                  </p>
-                </div>
-              </div>
-
-              {/* Box 4: ভবনের খরচ ও নিট লাভের হিসাব */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <BarChart3 className="w-4.5 h-4.5" />
-                    </span>
-                    <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
-                      ভবনের খরচ ও নিট লাভের হিসাব
-                    </h3>
-                  </div>
-                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
-                    দারোয়ান, লিফট ও মেরামতসহ যাবতীয় খরচ বাদে মাসিক নিট লাভের অডিট রিপোর্ট।
-                  </p>
-                </div>
-              </div>
-
-              {/* Box 5: ডিজিটাল নোটিশ ও পার্কিং ম্যানেজার */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <Megaphone className="w-4.5 h-4.5" />
-                    </span>
-                    <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
-                      ডিজিটাল নোটিশ ও পার্কিং ম্যানেজার
-                    </h3>
-                  </div>
-                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
-                    হোয়াটসঅ্যাপে জরুরি নোটিশ ও গ্যারেজ পার্কিং ভাড়ার হিসাব।
-                  </p>
-                </div>
-              </div>
-
-              {/* Box 6: বিদেশ থেকেও নিয়ন্ত্রণ ও ক্লাউড সুরক্ষা */}
-              <div className="relative rounded-2xl p-5 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-2xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
-                      <Globe className="w-4.5 h-4.5" />
-                    </span>
-                    <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
-                      বিদেশ থেকেও নিয়ন্ত্রণ ও ক্লাউড সুরক্ষা
-                    </h3>
-                  </div>
-                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
-                    প্রবাসে বসেই সব হিসাব দেখুন; মোবাইল হারালেও তথ্য আজীবন নিরাপদ।
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </section>
 
-      {/* 3.5 Section: How it Works (মাত্র ৩টি ধাপে শুরু করুন) */}
-      <section className="py-24 bg-white border-y border-slate-200 relative z-10">
+      {/* 3.2 Band 2: Light Silver Band — 6 Core Features Grid (Pure White Cards + Hover Elevation) */}
+      <section className="py-16 sm:py-20 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-9 space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-emerald-900 text-xs font-bold border border-slate-200/90 shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
+              <span>এক নজরে ভাড়া খাতা</span>
+            </span>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight">
+              এক প্ল্যাটফর্মেই পূর্ণাঙ্গ ভাড়া ব্যবস্থাপনা
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {/* Box 1: স্বয়ংক্রিয় ভাড়া ও সাব-মিটার বিল */}
+            <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between overflow-hidden">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                    <Calculator className="w-4.5 h-4.5" />
+                  </span>
+                  <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
+                    স্বয়ংক্রিয় ভাড়া ও সাব-মিটার বিল
+                  </h3>
+                </div>
+                <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  চলতি রিডিং দিলেই বিদ্যুৎ বিলসহ মোট ভাড়া অটো তৈরি।
+                </p>
+              </div>
+            </div>
+
+            {/* Box 2: অটো তাগাদা ও ডিজিটাল রসিদ */}
+            <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between overflow-hidden">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                    <Bell className="w-4.5 h-4.5" />
+                  </span>
+                  <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
+                    অটো তাগাদা ও ডিজিটাল রসিদ
+                  </h3>
+                </div>
+                <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  মাসের শুরুতে হোয়াটসঅ্যাপে সম্মানজনক বিল ও মানি রিসিট।
+                </p>
+              </div>
+            </div>
+
+            {/* Box 3: ১ ক্লিকে পুলিশ ভাড়াটিয়া ফরম */}
+            <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between overflow-hidden">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                    <ShieldCheck className="w-4.5 h-4.5" />
+                  </span>
+                  <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
+                    ১ ক্লিকে পুলিশ ভাড়াটিয়া ফরম
+                  </h3>
+                </div>
+                <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  ডিএমপি ও বাংলাদেশ পুলিশের অফিশিয়াল ফরম প্রিন্ট ও PDF।
+                </p>
+              </div>
+            </div>
+
+            {/* Box 4: ভবনের খরচ ও নিট লাভের হিসাব */}
+            <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between overflow-hidden">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                    <BarChart3 className="w-4.5 h-4.5" />
+                  </span>
+                  <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
+                    ভবনের খরচ ও নিট লাভের হিসাব
+                  </h3>
+                </div>
+                <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  দারোয়ান, লিফট ও মেরামতসহ যাবতীয় খরচ বাদে মাসিক নিট লাভের অডিট রিপোর্ট।
+                </p>
+              </div>
+            </div>
+
+            {/* Box 5: ডিজিটাল নোটিশ ও পার্কিং ম্যানেজার */}
+            <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between overflow-hidden">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                    <Megaphone className="w-4.5 h-4.5" />
+                  </span>
+                  <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
+                    ডিজিটাল নোটিশ ও পার্কিং ম্যানেজার
+                  </h3>
+                </div>
+                <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  হোয়াটসঅ্যাপে জরুরি নোটিশ ও গ্যারেজ পার্কিং ভাড়ার হিসাব।
+                </p>
+              </div>
+            </div>
+
+            {/* Box 6: বিদেশ থেকেও নিয়ন্ত্রণ ও ক্লাউড সুরক্ষা */}
+            <div className="relative rounded-2xl p-5 bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between overflow-hidden">
+              <div>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                    <Globe className="w-4.5 h-4.5" />
+                  </span>
+                  <h3 className="text-[15px] sm:text-base font-black text-slate-900 tracking-tight leading-snug">
+                    বিদেশ থেকেও নিয়ন্ত্রণ ও ক্লাউড সুরক্ষা
+                  </h3>
+                </div>
+                <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  প্রবাসে বসেই সব হিসাব দেখুন; মোবাইল হারালেও তথ্য আজীবন নিরাপদ।
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3.5 Band 3: Pure White Band — How it Works (Soft Ice-Blue-White Cards + Hover Elevation) */}
+      <section className="py-20 sm:py-24 bg-white border-b border-slate-200/90 relative z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
@@ -464,15 +478,12 @@ export default function HomePage() {
             {siteContent.howItWorks.steps.map((step, idx) => (
               <div
                 key={idx}
-                className="relative rounded-2xl p-6 bg-white border border-slate-300 md:border-slate-200/90 shadow-sm md:shadow-xs hover:shadow-md hover:border-emerald-400 transition-all group flex flex-col justify-between space-y-4 overflow-hidden"
+                className="relative rounded-2xl p-6 bg-[#F3F8FF] border border-blue-200/80 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between space-y-4 overflow-hidden"
               >
-                {/* Top Subtle Emerald Accent Line */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-600 to-teal-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-
                 <div>
                   {/* Step Number on the Left of Title in the same line */}
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                    <span className="w-10 h-10 rounded-xl bg-white text-emerald-800 border border-blue-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                       {step.stepNumber}
                     </span>
                     <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
@@ -485,7 +496,7 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-emerald-800">
+                <div className="pt-3 border-t border-blue-200/60 group-hover:border-slate-100 flex items-center gap-2 text-xs font-bold text-emerald-800 transition-colors">
                   <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                   <span>{step.featureBadge}</span>
                 </div>
@@ -495,11 +506,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Section: Before vs After (সংক্ষিপ্ত ২-কলাম তুলনা: সীমাবদ্ধতা বনাম উপকারিতা) */}
-      <section id="features" className="py-16 sm:py-20 bg-[#f8fafc] border-b border-slate-200 relative z-10">
+      {/* 4. Band 4: Light Ice-Blue/Indigo Band — Before vs After (Pure White Cards + Thin 1px Border + Hover Elevation) */}
+      <section id="features" className="py-16 sm:py-20 bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-sky-50/85 border-b border-slate-200/90 relative z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-slate-800 text-xs font-bold border border-slate-200/90 shadow-2xs">
               {siteContent.comparison.badge}
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
@@ -513,7 +524,7 @@ export default function HomePage() {
           {/* Compact 2-Column Side-by-Side Comparison */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch">
             {/* Left Card: হাতে লেখা খাতার সীমাবদ্ধতা */}
-            <div className="rounded-3xl bg-white border border-rose-200/90 shadow-xs overflow-hidden flex flex-col">
+            <div className="rounded-3xl bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
               <div className="px-6 py-4 bg-rose-50/90 border-b border-rose-200/80 flex items-center gap-3">
                 <span className="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center font-black text-sm shrink-0 shadow-2xs">
                   ✕
@@ -544,7 +555,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Card: ‘ভাড়া খাতা’ ব্যবহারের উপকারিতা */}
-            <div className="rounded-3xl bg-white border-2 border-emerald-500/80 shadow-md overflow-hidden flex flex-col">
+            <div className="rounded-3xl bg-white border border-emerald-300/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
               <div className="px-6 py-4 bg-emerald-800 text-white border-b border-emerald-700 flex items-center gap-3">
                 <span className="w-8 h-8 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center font-black text-sm shrink-0">
                   ✓
@@ -577,11 +588,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5.5 Section: NRB Landlords (প্রবাসী বাড়িওয়ালাদের বিশেষ সুবিধা - সবুজ থিম ও প্রশস্ত বক্স) */}
+      {/* 5.5 Band 5: Light Silver Band — NRB Landlords Banner */}
       {siteContent.nrb && (
-        <section className="py-6 sm:py-8 bg-[#f8fafc] relative z-10 border-t border-slate-200/80">
+        <section className="py-10 sm:py-12 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl py-5 sm:py-6 px-6 sm:px-8 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-950 text-white shadow-md border border-emerald-700/60 flex flex-col sm:flex-row items-center justify-between gap-5 relative overflow-hidden">
+            <div className="rounded-3xl py-5 sm:py-6 px-6 sm:px-8 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-950 text-white shadow-[0_8px_24px_rgba(15,23,42,0.12)] border border-emerald-700/60 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col sm:flex-row items-center justify-between gap-5 relative overflow-hidden">
               <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 transform skew-x-12 pointer-events-none"></div>
 
               <div className="space-y-1.5 text-center sm:text-left relative z-10 max-w-2xl lg:max-w-3xl">
@@ -611,19 +622,19 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 6. Section: Pricing Matrix */}
-      <section id="pricing" className="py-24 relative z-10 bg-white">
+      {/* 6. Band 6: Pure White Band — Pricing Matrix (Silver-White & Ice-Blue-White Cards + 1px Thin Borders + Hover Elevation) */}
+      <section id="pricing" className="py-20 sm:py-24 relative z-10 bg-white border-b border-slate-200/90">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header with Badge and Centered Value Banner */}
           <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14 space-y-4">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200/90">
               {siteContent.pricing.badge}
             </div>
 
-            {/* Motivational Value Box (Centered, Single-line Title & Clean Subtitle) */}
+            {/* Motivational Value Box */}
             {siteContent.pricing.valueBanner && (
-              <div className="rounded-3xl bg-gradient-to-r from-emerald-50 via-teal-50/70 to-emerald-50 border border-emerald-200 p-6 sm:p-7 shadow-2xs space-y-2 text-center">
+              <div className="rounded-3xl bg-[#F3F8FF] border border-blue-200/80 p-6 sm:p-7 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 space-y-2 text-center">
                 <div className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-emerald-800 text-white shadow-sm mx-auto mb-1">
                   <Building2 className="w-5 h-5 text-emerald-100" />
                 </div>
@@ -641,10 +652,10 @@ export default function HomePage() {
             {siteContent.pricing.plans.map((plan, idx) => (
               <div
                 key={idx}
-                className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 relative transition-all ${
+                className={`rounded-3xl p-7 sm:p-8 flex flex-col justify-between space-y-6 relative transition-all duration-300 ${
                   plan.isPopular
-                    ? 'bg-white border-2 border-emerald-600 shadow-lg ring-4 ring-emerald-100/70 lg:-translate-y-2.5 z-10'
-                    : 'bg-white border-2 border-slate-300 hover:border-slate-400 rounded-3xl shadow-sm hover:shadow-md'
+                    ? 'bg-[#F3F8FF] border border-blue-300/90 shadow-[0_8px_24px_rgba(37,99,235,0.08)] ring-1 ring-blue-200/70 lg:-translate-y-2 hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-3 z-10'
+                    : 'bg-[#F8FAFC] border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1'
                 }`}
               >
                 <div
@@ -659,8 +670,8 @@ export default function HomePage() {
                   <div
                     className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
                       plan.isPopular
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/60'
-                        : 'bg-slate-100 text-slate-800 border border-slate-200'
+                        ? 'bg-white text-emerald-800 border border-blue-200/80'
+                        : 'bg-white text-slate-800 border border-slate-200/90'
                     }`}
                   >
                     {plan.audience}
@@ -680,7 +691,7 @@ export default function HomePage() {
                     {plan.description}
                   </p>
 
-                  <ul className="space-y-2.5 text-xs text-slate-800 font-medium pt-3 border-t border-slate-200">
+                  <ul className="space-y-2.5 text-xs text-slate-800 font-medium pt-3 border-t border-slate-200/80">
                     {plan.features.map((feat, fIdx) => (
                       <li key={fIdx} className="flex items-center gap-2">
                         <Check className="w-4 h-4 text-emerald-700 shrink-0" />
@@ -706,12 +717,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Section: FAQ Accordion */}
-      <section id="faq" className="py-20 bg-[#f8fafc] border-t border-slate-200 relative z-10">
+      {/* 8. Band 7: Light Ice-Blue/Indigo Band — FAQ Accordion (Pure White Cards + Hover Elevation) */}
+      <section id="faq" className="py-20 bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-sky-50/85 border-b border-slate-200/90 relative z-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center space-y-2.5 mb-12">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-slate-800 text-xs font-bold border border-slate-200/90 shadow-2xs">
               প্রশ্নোত্তর
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
@@ -725,11 +736,11 @@ export default function HomePage() {
               return (
                 <div
                   key={index}
-                  className="rounded-2xl bg-white border border-slate-200 shadow-2xs overflow-hidden transition-all"
+                  className="rounded-2xl bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-0.5 overflow-hidden transition-all duration-300"
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:text-emerald-800 transition-colors"
+                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:text-emerald-800 transition-colors cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
@@ -751,10 +762,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Final High-Impact CTA Banner */}
-      <section className="py-12 sm:py-16 relative z-10 bg-white border-t border-slate-200">
+      {/* 9. Band 8: Pure White Band — Final High-Impact CTA Banner */}
+      <section className="py-12 sm:py-16 relative z-10 bg-white border-b border-slate-200/90">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl py-7 sm:py-9 px-6 sm:px-12 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-950 text-center space-y-4 sm:space-y-5 shadow-xl border border-emerald-700/60 relative overflow-hidden">
+          <div className="rounded-3xl py-7 sm:py-9 px-6 sm:px-12 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-950 text-center space-y-4 sm:space-y-5 shadow-[0_8px_24px_rgba(15,23,42,0.12)] border border-emerald-700/60 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden">
             <div className="max-w-4xl mx-auto relative z-10">
               {siteContent.finalCta.title ? (
                 <>
@@ -792,11 +803,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9.5 Section: Sleek Single-Line Contact Strip */}
+      {/* 9.5 Band 9: Light Silver Band — Sleek Single-Line Contact Strip */}
       {siteContent.contact && (
-        <section id="contact" className="py-4 bg-slate-50 border-t border-slate-200 relative z-10">
+        <section id="contact" className="py-5 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-white rounded-2xl px-4 sm:px-6 py-3.5 border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div className="bg-white rounded-2xl px-4 sm:px-6 py-3.5 border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:border-blue-400 hover:shadow-lg transition-all duration-300 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2 font-bold text-slate-800">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span>যেকোনো প্রয়োজনে যোগাযোগ:</span>
