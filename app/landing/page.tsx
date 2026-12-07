@@ -905,11 +905,15 @@ export default function HomePage() {
           </div>
 
           <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs text-slate-500 font-semibold">
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/partner" className="text-emerald-800 hover:text-emerald-950 font-extrabold transition-colors">
-                পার্টনার / এজেন্ট প্রোগ্রাম
+            <div className="flex flex-wrap items-center justify-center gap-3.5">
+              <Link
+                href="/partner"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300/90 font-extrabold shadow-2xs hover:border-emerald-500 transition-all"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                <span>পার্টনার / এজেন্ট প্রোগ্রাম</span>
+                <ArrowRight className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
               </Link>
-              <span>•</span>
               <Link href="/privacy-policy" className="hover:text-emerald-800 transition-colors">
                 গোপনীয়তা নীতিমালা (Privacy Policy)
               </Link>
