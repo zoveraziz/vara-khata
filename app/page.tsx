@@ -870,28 +870,38 @@ export default function HomePage() {
                 <span>যেকোনো প্রয়োজনে যোগাযোগ:</span>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2.5">
+                {/* Official WhatsApp Logo Icon Button */}
                 <a
                   href={`https://wa.me/${siteContent.contact.whatsappNumber || '8801605934513'}?text=${encodeURIComponent(siteContent.contact.whatsappMessage || 'হ্যালো, আমি ভাড়া খাতা সফটওয়্যার সম্পর্কে জানতে চাই')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#15803d] font-bold border border-[#25D366]/35 transition"
+                  title={`হোয়াটসঅ্যাপ: ${siteContent.contact.phone || '01605-934513'}`}
+                  aria-label={`হোয়াটসঅ্যাপে যোগাযোগ করুন (${siteContent.contact.phone || '01605-934513'})`}
+                  className="w-10 h-10 rounded-xl bg-[#25D366]/12 hover:bg-[#25D366] text-[#16a34a] hover:text-white border border-[#25D366]/35 hover:border-[#25D366] shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center"
                 >
-                  <span className="w-5 h-5 rounded-full bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-2xs">
-                    <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.78 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.41-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.56.34.07.12.07.7-.17 1.38Z" />
-                    </svg>
-                  </span>
-                  <span>হোয়াটসঅ্যাপ: {siteContent.contact.phone || '01605-934513'}</span>
+                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.78 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.41-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.56.34.07.12.07.7-.17 1.38Z" />
+                  </svg>
                 </a>
+
+                {/* Official 4-Color Gmail Logo Icon Button (Opens Gmail Compose directly) */}
                 <a
-                  href={`mailto:${siteContent.contact.email}`}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-rose-50/75 hover:bg-rose-100/80 text-slate-800 font-bold border border-rose-200/80 transition"
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(siteContent.contact.email || 'varakhata.bd@gmail.com')}&su=${encodeURIComponent('ভাড়া খাতা সম্পর্কে যোগাযোগ')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`জিমেইল: ${siteContent.contact.email || 'varakhata.bd@gmail.com'}`}
+                  aria-label={`জিমেইলে ইমেইল পাঠান (${siteContent.contact.email || 'varakhata.bd@gmail.com'})`}
+                  className="w-10 h-10 rounded-xl bg-white hover:bg-rose-50/70 border border-slate-200/90 hover:border-red-300 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center justify-center"
                 >
-                  <span className="w-5 h-5 rounded-full bg-[#EA4335] text-white flex items-center justify-center shrink-0 shadow-2xs">
-                    <Mail className="w-3 h-3" />
-                  </span>
-                  <span>ইমেইল: {siteContent.contact.email}</span>
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M2 6.8v11.7c0 .83.67 1.5 1.5 1.5H6v-8.85L2 8.15V6.8Z" />
+                    <path fill="#34A853" d="M18 11.15V20h2.5c.83 0 1.5-.67 1.5-1.5V6.8v1.35l-4 3Z" />
+                    <path fill="#FBBC05" d="M18 5.25v5.9l4-3V6.5c0-1.86-2.12-2.92-3.6-1.8l-.4.55Z" />
+                    <path fill="#EA4335" d="M6 11.15V5.25l6 4.5 6-4.5v5.9l-6 4.5-6-4.5Z" />
+                    <path fill="#C5221F" d="M2 6.5v1.65l4 3v-5.9l-.4-.55C4.12 3.58 2 4.64 2 6.5Z" />
+                  </svg>
                 </a>
+
                 <PwaInstallButton variant="header" />
               </div>
             </div>
