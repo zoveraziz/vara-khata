@@ -23,7 +23,6 @@ export default function RegisterPage() {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [referralCode, setReferralCode] = useState('');
-  const [showReferralInput, setShowReferralInput] = useState(false);
   const [todayIso, setTodayIso] = useState('2026-12-02');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -34,7 +33,6 @@ export default function RegisterPage() {
       const ref = new URLSearchParams(window.location.search).get('ref');
       if (ref) {
         setReferralCode(normalizeAgentCode(ref));
-        setShowReferralInput(true);
       }
     }
   }, []);
@@ -154,34 +152,22 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {showReferralInput ? (
-              <div>
-                <div className="flex justify-between items-center mb-1">
-                  <label className="block text-xs font-bold text-slate-700">পার্টনার / রেফারেল কোড</label>
-                  <span className="text-xs text-slate-400">(ঐচ্ছিক)</span>
-                </div>
-                <div className="relative">
-                  <Handshake className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                  <input
-                    type="text"
-                    placeholder="যেমন: VK-104"
-                    value={referralCode}
-                    onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                    className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                  />
-                </div>
+            <div>
+              <div className="flex justify-between items-center mb-1">
+                <label className="block text-xs font-bold text-slate-700">পার্টনার / রেফারেল কোড</label>
+                <span className="text-xs text-slate-400">(না থাকলে খালি রাখুন)</span>
               </div>
-            ) : (
-              <div className="text-right">
-                <button
-                  type="button"
-                  onClick={() => setShowReferralInput(true)}
-                  className="text-xs font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer"
-                >
-                  পার্টনার / রেফারেল কোড আছে?
-                </button>
+              <div className="relative">
+                <Handshake className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                <input
+                  type="text"
+                  placeholder="যেমন: VK-104"
+                  value={referralCode}
+                  onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                  className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                />
               </div>
-            )}
+            </div>
 
             <button
               type="submit"
