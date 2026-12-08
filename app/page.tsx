@@ -478,14 +478,14 @@ export default function HomePage() {
       </section>
 
       {/* 3.5 Band 3: Light Silver Band — 8 Core Features (2-Column Wide Cards + Green Conversion CTA Strip) */}
-      <section id="features" className="py-16 sm:py-20 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
+      <section id="features" className="scroll-mt-20 py-16 sm:py-20 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+          <div className="text-center max-w-4xl mx-auto mb-10 space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-emerald-900 text-xs font-bold border border-slate-200/90 shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
               <span>এক নজরে ভাড়া খাতা</span>
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-900 tracking-tight leading-snug">
               এক প্ল্যাটফর্মেই পূর্ণাঙ্গ ভাড়া ব্যবস্থাপনা ও স্বস্তি
             </h2>
             <p className="text-slate-600 text-sm sm:text-base font-medium">
