@@ -7,13 +7,10 @@ import { useAuth } from '@/context/AuthContext';
 import BrandLogo from '@/components/BrandLogo';
 import { recordReferredLandlordCloud, normalizeAgentCode } from '@/lib/partnerStore';
 import {
-  Building2,
   Lock,
   Phone,
   User,
-  MapPin,
   ArrowRight,
-  CheckCircle2,
   AlertCircle,
   Handshake,
 } from 'lucide-react';
@@ -24,10 +21,9 @@ export default function RegisterPage() {
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [propertyName, setPropertyName] = useState('');
-  const [propertyAddress, setPropertyAddress] = useState('');
   const [password, setPassword] = useState('');
   const [referralCode, setReferralCode] = useState('');
+  const [showReferralInput, setShowReferralInput] = useState(false);
   const [todayIso, setTodayIso] = useState('2026-12-02');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -36,13 +32,16 @@ export default function RegisterPage() {
     setTodayIso(new Date().toISOString().split('T')[0]);
     if (typeof window !== 'undefined') {
       const ref = new URLSearchParams(window.location.search).get('ref');
-      if (ref) setReferralCode(normalizeAgentCode(ref));
+      if (ref) {
+        setReferralCode(normalizeAgentCode(ref));
+        setShowReferralInput(true);
+      }
     }
   }, []);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim() || !propertyName.trim()) return;
+    if (!name.trim() || !phone.trim()) return;
     setError('');
     setLoading(true);
 
@@ -50,8 +49,6 @@ export default function RegisterPage() {
       const res = await register({
         name,
         phone,
-        propertyName,
-        propertyAddress,
         password,
         referralCode: referralCode.trim() || undefined,
       });
@@ -63,7 +60,7 @@ export default function RegisterPage() {
               agentCode: referralCode.trim(),
               landlordName: name,
               landlordPhone: phone,
-              buildingName: propertyName,
+              buildingName: 'নতুন ভবন (ড্যাশবোর্ডে যুক্ত হবে)',
               planId: 'free',
               paymentStatus: 'free',
             },
@@ -75,7 +72,7 @@ export default function RegisterPage() {
       } else {
         setError(res.message);
       }
-    } catch (err: any) {
+    } catch {
       setError('অ্যাকাউন্ট তৈরি করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
     } finally {
       setLoading(false);
@@ -91,13 +88,13 @@ export default function RegisterPage() {
         <h2 className="mt-4 text-2xl font-black text-slate-900 tracking-tight">
           ফ্রি বাড়িওয়ালা অ্যাকাউন্ট খুলুন
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
-          মাত্র ১ মিনিটে আপনার বাড়ির নাম ও মোবাইল নম্বর দিয়ে শুরু করুন।
+        <p className="mt-1.5 text-xs sm:text-[13px] text-slate-600 font-medium leading-relaxed">
+          মাত্র ১৫ সেকেন্ডে আপনার নাম ও মোবাইল নম্বর দিয়ে শুরু করুন — ভেতরে ঢুকেই বাড়ি বা ভবন যুক্ত করতে পারবেন।
         </p>
       </div>
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-lg px-4">
-        <div className="bg-white py-8 px-6 shadow-xl rounded-3xl sm:px-10 border border-slate-200/80">
+      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md px-2 sm:px-0">
+        <div className="bg-white py-7 px-6 shadow-[0_8px_24px_rgba(15,23,42,0.06)] rounded-3xl sm:px-9 border border-slate-200/90">
           {error && (
             <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
@@ -141,40 +138,6 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                বাড়ি বা ভবনের নাম <span className="text-red-500">*</span>
-              </label>
-              <div className="relative">
-                <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                <input
-                  type="text"
-                  required
-                  placeholder="যেমন: গ্রিন ভ্যালি মঞ্জিল / রূপালী মার্কেট"
-                  value={propertyName}
-                  onChange={(e) => setPropertyName(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                ঠিকানা ও এলাকা <span className="text-red-500">*</span>
-              </label>
-              <div className="relative">
-                <MapPin className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                <input
-                  type="text"
-                  required
-                  placeholder="যেমন: বাড়ি ১২, রোড ৪, ধানমন্ডি, ঢাকা"
-                  value={propertyAddress}
-                  onChange={(e) => setPropertyAddress(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div>
               <div className="flex justify-between items-center mb-1">
                 <label className="block text-xs font-bold text-slate-700">একটি পাসওয়ার্ড দিন</label>
                 <span className="text-xs text-slate-400">(ঐচ্ছিক)</span>
@@ -186,34 +149,46 @@ export default function RegisterPage() {
                   placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                 />
               </div>
             </div>
 
-            <div>
-              <div className="flex justify-between items-center mb-1">
-                <label className="block text-xs font-bold text-slate-700">পার্টনার / রেফারেল কোড</label>
-                <span className="text-xs text-slate-400">(থাকলে দিন — ঐচ্ছিক)</span>
+            {showReferralInput ? (
+              <div>
+                <div className="flex justify-between items-center mb-1">
+                  <label className="block text-xs font-bold text-slate-700">পার্টনার / রেফারেল কোড</label>
+                  <span className="text-xs text-slate-400">(ঐচ্ছিক)</span>
+                </div>
+                <div className="relative">
+                  <Handshake className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <input
+                    type="text"
+                    placeholder="যেমন: VK-104"
+                    value={referralCode}
+                    onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                    className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  />
+                </div>
               </div>
-              <div className="relative">
-                <Handshake className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                <input
-                  type="text"
-                  placeholder="যেমন: VK-104"
-                  value={referralCode}
-                  onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                  className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
+            ) : (
+              <div className="text-right">
+                <button
+                  type="button"
+                  onClick={() => setShowReferralInput(true)}
+                  className="text-xs font-bold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer"
+                >
+                  পার্টনার / রেফারেল কোড আছে?
+                </button>
               </div>
-            </div>
+            )}
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-sm font-bold shadow-md shadow-emerald-700/20 transition active:scale-95 flex items-center justify-center gap-2 mt-2"
+              className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-sm font-bold shadow-md shadow-emerald-700/20 transition active:scale-95 flex items-center justify-center gap-2 mt-2 cursor-pointer"
             >
-              <span>অ্যাকাউন্ট খুলুন এবং ড্যাশবোর্ডে যান</span>
+              <span>{loading ? 'অ্যাকাউন্ট তৈরি হচ্ছে...' : 'অ্যাকাউন্ট খুলুন এবং ড্যাশবোর্ডে যান'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>

@@ -44,8 +44,8 @@ interface AuthContextType {
     phone: string;
     email?: string;
     password?: string;
-    propertyName: string;
-    propertyAddress: string;
+    propertyName?: string;
+    propertyAddress?: string;
     referralCode?: string;
   }) => Promise<{ success: boolean; message: string; user?: UserAccount }>;
   logout: () => void;
@@ -223,8 +223,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     phone: string;
     email?: string;
     password?: string;
-    propertyName: string;
-    propertyAddress: string;
+    propertyName?: string;
+    propertyAddress?: string;
     referralCode?: string;
   }) => {
     const cleanPhone = params.phone.trim().replace(/[^0-9]/g, '').replace(/^88/, '');
@@ -250,6 +250,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const newUserId = `user-${Date.now()}`;
     const todayIso = new Date().toISOString().split('T')[0];
     const pwHash = params.password?.trim() ? await hashPassword(params.password.trim()) : '';
+    const cleanPropName = (params.propertyName || '').trim();
+    const cleanPropAddress = (params.propertyAddress || '').trim();
 
     // Persist user account to Supabase PostgreSQL
     try {
@@ -258,8 +260,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         phone: cleanPhone,
         name: params.name.trim(),
         password_hash: pwHash,
-        property_name: params.propertyName.trim(),
-        property_address: params.propertyAddress.trim() || 'সিলেট, বাংলাদেশ',
+        property_name: cleanPropName,
+        property_address: cleanPropAddress,
         referred_by_agent_code: params.referralCode?.trim().toUpperCase() || null,
       });
 
@@ -269,19 +271,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         console.warn('Supabase vk_users insert warning:', insertErr.message);
       } else {
-        // Seed initial workspace row with the landlord's registered building
-        await sb.from('vk_user_workspaces').upsert(
-          {
-            user_id: newUserId,
-            properties: [
+        // Seed initial workspace row (empty properties list if user skips property during quick signup)
+        const initialProperties = cleanPropName
+          ? [
               {
                 id: `prop-${newUserId}`,
-                name: params.propertyName.trim(),
-                address: params.propertyAddress.trim() || 'সিলেট, বাংলাদেশ',
+                name: cleanPropName,
+                address: cleanPropAddress || 'সিলেট, বাংলাদেশ',
                 totalFloors: 1,
                 createdAt: todayIso,
               },
-            ],
+            ]
+          : [];
+
+        await sb.from('vk_user_workspaces').upsert(
+          {
+            user_id: newUserId,
+            properties: initialProperties,
             flats: [],
             tenants: [],
             bills: [],
@@ -304,8 +310,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       phone: cleanPhone,
       email: params.email?.trim() || undefined,
       password: params.password?.trim() || undefined,
-      propertyName: params.propertyName.trim(),
-      propertyAddress: params.propertyAddress.trim() || 'সিলেট, বাংলাদেশ',
+      propertyName: cleanPropName,
+      propertyAddress: cleanPropAddress,
       role: 'owner',
       createdAt: todayIso,
     };
