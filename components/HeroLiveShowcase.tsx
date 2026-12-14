@@ -22,24 +22,28 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
             {/* Top Stats Row */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <span className="text-xs text-slate-700 block font-bold">চলতি মাসের আদায়</span>
-                <span className="text-lg sm:text-2xl font-black text-slate-900 block mt-1 whitespace-nowrap">৳ ১,৮৫,৪০০</span>
-                <span className="text-xs text-emerald-800 font-bold mt-0.5 inline-block whitespace-nowrap">↑ ৮৯% আদায় সম্পন্ন</span>
+                <span className="text-xs text-slate-600 block font-semibold">চলতি মাসের আদায়</span>
+                <span className="font-display text-xl sm:text-[26px] font-semibold tracking-[-0.03em] leading-none text-slate-900 block mt-2 whitespace-nowrap">
+                  <span className="font-taka">৳</span> ১,৮৫,৪০০
+                </span>
+                <span className="text-xs text-emerald-800 font-medium mt-1.5 inline-block whitespace-nowrap">↑ ৮৯% আদায় সম্পন্ন</span>
               </div>
               <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <span className="text-xs text-slate-700 block font-bold">মোট বকেয়া</span>
-                <span className="text-lg sm:text-2xl font-black text-rose-700 block mt-1 whitespace-nowrap">৳ ২৩,৬৮০</span>
-                <span className="text-xs text-rose-700 font-bold mt-0.5 inline-block whitespace-nowrap">১টি ফ্ল্যাট বকেয়া</span>
+                <span className="text-xs text-slate-600 block font-semibold">মোট বকেয়া</span>
+                <span className="font-display text-xl sm:text-[26px] font-semibold tracking-[-0.03em] leading-none text-rose-700 block mt-2 whitespace-nowrap">
+                  <span className="font-taka">৳</span> ২৩,৬৮০
+                </span>
+                <span className="text-xs text-rose-700 font-medium mt-1.5 inline-block whitespace-nowrap">১টি ফ্ল্যাট বকেয়া</span>
               </div>
               <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <span className="text-xs text-slate-700 block font-bold">মোট ফ্ল্যাট ও ইউনিট</span>
-                <span className="text-lg sm:text-2xl font-black text-slate-900 block mt-1 whitespace-nowrap">১২টি</span>
-                <span className="text-xs text-slate-700 font-bold mt-0.5 inline-block whitespace-nowrap">১০০% ভাড়াটিয়া যুক্ত</span>
+                <span className="text-xs text-slate-600 block font-semibold">মোট ফ্ল্যাট ও ইউনিট</span>
+                <span className="font-display text-xl sm:text-[26px] font-semibold tracking-[-0.03em] leading-none text-slate-900 block mt-2 whitespace-nowrap">১২টি</span>
+                <span className="text-xs text-slate-600 font-medium mt-1.5 inline-block whitespace-nowrap">১০০% ভাড়াটিয়া যুক্ত</span>
               </div>
               <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <span className="text-xs text-slate-700 block font-bold">অটো-রিমাইন্ডার</span>
-                <span className="text-lg sm:text-2xl font-black text-slate-900 block mt-1 whitespace-nowrap">সক্রিয়</span>
-                <span className="text-xs text-emerald-800 font-bold mt-0.5 inline-block whitespace-nowrap">১–৫ তারিখ স্বয়ংক্রিয়</span>
+                <span className="text-xs text-slate-600 block font-semibold">অটো-রিমাইন্ডার</span>
+                <span className="font-display text-xl sm:text-[26px] font-semibold tracking-[-0.02em] leading-none text-slate-900 block mt-2 whitespace-nowrap">সক্রিয়</span>
+                <span className="text-xs text-emerald-800 font-medium mt-1.5 inline-block whitespace-nowrap">১–৫ তারিখ স্বয়ংক্রিয়</span>
               </div>
             </div>
 

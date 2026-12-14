@@ -1,17 +1,43 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Script from 'next/script';
-import { Hind_Siliguri } from 'next/font/google';
+import {
+  Hind_Siliguri,
+  Plus_Jakarta_Sans,
+  Fraunces,
+  Noto_Sans_Bengali,
+} from 'next/font/google';
 import { AuthProvider } from '@/context/AuthContext';
 import { AppProvider } from '@/context/AppContext';
 import { SiteContentProvider } from '@/context/SiteContentContext';
 import AppShell from '@/components/AppShell';
 
 const hindSiliguri = Hind_Siliguri({
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   subsets: ['bengali', 'latin'],
   display: 'swap',
   variable: '--font-hind-siliguri',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-plus-jakarta',
+});
+
+const fraunces = Fraunces({
+  weight: ['600', '700'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-fraunces',
+});
+
+const notoSansBengali = Noto_Sans_Bengali({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['bengali'],
+  display: 'swap',
+  variable: '--font-noto-bengali',
 });
 
 export const viewport: Viewport = {
@@ -44,9 +70,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bn" className={`${hindSiliguri.variable} scroll-smooth`}>
+    <html
+      lang="bn"
+      className={`${hindSiliguri.variable} ${plusJakartaSans.variable} ${fraunces.variable} ${notoSansBengali.variable} scroll-smooth`}
+    >
       <body
-        className={`${hindSiliguri.className} bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900`}
+        className="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900"
       >
         <AuthProvider>
           <AppProvider>

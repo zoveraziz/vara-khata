@@ -259,8 +259,8 @@ export default function HomePage() {
                 <span>{siteContent.hero.trustPill}</span>
               </div>
 
-              {/* Headline (Responsive & safe on translation, wraps cleanly without bleeding into visual) */}
-              <h1 className="text-3xl sm:text-4xl md:text-[2.1rem] lg:text-[2.4rem] xl:text-5xl font-extrabold tracking-tight leading-[1.22] text-slate-900 text-center md:text-left break-words max-w-xl lg:max-w-2xl">
+              {/* Headline (Refined Display Typography: True Bold, Crisp Tracking) */}
+              <h1 className="font-display text-3xl sm:text-4xl md:text-[2.2rem] lg:text-[2.55rem] xl:text-[3.1rem] font-bold tracking-[-0.028em] leading-[1.2] text-slate-900 text-center md:text-left break-words max-w-xl lg:max-w-2xl">
                 <span className="block">
                   {siteContent.hero.titleLine1}
                 </span>
@@ -269,8 +269,8 @@ export default function HomePage() {
                 </span>
               </h1>
 
-              {/* Subtitle (Calibrated to complete in exactly 2 balanced lines on desktop) */}
-              <p className="text-xs sm:text-sm md:text-[15px] text-slate-800 leading-relaxed max-w-2xl md:max-w-3xl font-semibold mx-auto md:mx-0 text-center md:text-left">
+              {/* Subtitle (Calm Editorial Lead Copy) */}
+              <p className="text-sm sm:text-[15px] md:text-base text-slate-600 leading-[1.65] max-w-2xl md:max-w-3xl font-normal mx-auto md:mx-0 text-center md:text-left">
                 {siteContent.hero.subtitle}
               </p>
 
@@ -278,7 +278,7 @@ export default function HomePage() {
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-2.5 sm:gap-3">
                 <Link
                   href="/register"
-                  className="w-full sm:w-auto px-4 sm:px-5 md:px-4 lg:px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm md:text-sm lg:text-base text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group whitespace-nowrap"
+                  className="w-full sm:w-auto px-4 sm:px-5 md:px-4 lg:px-6 py-3 rounded-2xl font-semibold text-xs sm:text-sm md:text-sm lg:text-[15px] text-white bg-emerald-800 hover:bg-emerald-900 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 group whitespace-nowrap"
                 >
                   <span>{siteContent.hero.primaryCta}</span>
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
@@ -286,7 +286,7 @@ export default function HomePage() {
 
                 <Link
                   href="/dashboard?demo=true"
-                  className="w-full sm:w-auto px-4 sm:px-5 md:px-4 lg:px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm md:text-sm lg:text-base text-emerald-950 bg-emerald-50/90 hover:bg-emerald-100/90 border-2 border-emerald-600/80 shadow-xs hover:border-emerald-700 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                  className="w-full sm:w-auto px-4 sm:px-5 md:px-4 lg:px-5 py-3 rounded-2xl font-semibold text-xs sm:text-sm md:text-sm lg:text-[15px] text-emerald-950 bg-emerald-50/90 hover:bg-emerald-100/90 border-2 border-emerald-600/80 shadow-xs hover:border-emerald-700 transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                 >
                   <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700" />
                   <span>{siteContent.hero.secondaryCta}</span>
@@ -402,10 +402,10 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-slate-800 text-xs font-bold border border-slate-200/90 shadow-2xs">
               {siteContent.comparison.badge}
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-[-0.025em] leading-[1.22]">
               {siteContent.comparison.title}
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base font-medium">
+            <p className="text-slate-600 text-sm sm:text-[15px] font-normal leading-[1.6]">
               এক নজরে দেখুন হাতে লেখা খাতার সীমাবদ্ধতা বনাম আধুনিক ডিজিটাল ব্যবস্থার পার্থক্য
             </p>
           </div>
@@ -415,14 +415,14 @@ export default function HomePage() {
             {/* Left Card: হাতে লেখা খাতার সীমাবদ্ধতা */}
             <div className="rounded-3xl bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
               <div className="px-6 py-4 bg-rose-50/90 border-b border-rose-200/80 flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center font-black text-sm shrink-0 shadow-2xs">
+                <span className="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-2xs">
                   ✕
                 </span>
                 <div>
-                  <h3 className="text-base sm:text-lg font-black text-rose-950 leading-snug">
+                  <h3 className="font-display text-base sm:text-lg font-bold tracking-[-0.015em] text-rose-950 leading-snug">
                     {siteContent.comparison.oldWay.badge}
                   </h3>
-                  <p className="text-xs font-bold text-rose-800/80">
+                  <p className="text-xs font-medium text-rose-800/80">
                     {siteContent.comparison.oldWay.title}
                   </p>
                 </div>
@@ -430,12 +430,12 @@ export default function HomePage() {
 
               <ul className="p-5 sm:p-6 space-y-3.5 flex-1">
                 {siteContent.comparison.oldWay.points.map((pt, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed">
-                    <span className="w-5 h-5 rounded-full bg-rose-100 text-rose-700 border border-rose-200 flex items-center justify-center font-black text-[11px] shrink-0 mt-0.5">
+                  <li key={idx} className="flex items-start gap-3 text-sm leading-[1.6]">
+                    <span className="w-5 h-5 rounded-full bg-rose-100 text-rose-700 border border-rose-200 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">
                       ✕
                     </span>
-                    <span className="text-slate-700 font-medium">
-                      <strong className="text-slate-950 font-extrabold">{pt.bold}</strong>
+                    <span className="text-slate-600 font-normal">
+                      <strong className="text-slate-900 font-semibold">{pt.bold}</strong>
                       {pt.text}
                     </span>
                   </li>
@@ -446,14 +446,14 @@ export default function HomePage() {
             {/* Right Card: ‘ভাড়া খাতা’ ব্যবহারের উপকারিতা */}
             <div className="rounded-3xl bg-white border border-emerald-300/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
               <div className="px-6 py-4 bg-emerald-800 text-white border-b border-emerald-700 flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center font-black text-sm shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center font-bold text-sm shrink-0">
                   ✓
                 </span>
                 <div>
-                  <h3 className="text-base sm:text-lg font-black text-white leading-snug">
+                  <h3 className="font-display text-base sm:text-lg font-bold tracking-[-0.015em] text-white leading-snug">
                     {siteContent.comparison.newWay.badge}
                   </h3>
-                  <p className="text-xs font-bold text-emerald-100">
+                  <p className="text-xs font-medium text-emerald-100">
                     {siteContent.comparison.newWay.title}
                   </p>
                 </div>
@@ -461,12 +461,12 @@ export default function HomePage() {
 
               <ul className="p-5 sm:p-6 space-y-3.5 flex-1">
                 {siteContent.comparison.newWay.points.map((pt, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed">
-                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center justify-center font-black text-[11px] shrink-0 mt-0.5">
+                  <li key={idx} className="flex items-start gap-3 text-sm leading-[1.6]">
+                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">
                       ✓
                     </span>
-                    <span className="text-slate-700 font-medium">
-                      <strong className="text-slate-950 font-extrabold">{pt.bold}</strong>
+                    <span className="text-slate-600 font-normal">
+                      <strong className="text-slate-900 font-semibold">{pt.bold}</strong>
                       {pt.text}
                     </span>
                   </li>
@@ -481,14 +481,14 @@ export default function HomePage() {
       <section id="features" className="scroll-mt-20 py-16 sm:py-20 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto mb-10 space-y-2">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-emerald-900 text-xs font-bold border border-slate-200/90 shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-emerald-900 text-xs font-semibold border border-slate-200/90 shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
               <span>এক নজরে ভাড়া খাতা</span>
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-900 tracking-tight leading-snug">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-bold text-slate-900 tracking-[-0.025em] leading-[1.22]">
               এক প্ল্যাটফর্মেই পূর্ণাঙ্গ ভাড়া ব্যবস্থাপনা ও স্বস্তি
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base font-medium">
+            <p className="text-slate-600 text-sm sm:text-[15px] font-normal leading-[1.6]">
               কাগজের খাতার ঝামেলা ছাড়াই ভাড়া আদায় ও বাড়ির হিসাব রাখুন হাতের মুঠোয়
             </p>
           </div>
@@ -500,11 +500,11 @@ export default function HomePage() {
                 <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                   <Calculator className="w-4.5 h-4.5" />
                 </span>
-                <h3 className="text-base sm:text-[17px] font-black text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-display text-base sm:text-[17px] font-semibold text-slate-900 tracking-[-0.015em] leading-snug">
                   স্বয়ংক্রিয় ভাড়া ও সাব-মিটার বিল
                 </h3>
               </div>
-              <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <p className="text-[14px] text-slate-600 leading-[1.6] font-normal">
                 চলতি রিডিং দিলেই বিদ্যুৎ বিলসহ মোট ভাড়া অটো তৈরি।
               </p>
             </div>
@@ -515,11 +515,11 @@ export default function HomePage() {
                 <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                   <Bell className="w-4.5 h-4.5" />
                 </span>
-                <h3 className="text-base sm:text-[17px] font-black text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-display text-base sm:text-[17px] font-semibold text-slate-900 tracking-[-0.015em] leading-snug">
                   অটো তাগাদা ও ডিজিটাল রসিদ
                 </h3>
               </div>
-              <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <p className="text-[14px] text-slate-600 leading-[1.6] font-normal">
                 মাসের শুরুতে হোয়াটসঅ্যাপে সম্মানজনক বিল ও মানি রিসিট।
               </p>
             </div>
@@ -530,11 +530,11 @@ export default function HomePage() {
                 <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                   <ShieldCheck className="w-4.5 h-4.5" />
                 </span>
-                <h3 className="text-base sm:text-[17px] font-black text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-display text-base sm:text-[17px] font-semibold text-slate-900 tracking-[-0.015em] leading-snug">
                   ১ ক্লিকে পুলিশ ভাড়াটিয়া ফরম
                 </h3>
               </div>
-              <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <p className="text-[14px] text-slate-600 leading-[1.6] font-normal">
                 ডিএমপি ও বাংলাদেশ পুলিশের অফিশিয়াল ফরম প্রিন্ট ও PDF।
               </p>
             </div>
@@ -545,11 +545,11 @@ export default function HomePage() {
                 <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                   <BarChart3 className="w-4.5 h-4.5" />
                 </span>
-                <h3 className="text-base sm:text-[17px] font-black text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-display text-base sm:text-[17px] font-semibold text-slate-900 tracking-[-0.015em] leading-snug">
                   ভবনের খরচ ও নিট লাভের হিসাব
                 </h3>
               </div>
-              <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <p className="text-[14px] text-slate-600 leading-[1.6] font-normal">
                 দারোয়ান, লিফট ও মেরামতসহ যাবতীয় খরচ বাদে মাসিক নিট লাভের অডিট রিপোর্ট।
               </p>
             </div>
@@ -560,11 +560,11 @@ export default function HomePage() {
                 <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                   <Megaphone className="w-4.5 h-4.5" />
                 </span>
-                <h3 className="text-base sm:text-[17px] font-black text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-display text-base sm:text-[17px] font-semibold text-slate-900 tracking-[-0.015em] leading-snug">
                   ডিজিটাল নোটিশ ও পার্কিং ম্যানেজার
                 </h3>
               </div>
-              <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <p className="text-[14px] text-slate-600 leading-[1.6] font-normal">
                 হোয়াটসঅ্যাপে জরুরি নোটিশ ও গ্যারেজ পার্কিং ভাড়ার হিসাব।
               </p>
             </div>
@@ -575,11 +575,11 @@ export default function HomePage() {
                 <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                   <Globe className="w-4.5 h-4.5" />
                 </span>
-                <h3 className="text-base sm:text-[17px] font-black text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-display text-base sm:text-[17px] font-semibold text-slate-900 tracking-[-0.015em] leading-snug">
                   বিদেশ থেকেও নিয়ন্ত্রণ ও ক্লাউড সুরক্ষা
                 </h3>
               </div>
-              <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <p className="text-[14px] text-slate-600 leading-[1.6] font-normal">
                 প্রবাসে বসেই সব হিসাব দেখুন; মোবাইল হারালেও তথ্য আজীবন নিরাপদ।
               </p>
             </div>
@@ -590,11 +590,11 @@ export default function HomePage() {
                 <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                   <Clock className="w-4.5 h-4.5" />
                 </span>
-                <h3 className="text-base sm:text-[17px] font-black text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-display text-base sm:text-[17px] font-semibold text-slate-900 tracking-[-0.015em] leading-snug">
                   ভাড়াটিয়ার পুরো হিস্টোরি এক ক্লিকে
                 </h3>
               </div>
-              <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <p className="text-[14px] text-slate-600 leading-[1.6] font-normal">
                 কে নিয়মিত আর কার বকেয়া জমেছে, মুহূর্তেই বোঝা যায় ও তর্ক এড়ানো যায়।
               </p>
             </div>
@@ -605,11 +605,11 @@ export default function HomePage() {
                 <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 shadow-2xs flex items-center justify-center shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                   <Building2 className="w-4.5 h-4.5" />
                 </span>
-                <h3 className="text-base sm:text-[17px] font-black text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-display text-base sm:text-[17px] font-semibold text-slate-900 tracking-[-0.015em] leading-snug">
                   একাধিক ভবন ও মার্কেট পরিচালনা
                 </h3>
               </div>
-              <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+              <p className="text-[14px] text-slate-600 leading-[1.6] font-normal">
                 একই অ্যাকাউন্ট থেকে একাধিক বাড়ি, ফ্ল্যাট ও দোকানের আলাদা হিসাব রাখুন।
               </p>
             </div>
@@ -617,16 +617,16 @@ export default function HomePage() {
 
           {/* Sleek Mid-Page Emerald Conversion Strip */}
           <div className="mt-7 sm:mt-8 rounded-3xl py-7 sm:py-8 px-6 sm:px-10 bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-700 text-center text-white shadow-[0_8px_24px_rgba(5,150,105,0.22)] border border-emerald-500/40 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 space-y-2.5">
-            <h3 className="text-lg sm:text-2xl font-black tracking-tight leading-snug">
+            <h3 className="font-display text-lg sm:text-2xl font-bold tracking-[-0.02em] leading-snug">
               কাগজের খাতা ছেড়ে আজই ডিজিটাল ভাড়া খাতায় আসুন
             </h3>
-            <p className="text-xs sm:text-sm text-emerald-50/95 font-medium">
+            <p className="text-xs sm:text-sm text-emerald-50/95 font-normal">
               কোনো ক্রেডিট কার্ড ছাড়াই বিনামূল্যে রেজিস্ট্রেশন করুন
             </p>
             <div className="pt-2">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-white/15 hover:bg-white text-white hover:text-emerald-950 border border-white/30 font-extrabold text-xs sm:text-sm shadow-sm transition-all group"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-white/15 hover:bg-white text-white hover:text-emerald-950 border border-white/30 font-semibold text-xs sm:text-sm shadow-sm transition-all group"
               >
                 <span>এখনই শুরু করুন</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -641,14 +641,14 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200/80">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200/80">
               <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
               <span>{siteContent.howItWorks.badge}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-[-0.025em] leading-[1.22]">
               {siteContent.howItWorks.title}
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base font-medium">
+            <p className="text-slate-600 text-sm sm:text-[15px] font-normal leading-[1.6]">
               {siteContent.howItWorks.subtitle}
             </p>
           </div>
@@ -662,20 +662,20 @@ export default function HomePage() {
                 <div>
                   {/* Step Number on the Left of Title in the same line */}
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="w-10 h-10 rounded-xl bg-white text-emerald-800 border border-blue-200/80 shadow-2xs flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
+                    <span className="w-10 h-10 rounded-xl bg-white text-emerald-800 border border-blue-200/80 shadow-2xs flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-emerald-800 group-hover:text-white group-hover:border-emerald-800 transition-all">
                       {step.stepNumber}
                     </span>
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 tracking-tight whitespace-nowrap">
+                    <h3 className="font-display text-base sm:text-lg font-semibold text-slate-900 tracking-[-0.015em] whitespace-nowrap">
                       {step.title}
                     </h3>
                   </div>
 
-                  <p className="text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium">
+                  <p className="text-[14px] text-slate-600 leading-[1.6] font-normal">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-blue-200/60 group-hover:border-slate-100 flex items-center gap-2 text-xs font-bold text-emerald-800 transition-colors">
+                <div className="pt-3 border-t border-blue-200/60 group-hover:border-slate-100 flex items-center gap-2 text-xs font-semibold text-emerald-800 transition-colors">
                   <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                   <span>{step.featureBadge}</span>
                 </div>
@@ -697,10 +697,10 @@ export default function HomePage() {
                   <Globe className="w-3.5 h-3.5" />
                   <span>{siteContent.nrb.badge}</span>
                 </div>
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-black text-white tracking-tight">
+                <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-bold text-white tracking-[-0.02em]">
                   {siteContent.nrb.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-emerald-100 font-medium leading-relaxed">
+                <p className="text-xs sm:text-sm text-emerald-100 font-normal leading-[1.6]">
                   {siteContent.nrb.subtitle}
                 </p>
               </div>
@@ -708,7 +708,7 @@ export default function HomePage() {
               <div className="shrink-0 w-full sm:w-auto relative z-10 text-center">
                 <Link
                   href="/register"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-white hover:bg-emerald-50 text-emerald-950 font-black text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-white hover:bg-emerald-50 text-emerald-950 font-semibold text-xs sm:text-sm rounded-xl shadow-md transition active:scale-95"
                 >
                   <span>{siteContent.nrb.ctaText}</span>
                   <ArrowRight className="w-4 h-4 text-emerald-800" />
@@ -735,10 +735,10 @@ export default function HomePage() {
                 <div className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-emerald-800 text-white shadow-sm mx-auto mb-1">
                   <Building2 className="w-5 h-5 text-emerald-100" />
                 </div>
-                <h3 className="text-base sm:text-lg lg:text-xl font-black text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-display text-base sm:text-lg lg:text-xl font-bold text-slate-900 tracking-[-0.02em] leading-snug">
                   {siteContent.pricing.valueBanner.headline}
                 </h3>
-                <p className="text-xs sm:text-sm font-medium text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm font-normal text-slate-600 max-w-2xl mx-auto leading-[1.6]">
                   {siteContent.pricing.valueBanner.subline}
                 </p>
               </div>
@@ -756,7 +756,7 @@ export default function HomePage() {
                 }`}
               >
                 <div
-                  className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-white font-black text-xs uppercase tracking-wider shadow-sm ${
+                  className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-white font-semibold text-xs tracking-wide shadow-sm ${
                     plan.isPopular ? 'bg-emerald-800' : 'bg-slate-800'
                   }`}
                 >
@@ -765,30 +765,32 @@ export default function HomePage() {
 
                 <div className="space-y-4">
                   <div
-                    className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${
+                    className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
                       plan.isPopular
                         ? 'bg-white text-emerald-800 border border-blue-200/80'
-                        : 'bg-white text-slate-800 border border-slate-200/90'
+                        : 'bg-white text-slate-700 border border-slate-200/90'
                     }`}
                   >
                     {plan.audience}
                   </div>
-                  <h4 className="text-2xl font-black text-slate-900">{plan.name}</h4>
-                  <div className="flex items-baseline gap-1">
+                  <h4 className="font-display text-2xl font-semibold tracking-[-0.02em] leading-[1.15] text-slate-900">
+                    {plan.name}
+                  </h4>
+                  <div className="flex items-baseline gap-1.5 pt-0.5">
                     <span
-                      className={`text-4xl font-black ${
+                      className={`font-display text-[40px] sm:text-[42px] font-semibold tracking-[-0.03em] leading-none ${
                         plan.isPopular ? 'text-emerald-800' : 'text-slate-900'
                       }`}
                     >
                       {plan.price}
                     </span>
-                    <span className="text-xs text-slate-600 font-bold">{plan.period}</span>
+                    <span className="text-[13px] text-slate-500 font-medium">{plan.period}</span>
                   </div>
-                  <p className="text-xs text-slate-700 leading-relaxed min-h-[36px] font-medium">
+                  <p className="text-[13.5px] text-slate-600 leading-[1.6] min-h-[40px] font-normal">
                     {plan.description}
                   </p>
 
-                  <ul className="space-y-2.5 text-xs text-slate-800 font-medium pt-3 border-t border-slate-200/80">
+                  <ul className="space-y-2.5 text-[13.5px] text-slate-700 font-normal leading-[1.55] pt-3 border-t border-slate-200/80">
                     {plan.features.map((feat, fIdx) => (
                       <li key={fIdx} className="flex items-center gap-2">
                         <Check className="w-4 h-4 text-emerald-700 shrink-0" />
@@ -800,10 +802,10 @@ export default function HomePage() {
 
                 <Link
                   href="/register"
-                  className={`w-full py-3.5 rounded-xl font-bold text-center text-sm block transition-all ${
+                  className={`w-full py-3.5 rounded-xl font-semibold text-center text-sm block transition-all ${
                     plan.isPopular
-                      ? 'bg-emerald-800 hover:bg-emerald-900 text-white shadow-sm hover:shadow-md font-black'
-                      : 'bg-slate-800 hover:bg-slate-900 text-white shadow-sm hover:shadow-md font-bold'
+                      ? 'bg-emerald-800 hover:bg-emerald-900 text-white shadow-sm hover:shadow-md'
+                      : 'bg-slate-800 hover:bg-slate-900 text-white shadow-sm hover:shadow-md'
                   }`}
                 >
                   {plan.ctaText}
@@ -822,7 +824,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-slate-800 text-xs font-bold border border-slate-200/90 shadow-2xs">
               প্রশ্নোত্তর
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-[-0.025em] leading-[1.22]">
               সাধারণ জিজ্ঞাসা
             </h2>
           </div>
@@ -837,7 +839,7 @@ export default function HomePage() {
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 hover:text-emerald-800 transition-colors cursor-pointer"
+                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-900 hover:text-emerald-800 transition-colors cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
@@ -847,7 +849,7 @@ export default function HomePage() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-4 sm:px-5 pb-5 pt-1 text-[13.5px] sm:text-sm text-slate-700 leading-relaxed font-medium border-t border-slate-100">
+                    <div className="px-4 sm:px-5 pb-5 pt-1 text-[14px] text-slate-600 leading-[1.65] font-normal border-t border-slate-100">
                       {faq.a}
                     </div>
                   )}
@@ -866,15 +868,15 @@ export default function HomePage() {
             <div className="max-w-4xl mx-auto relative z-10">
               {siteContent.finalCta.title ? (
                 <>
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug tracking-tight drop-shadow-2xs mb-2">
+                  <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-[1.22] tracking-[-0.025em] drop-shadow-2xs mb-2">
                     {siteContent.finalCta.title}
                   </h2>
-                  <p className="text-emerald-100 text-sm sm:text-base leading-relaxed font-medium">
+                  <p className="text-emerald-100 text-sm sm:text-base leading-[1.6] font-normal">
                     {siteContent.finalCta.subtitle}
                   </p>
                 </>
               ) : (
-                <p className="text-white text-base sm:text-lg lg:text-xl font-bold leading-relaxed">
+                <p className="font-display text-white text-base sm:text-lg lg:text-xl font-semibold leading-relaxed">
                   {siteContent.finalCta.subtitle}
                 </p>
               )}
@@ -883,14 +885,14 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1 relative z-10">
               <Link
                 href="/register"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-black text-sm sm:text-base bg-white text-emerald-950 hover:bg-emerald-50 shadow-lg transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl font-semibold text-sm sm:text-[15px] bg-white text-emerald-950 hover:bg-emerald-50 shadow-lg transition-all flex items-center justify-center gap-2"
               >
                 <span>{siteContent.finalCta.primaryButton}</span>
                 <ArrowRight className="w-4 h-4 text-emerald-800" />
               </Link>
               <Link
                 href="/dashboard?demo=true"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-emerald-900/60 hover:bg-emerald-900 text-white border border-emerald-400/40 transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-semibold text-sm sm:text-[15px] bg-emerald-900/60 hover:bg-emerald-900 text-white border border-emerald-400/40 transition-all flex items-center justify-center gap-2"
               >
                 <Sparkles className="w-4 h-4 text-emerald-300" />
                 <span>{siteContent.finalCta.secondaryButton}</span>
