@@ -49,6 +49,7 @@ export default function DashboardPage() {
   const [selectedBillForElectricity, setSelectedBillForElectricity] = useState<Bill | null>(null);
   const [selectedBillForEdit, setSelectedBillForEdit] = useState<Bill | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'due' | 'paid'>('all');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showQuickPropModal, setShowQuickPropModal] = useState(false);
   const [quickPropName, setQuickPropName] = useState('');
@@ -96,8 +97,13 @@ export default function DashboardPage() {
   const occupiedCount = propertyFlats.filter((f) => f.status === 'occupied').length;
   const vacantCount = propertyFlats.filter((f) => f.status === 'vacant').length;
   const unpaidBillsCount = propertyBills.filter((b) => b.dueAmount > 0).length;
+  const paidBillsCount = propertyBills.filter((b) => b.dueAmount === 0).length;
+  const propertyFlatIds = new Set(propertyFlats.map((f) => f.id));
+  const propertyPayments = payments.filter((p) => propertyFlatIds.has(p.flatId));
 
   const filteredBills = propertyBills.filter((b) => {
+    if (statusFilter === 'due' && b.dueAmount <= 0) return false;
+    if (statusFilter === 'paid' && b.dueAmount > 0) return false;
     const flat = flats.find((f) => f.id === b.flatId);
     const tenant = tenants.find((t) => t.id === b.tenantId);
     const query = searchQuery.toLowerCase();
@@ -323,26 +329,65 @@ export default function DashboardPage() {
       {/* Main Bills & Collection Section (Standalone Clean Mobile Cards + Desktop Full Table) */}
       <div className="md:bg-white md:rounded-2xl md:border md:border-slate-200/90 md:shadow-xs md:overflow-hidden">
         {/* Filter & Search Header */}
-        <div className="bg-white rounded-2xl border border-slate-300 shadow-xs p-4 mb-3.5 md:mb-0 md:rounded-none md:border-0 md:border-b md:border-slate-200 md:shadow-none sm:p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-          <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-              <Receipt className="w-5 h-5 text-emerald-700 shrink-0" />
-              চলতি মাসের ভাড়ার তালিকা
-            </h2>
-            <p className="hidden sm:block text-[13px] text-slate-600 font-normal mt-0.5">
-              টাকা পাওয়া মাত্রই ‘পেমেন্ট গ্রহণ’ বাটনে ক্লিক করে সাথে সাথে কনফার্ম করুন।
-            </p>
+        <div className="bg-white rounded-2xl border border-slate-300 shadow-xs p-4 mb-3.5 md:mb-0 md:rounded-none md:border-0 md:border-b md:border-slate-200 md:shadow-none sm:p-5 space-y-3">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div>
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                <Receipt className="w-5 h-5 text-emerald-700 shrink-0" />
+                চলতি মাসের ভাড়ার তালিকা
+              </h2>
+              <p className="hidden sm:block text-[13px] text-slate-600 font-normal mt-0.5">
+                টাকা পাওয়া মাত্রই ‘পেমেন্ট গ্রহণ’ বাটনে ক্লিক করে সাথে সাথে কনফার্ম করুন।
+              </p>
+            </div>
+
+            <div className="w-full sm:w-auto relative">
+              <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+              <input
+                type="text"
+                placeholder="ফ্ল্যাট বা ভাড়াটিয়া খুঁজুন..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full sm:w-64 pl-10 pr-3.5 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-semibold"
+              />
+            </div>
           </div>
 
-          <div className="w-full sm:w-auto relative">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
-            <input
-              type="text"
-              placeholder="ফ্ল্যাট বা ভাড়াটিয়া খুঁজুন..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-64 pl-10 pr-3.5 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-semibold"
-            />
+          {/* 1-Click Status Filter Tabs (All | Due | Paid) */}
+          <div className="grid grid-cols-3 sm:flex sm:items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setStatusFilter('all')}
+              className={`px-3 py-2 min-h-[40px] rounded-xl text-[13px] font-bold border transition cursor-pointer whitespace-nowrap ${
+                statusFilter === 'all'
+                  ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
+                  : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'
+              }`}
+            >
+              সব ({toBn(propertyBills.length)})
+            </button>
+            <button
+              type="button"
+              onClick={() => setStatusFilter('due')}
+              className={`px-3 py-2 min-h-[40px] rounded-xl text-[13px] font-bold border transition cursor-pointer whitespace-nowrap ${
+                statusFilter === 'due'
+                  ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
+                  : 'bg-rose-50/70 text-rose-800 border-rose-200 hover:bg-rose-100'
+              }`}
+            >
+              বকেয়া ({toBn(unpaidBillsCount)})
+            </button>
+            <button
+              type="button"
+              onClick={() => setStatusFilter('paid')}
+              className={`px-3 py-2 min-h-[40px] rounded-xl text-[13px] font-bold border transition cursor-pointer whitespace-nowrap ${
+                statusFilter === 'paid'
+                  ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
+                  : 'bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+              }`}
+            >
+              পরিশোধিত ({toBn(paidBillsCount)})
+            </button>
           </div>
         </div>
 
@@ -621,32 +666,101 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Recent Payments Section */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+      {/* Recent Payments Section (Clean Standalone Cards on Mobile + Classic List on Desktop) */}
+      <div className="md:bg-white md:rounded-2xl md:border md:border-slate-200 md:p-5 md:shadow-sm">
+        <div className="bg-white rounded-2xl border border-slate-300 shadow-xs p-4 mb-3.5 md:mb-0 md:rounded-none md:border-0 md:border-b md:border-slate-100 md:shadow-none md:p-0 md:pb-4 flex items-center justify-between gap-2">
           <div>
-            <h3 className="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-emerald-600" />
+            <h3 className="font-bold text-slate-950 text-base sm:text-lg flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" />
               সম্প্রতি গৃহীত পেমেন্ট হিস্ট্রি
             </h3>
-            <p className="text-[13px] text-slate-700 font-medium">নগদ, বিকাশ ও ব্যাংকের মাধ্যমে গৃহীত ভাড়ার তালিকা</p>
+            <p className="hidden sm:block text-[13px] text-slate-700 font-medium mt-0.5">
+              নগদ, বিকাশ ও ব্যাংকের মাধ্যমে গৃহীত ভাড়ার তালিকা
+            </p>
           </div>
           <Link
             href="/payments"
-            className="text-[13px] font-bold text-emerald-800 hover:underline flex items-center gap-1"
+            className="text-[13px] font-bold text-emerald-800 hover:underline flex items-center gap-1 shrink-0 whitespace-nowrap"
           >
             <span>সব দেখুন</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="divide-y divide-slate-100 mt-2">
-          {payments.length === 0 ? (
+        {/* MOBILE VIEW (< md): Clean Full-Text Standalone Payment Cards (Zero Truncated Lines!) */}
+        <div className="md:hidden space-y-3">
+          {propertyPayments.length === 0 ? (
+            <div className="bg-white rounded-2xl border border-slate-300 py-8 px-4 text-center text-sm text-slate-700 font-semibold shadow-xs">
+              এখনো কোনো পেমেন্ট রেকর্ড নেই। ভাড়া আদায় হলে এখানে সাম্প্রতিক রসিদগুলো দেখাবে।
+            </div>
+          ) : (
+            propertyPayments.slice(0, 5).map((pay) => {
+              const tenant = tenants.find((t) => t.id === pay.tenantId);
+              const flat = flats.find((f) => f.id === pay.flatId);
+              const methodDetails = (() => {
+                switch (pay.method?.toLowerCase()) {
+                  case 'cash':
+                    return { label: 'ক্যাশ', style: 'bg-emerald-50 text-emerald-900 border-emerald-200' };
+                  case 'bkash':
+                    return { label: 'বিকাশ', style: 'bg-pink-50 text-pink-800 border-pink-200' };
+                  case 'nagad':
+                    return { label: 'নগদ', style: 'bg-orange-50 text-orange-800 border-orange-200' };
+                  case 'bank':
+                    return { label: 'ব্যাংক', style: 'bg-blue-50 text-blue-800 border-blue-200' };
+                  default:
+                    return { label: pay.method, style: 'bg-slate-50 text-slate-800 border-slate-200' };
+                }
+              })();
+
+              return (
+                <div
+                  key={pay.id}
+                  className="bg-white rounded-2xl border border-slate-300 shadow-[0_3px_10px_rgba(15,23,42,0.06)] p-4 space-y-2.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="font-bold text-[15.5px] text-slate-950 leading-snug">
+                        {flat?.name} • {tenant?.name}
+                      </div>
+                      <span className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-md border mt-1 ${methodDetails.style}`}>
+                        {methodDetails.label}
+                      </span>
+                    </div>
+                    <span className="font-display font-bold text-[17px] text-emerald-700 whitespace-nowrap shrink-0">
+                      + ৳ {toBn(pay.amount)}
+                    </span>
+                  </div>
+
+                  <div className="bg-slate-50/90 border border-slate-200 rounded-xl divide-y divide-slate-200/70 text-[13px]">
+                    <div className="flex items-center justify-between px-3 py-1.5 gap-2">
+                      <span className="font-semibold text-slate-700">রসিদ নং</span>
+                      <span className="font-bold text-slate-950">{toBnRaw(pay.receiptNo)}</span>
+                    </div>
+                    <div className="flex items-center justify-between px-3 py-1.5 gap-2">
+                      <span className="font-semibold text-slate-700">তারিখ ও গ্রহণকারী</span>
+                      <span className="font-bold text-slate-950">{toBnRaw(pay.date)} • {pay.collectedBy}</span>
+                    </div>
+                    {pay.remarks && (
+                      <div className="px-3 py-1.5 text-[12.5px] text-slate-800 font-medium leading-relaxed">
+                        <span className="font-bold text-slate-900">নোট: </span>
+                        {pay.remarks}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* DESKTOP VIEW (>= md): Classic Clean Horizontal List */}
+        <div className="hidden md:block divide-y divide-slate-100 mt-2">
+          {propertyPayments.length === 0 ? (
             <div className="py-8 text-center text-sm text-slate-600 font-semibold">
               এখনো কোনো পেমেন্ট রেকর্ড নেই। ভাড়া আদায় হলে এখানে সাম্প্রতিক রসিদগুলো দেখাবে।
             </div>
           ) : (
-            payments.slice(0, 5).map((pay) => {
+            propertyPayments.slice(0, 5).map((pay) => {
             const tenant = tenants.find((t) => t.id === pay.tenantId);
             const flat = flats.find((f) => f.id === pay.flatId);
             const methodDetails = (() => {
