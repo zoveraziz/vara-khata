@@ -160,24 +160,24 @@ export default function NoticesAndParkingPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm print:hidden">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs print:hidden">
         <div>
-          <h1 className="text-xl font-black text-slate-900 flex items-center gap-2">
-            <Megaphone className="w-6 h-6 text-emerald-700" />
-            ভবন নোটিশ বোর্ড ও গ্যারেজ পার্কিং
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <Megaphone className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-700 shrink-0" />
+            নোটিশ বোর্ড ও পার্কিং
           </h1>
-          <p className="text-xs text-slate-600 font-medium mt-1">
+          <p className="hidden sm:block text-xs text-slate-600 font-medium mt-1">
             {activeProperty
               ? `${activeProperty.name} — ভাড়াটিয়াদের জন্য ডিজিটাল নোটিশ, গেট প্রিন্ট এবং গাড়ি/বাইক পার্কিংয়ের হিসাব।`
               : 'ভবনের জরুরি নোটিশ প্রচার এবং গাড়ি ও মোটরসাইকেল পার্কিং স্লট পরিচালনা করুন।'}
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="w-full sm:w-auto flex items-center gap-2">
           {activeTab === 'notices' ? (
             <button
               onClick={() => setShowNoticeModal(true)}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>নতুন নোটিশ লিখুন</span>
@@ -185,7 +185,7 @@ export default function NoticesAndParkingPage() {
           ) : (
             <button
               onClick={() => setShowParkingModal(true)}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>নতুন পার্কিং স্লট যোগ</span>
@@ -260,33 +260,33 @@ export default function NoticesAndParkingPage() {
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                      <div className="flex items-center gap-1.5 flex-1 min-w-0">
                         <a
                           href={`https://wa.me/?text=${encodeURIComponent(buildNoticeShareText(notice))}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[13px] font-bold transition"
+                          className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 min-h-[40px] rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition whitespace-nowrap"
                         >
-                          <MessageCircle className="w-4 h-4 text-emerald-700" />
-                          <span>হোয়াটসঅ্যাপ শেয়ার</span>
+                          <MessageCircle className="w-4 h-4 text-emerald-700 shrink-0" />
+                          <span>হোয়াটসঅ্যাপ</span>
                         </a>
 
                         <button
                           onClick={() => handleCopyNotice(notice)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 min-h-[40px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition whitespace-nowrap cursor-pointer"
                         >
                           {copiedId === notice.id ? (
                             <Check className="w-3.5 h-3.5 text-emerald-600" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
-                          <span>{copiedId === notice.id ? 'কপি হয়েছে!' : 'কপি'}</span>
+                          <span>{copiedId === notice.id ? 'কপিড' : 'কপি'}</span>
                         </button>
 
                         <button
                           onClick={() => setPrintNotice(notice)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 min-h-[40px] rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-bold transition whitespace-nowrap cursor-pointer"
                         >
                           <Printer className="w-3.5 h-3.5" />
                           <span>প্রিন্ট</span>
@@ -301,7 +301,7 @@ export default function NoticesAndParkingPage() {
                           }
                           if (confirm('এই নোটিশটি মুছে ফেলবেন?')) deleteNotice(notice.id);
                         }}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                        className="p-2 min-h-[40px] min-w-[40px] rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition flex items-center justify-center shrink-0 cursor-pointer"
                         title="মুছে ফেলুন"
                       >
                         <Trash2 className="w-4 h-4" />

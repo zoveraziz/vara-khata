@@ -47,26 +47,26 @@ export default function TenantsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
         <div>
-          <h1 className="text-xl font-black text-slate-900 flex items-center gap-2">
-            <Users className="w-6 h-6 text-emerald-700" />
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-700 shrink-0" />
             ভাড়াটিয়া তালিকা ও প্রোফাইল
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="hidden sm:block text-xs text-slate-500 mt-1">
             {activeProperty?.name} — ভাড়াটিয়াদের পূর্ণাঙ্গ বায়োডাটা, এনআইডি, পেমেন্ট স্টেটমেন্ট ও পুলিশ ফরম।
           </p>
         </div>
 
-        <div className="flex items-center gap-3 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
           <div className="relative flex-1 sm:w-56">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
             <input
               type="text"
-              placeholder="নাম, ফোন বা NID..."
+              placeholder="নাম, ফোন বা NID খুঁজুন..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3.5 py-2 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+              className="w-full pl-10 pr-3.5 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm sm:text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
             />
           </div>
 
@@ -79,7 +79,7 @@ export default function TenantsPage() {
               }
               window.location.href = '/tenants/new';
             }}
-            className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-md transition whitespace-nowrap"
+            className="w-full sm:w-auto flex items-center justify-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm shadow-sm transition whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>নতুন ভাড়াটিয়া এন্ট্রি</span>

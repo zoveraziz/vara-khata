@@ -103,7 +103,7 @@ export default function FlatsPage() {
             <Building2 className="w-6 h-6 text-emerald-700" />
             ফ্ল্যাট ও রুম ব্যবস্থাপনা
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="hidden sm:block text-xs text-slate-500 mt-1">
             {activeProperty ? `${activeProperty.name} — প্রতিটি ইউনিটের ভাড়া, সাব-মিটার এবং ইউটিলিটি নির্ধারণ করুন।` : 'প্রথমে উপরের "+ নতুন বাড়ি যুক্ত করুন" বাটন থেকে আপনার বাড়ি যুক্ত করুন, এরপর ফ্ল্যাট যোগ করুন।'}
           </p>
         </div>
@@ -121,7 +121,7 @@ export default function FlatsPage() {
             }
             setShowAddModal(true);
           }}
-          className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm shadow-sm transition cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>নতুন ফ্ল্যাট যোগ করুন</span>
@@ -129,10 +129,10 @@ export default function FlatsPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex gap-2 border-b border-slate-200 pb-2">
+      <div className="flex gap-2 overflow-x-auto border-b border-slate-200 pb-2">
         <button
           onClick={() => setFilterStatus('all')}
-          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition border shadow-2xs ${
+          className={`px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition border shadow-2xs whitespace-nowrap shrink-0 cursor-pointer ${
             filterStatus === 'all'
               ? 'bg-emerald-800 text-white border-emerald-900 shadow-xs'
               : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50'
@@ -142,7 +142,7 @@ export default function FlatsPage() {
         </button>
         <button
           onClick={() => setFilterStatus('occupied')}
-          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition border shadow-2xs ${
+          className={`px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition border shadow-2xs whitespace-nowrap shrink-0 cursor-pointer ${
             filterStatus === 'occupied'
               ? 'bg-emerald-800 text-white border-emerald-900 shadow-xs'
               : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50'
@@ -152,7 +152,7 @@ export default function FlatsPage() {
         </button>
         <button
           onClick={() => setFilterStatus('vacant')}
-          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition border shadow-2xs ${
+          className={`px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition border shadow-2xs whitespace-nowrap shrink-0 cursor-pointer ${
             filterStatus === 'vacant'
               ? 'bg-emerald-800 text-white border-emerald-900 shadow-xs'
               : 'bg-white text-slate-950 border-slate-300 hover:bg-slate-50'

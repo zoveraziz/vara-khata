@@ -26,6 +26,7 @@ import {
   Filter,
 } from 'lucide-react';
 import Link from 'next/link';
+import { toBn, toBnRaw } from '@/lib/bengali';
 
 export default function RemindersPage() {
   const { currentUser } = useAuth();
@@ -173,38 +174,40 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
         </div>
       )}
 
-      {/* Top Banner Header */}
-      <div className="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+      {/* Top Banner Header (Compact on Mobile, Rich on Desktop) */}
+      <div className="bg-gradient-to-r from-emerald-800 via-teal-900 to-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-8 text-white shadow-lg relative overflow-hidden">
         <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 transform skew-x-12 pointer-events-none"></div>
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-bold mb-3 border border-emerald-400/30">
+            <div className="hidden sm:inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full text-xs font-bold mb-3 border border-emerald-400/30">
               <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
               <span>স্বয়ংক্রিয় ভাড়া নোটিফিকেশন ইঞ্জিন</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-3">
+            <h1 className="text-lg sm:text-3xl font-bold tracking-tight text-white flex flex-wrap items-center gap-2 sm:gap-3">
               <span>অটো ভাড়া রিমাইন্ডার</span>
-              <span className={`text-xs px-3 py-1 rounded-full font-bold border ${
+              <span className={`text-[11px] sm:text-xs px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full font-bold border ${
                 reminderSettings.enabled 
                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' 
                   : 'bg-rose-500/20 text-rose-300 border-rose-400/40'
               }`}>
-                {reminderSettings.enabled ? '● সক্রিয় (Active)' : '○ নিষ্ক্রিয় (Disabled)'}
+                {reminderSettings.enabled ? '● সক্রিয়' : '○ নিষ্ক্রিয়'}
               </span>
             </h1>
-            <p className="text-emerald-100/90 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
+            <p className="hidden sm:block text-emerald-100/90 text-sm mt-1.5 max-w-2xl leading-relaxed">
               প্রতি মাসের ১ থেকে ৫ তারিখ শুধুমাত্র বকেয়া থাকা ভাড়াটিয়াদের মোবাইল এসএমএস ও হোয়াটসঅ্যাপে স্বয়ংক্রিয় তাগাদা বার্তা পাঠানো হয়। ভাড়া পরিশোধ হলে স্বয়ংক্রিয়ভাবে মেসেজ বন্ধ হয়ে যায়।
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15">
+          <div className="flex items-center justify-between gap-3 bg-white/10 backdrop-blur-md p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-white/15">
             <div>
-              <p className="text-xs font-bold text-emerald-200">বর্তমান এসএমএস ব্যালেন্স</p>
-              <p className="text-xl sm:text-[22px] font-black text-white">{reminderSettings.smsBalance} <span className="text-xs font-normal text-emerald-300">টি</span></p>
+              <p className="text-[11px] sm:text-xs font-semibold text-emerald-200">এসএমএস ব্যালেন্স</p>
+              <p className="font-display text-lg sm:text-[22px] font-bold text-white">
+                {toBn(reminderSettings.smsBalance)} <span className="text-xs font-normal text-emerald-300">টি</span>
+              </p>
             </div>
             <button
               onClick={() => handleRecharge(100, 50)}
-              className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-3 py-2 rounded-xl transition shadow-sm active:scale-95"
+              className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2.5 min-h-[40px] rounded-xl transition shadow-sm active:scale-95 whitespace-nowrap cursor-pointer"
             >
               + ১০০ রিচার্জ (৳৫০)
             </button>
@@ -212,86 +215,86 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
         </div>
       </div>
 
-      {/* Tabs Navigation */}
-      <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
+      {/* Tabs Navigation (Single-Row Clean Scroll on Mobile) */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200">
         <button
           onClick={() => setActiveTab('pending')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+          className={`flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'pending'
               ? 'bg-emerald-700 text-white shadow-sm'
-              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
-          <Send className="w-4 h-4" />
-          <span>আজকের বকেয়া তালিকা ({unpaidList.length})</span>
+          <Send className="w-4 h-4 shrink-0" />
+          <span>বকেয়া তালিকা ({toBn(unpaidList.length)})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('settings')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+          className={`flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'settings'
               ? 'bg-emerald-700 text-white shadow-sm'
-              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
-          <Clock className="w-4 h-4" />
-          <span>শিডিউল ও মেসেজ সেটিংস</span>
+          <Clock className="w-4 h-4 shrink-0" />
+          <span>শিডিউল ও সেটিংস</span>
         </button>
 
         <button
           onClick={() => setActiveTab('logs')}
-          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
+          className={`flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
             activeTab === 'logs'
               ? 'bg-emerald-700 text-white shadow-sm'
-              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
-          <CheckCircle2 className="w-4 h-4" />
-          <span>ডেলিভারি হিস্ট্রি ({reminderLogs.length})</span>
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>হিস্ট্রি ({toBn(reminderLogs.length)})</span>
         </button>
       </div>
 
       {/* Tab 1: Unpaid Queue & Instant Send */}
       {activeTab === 'pending' && (
-        <div className="space-y-6">
-          {/* Quick Action Header Card */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="space-y-4 sm:space-y-6">
+          {/* Quick Action Header Card (Full-Width Clean Search + Send-All on Mobile) */}
+          <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3.5">
             <div>
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <AlertCircle className="w-5 h-5 text-amber-500" />
-                <span>বকেয়া থাকা ভাড়াটিয়াদের তালিকা ({activeProperty?.name})</span>
+              <h2 className="text-[15px] sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 text-amber-500 shrink-0" />
+                <span>বকেয়া ভাড়াটিয়াদের তালিকা</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="hidden sm:block text-xs text-slate-500 mt-0.5">
                 যাঁদের চলতি মাসে এখনও ভাড়া ও ইউটিলিটি বিল বকেয়া রয়েছে, তাঁদের সরাসরি বা একসাথে রিমাইন্ডার পাঠান।
               </p>
             </div>
 
-            <div className="flex items-center gap-3 w-full sm:w-auto">
-              <div className="relative flex-1 sm:w-60">
-                <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+              <div className="relative w-full sm:w-60">
+                <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
                 <input
                   type="text"
                   placeholder="ভাড়াটিয়া বা ফ্ল্যাট খুঁজুন..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-emerald-600 focus:bg-white"
+                  className="w-full pl-10 pr-3.5 py-2.5 min-h-[42px] text-sm sm:text-xs bg-slate-50 border border-slate-300 rounded-xl focus:outline-emerald-600 focus:bg-white"
                 />
               </div>
 
               <button
                 onClick={handleSendAll}
                 disabled={isSendingBulk || unpaidList.length === 0}
-                className="flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-md transition active:scale-95 whitespace-nowrap"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 text-white font-bold text-xs sm:text-[13px] px-4 py-2.5 min-h-[42px] rounded-xl shadow-sm transition active:scale-95 whitespace-nowrap cursor-pointer"
               >
-                <Send className="w-4 h-4" />
-                <span>{isSendingBulk ? 'পাঠানো হচ্ছে...' : `সকলকে একসাথে রিমাইন্ডার পাঠান (${unpaidList.length})`}</span>
+                <Send className="w-4 h-4 shrink-0" />
+                <span>{isSendingBulk ? 'পাঠানো হচ্ছে...' : `সকলকে একসাথে রিমাইন্ডার (${toBn(unpaidList.length)})`}</span>
               </button>
             </div>
           </div>
 
-          {/* Tenants Queue Table */}
+          {/* Tenants Queue (Mobile Native Cards + Desktop Full Table) */}
           {unpaidList.length === 0 ? (
-            <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center">
+            <div className="bg-white p-10 sm:p-12 rounded-2xl border border-slate-200 text-center">
               <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
                 <CheckCircle2 className="w-7 h-7" />
               </div>
@@ -301,8 +304,60 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
               </p>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              <div className="overflow-x-auto w-full">
+            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+              {/* MOBILE VIEW (< md): Zero-Scroll App Cards */}
+              <div className="md:hidden divide-y divide-slate-100">
+                {unpaidList.map((item) => {
+                  const msgText = getMessageText(
+                    item.tenant.name,
+                    item.flat.name,
+                    item.bill.monthName,
+                    item.bill.dueAmount
+                  );
+                  const waLink = getWhatsAppLink(item.tenant.phone, msgText);
+
+                  return (
+                    <div key={item.bill.id} className="p-4 space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="font-bold text-[15px] text-slate-900 truncate">{item.tenant.name}</div>
+                          <div className="text-xs text-slate-600 font-medium mt-0.5">
+                            {item.flat.name} • {toBnRaw(item.tenant.phone)}
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <span className="block text-[11px] font-semibold text-slate-500">বকেয়া</span>
+                          <span className="font-display font-bold text-base text-rose-600 whitespace-nowrap">
+                            ৳ {toBn(item.bill.dueAmount)}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <a
+                          href={waLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition"
+                        >
+                          <MessageSquare className="w-4 h-4 shrink-0" />
+                          <span>হোয়াটসঅ্যাপে পাঠান</span>
+                        </a>
+                        <button
+                          onClick={() => handleSendSingle(item, 'sms')}
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs transition cursor-pointer"
+                        >
+                          <Smartphone className="w-4 h-4 shrink-0" />
+                          <span>এসএমএস পাঠান</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* DESKTOP VIEW (>= md): Full 6-Column Table */}
+              <div className="hidden md:block overflow-x-auto w-full">
                 <table className="w-full min-w-[850px] text-left text-xs sm:text-sm">
                   <thead className="bg-slate-50/80 border-b border-slate-200 text-slate-600 font-bold whitespace-nowrap">
                     <tr>

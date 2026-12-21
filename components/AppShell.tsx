@@ -70,30 +70,30 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {/* Live Demo Mode Top Strip (Clearly separates sandbox demo from real user accounts) */}
+      {/* Live Demo Mode Top Strip (Compact on mobile, full info on desktop) */}
       {isDemoMode && (
-        <div className="bg-slate-900 text-white text-xs font-semibold py-2.5 px-4 print:hidden shadow-sm border-b border-emerald-500/30">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-            <div className="flex items-center justify-center sm:justify-start gap-2">
-              <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="bg-slate-900 text-white text-xs font-semibold py-2 px-3 sm:py-2.5 sm:px-4 print:hidden shadow-sm border-b border-emerald-500/30">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
               <span>
-                <strong className="text-emerald-300 font-extrabold">লাইভ ডেমো মোড:</strong>{' '}
-                এখানে সাজানো নমুনা ডেটা দিয়ে সব ফিচার টেস্ট করতে পারেন। নিজের বাড়ির আসল হিসাব রাখতে ফ্রি অ্যাকাউন্ট খুলুন।
+                <strong className="text-emerald-300 font-bold">লাইভ ডেমো</strong>
+                <span className="hidden sm:inline"> — এখানে সাজানো নমুনা ডেটা দিয়ে সব ফিচার টেস্ট করতে পারেন। নিজের বাড়ির আসল হিসাব রাখতে ফ্রি অ্যাকাউন্ট খুলুন।</span>
               </span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <Link
                 href="/register"
                 onClick={() => exitDemoMode()}
-                className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-black transition shadow-xs"
+                className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold transition shadow-xs"
               >
-                <span>ফ্রি অ্যাকাউন্ট খুলুন</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>ফ্রি অ্যাকাউন্ট</span>
+                <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               </Link>
               <Link
                 href="/login"
                 onClick={() => exitDemoMode()}
-                className="inline-flex items-center bg-white/10 hover:bg-white/20 text-slate-100 border border-white/20 px-3 py-1 rounded-full text-xs font-bold transition"
+                className="inline-flex items-center bg-white/10 hover:bg-white/20 text-slate-100 border border-white/20 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition"
               >
                 লগইন
               </Link>
@@ -146,10 +146,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex-1 flex flex-col min-w-0">
           <Navbar />
           <SubscriptionModal />
-          <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-5 sm:py-6 lg:py-7">
+          <main className="flex-1 w-full px-3.5 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-4 sm:py-6 lg:py-7 pb-8">
             {children}
           </main>
-          <footer className="bg-white border-t border-slate-200/80 py-6 text-center text-[13px] text-slate-600 print:hidden">
+          <footer className="hidden md:block bg-white border-t border-slate-200/80 py-6 text-center text-[13px] text-slate-600 print:hidden">
             <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 flex flex-col sm:flex-row justify-between items-center gap-2.5">
               <p>
                 © ২০২৬ <strong className="text-slate-900 font-bold">ভাড়া খাতা</strong> — বাংলাদেশের বাড়িওয়ালা ও মার্কেট মালিকদের বিশ্বস্ত সহচর।

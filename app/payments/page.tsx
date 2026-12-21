@@ -17,6 +17,7 @@ import {
   History,
 } from 'lucide-react';
 import ReceiptModal from '@/components/ReceiptModal';
+import { toBn, toBnRaw } from '@/lib/bengali';
 
 // Helper: Convert number to Bengali words for Handover Voucher
 function numberToBanglaWords(num: number): string {
@@ -191,68 +192,69 @@ export default function PaymentsPage() {
   };
 
   return (
-    <div className="space-y-5">
-      {/* Page Header with "মালিক কত টাকা বুঝে পাইছেন" and "ম্যানেজার থেকে ক্যাশ গ্রহণ" Button */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print:hidden">
+    <div className="space-y-4 sm:space-y-5">
+      {/* Page Header */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3.5 sm:gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs print:hidden">
         <div>
-          <h1 className="text-xl font-black text-slate-900 flex items-center gap-2">
-            <CreditCard className="w-6 h-6 text-emerald-700" />
-            পেমেন্ট কালেকশন হিস্ট্রি ও ক্যাশবই
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <CreditCard className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-700 shrink-0" />
+            পেমেন্ট হিস্ট্রি ও ক্যাশবই
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="hidden sm:block text-xs text-slate-500 mt-1">
             {activeProperty?.name} — নগদ, বিকাশ, নগদ ও ব্যাংকের মাধ্যমে গৃহীত সকল ভাড়ার খতিয়ান।
           </p>
         </div>
 
         {/* Action and Metric Controls */}
-        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3 w-full md:w-auto">
           {/* মালিক কত টাকা বুঝে পাইছেন */}
-          <div className="bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl text-left sm:text-right">
-            <span className="text-xs text-emerald-800 font-bold block">মালিক কত টাকা বুঝে পাইছেন:</span>
-            <span className="text-lg font-black text-emerald-950">৳ {totalHandedOver.toLocaleString()}</span>
+          <div className="bg-emerald-50 border border-emerald-200 px-3 sm:px-4 py-2 rounded-xl text-left sm:text-right">
+            <span className="text-[11px] sm:text-xs text-emerald-800 font-bold block truncate">মালিক বুঝে পেয়েছেন</span>
+            <span className="font-display text-base sm:text-lg font-bold text-emerald-950">৳ {toBn(totalHandedOver)}</span>
           </div>
 
           {/* ম্যানেজার থেকে ক্যাশ গ্রহণ বাটন */}
           <button
             onClick={handleStartHandover}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm rounded-xl shadow transition transform active:scale-95"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 min-h-[44px] bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition active:scale-95 cursor-pointer"
           >
-            <HandCoins className="w-4 h-4" />
-            <span>ম্যানেজার থেকে ক্যাশ গ্রহণ</span>
+            <HandCoins className="w-4 h-4 shrink-0" />
+            <span className="sm:hidden">ক্যাশ গ্রহণ</span>
+            <span className="hidden sm:inline">ম্যানেজার থেকে ক্যাশ গ্রহণ</span>
           </button>
 
           {/* Previous Handover Vouchers List Link (if any exists) */}
           {propertyHandovers.length > 0 && (
             <button
               onClick={() => setShowHistoryModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition"
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition cursor-pointer"
               title="পূর্বের ক্যাশ হস্তান্তর ভাউচার তালিকা"
             >
               <History className="w-3.5 h-3.5" />
-              <span>ভাউচার ({propertyHandovers.length})</span>
+              <span>হস্তান্তর ভাউচার ({toBn(propertyHandovers.length)})</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 print:hidden">
-        <div className="flex flex-wrap gap-1.5">
+      {/* Filter and Search Bar (1-Row Smooth Scroll Pills on Mobile) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 print:hidden">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap no-scrollbar">
           {[
             { id: 'all', label: 'সকল মাধ্যম' },
-            { id: 'cash', label: 'ক্যাশ (নগদ)' },
-            { id: 'bkash', label: 'বিকাশ (bKash)' },
-            { id: 'nagad', label: 'নগদ (Nagad)' },
-            { id: 'rocket', label: 'রকেট (Rocket)' },
-            { id: 'bank', label: 'ব্যাংক ট্রান্সফার' },
+            { id: 'cash', label: 'ক্যাশ' },
+            { id: 'bkash', label: 'বিকাশ' },
+            { id: 'nagad', label: 'নগদ' },
+            { id: 'rocket', label: 'রকেট' },
+            { id: 'bank', label: 'ব্যাংক' },
           ].map((m) => (
             <button
               key={m.id}
               onClick={() => setMethodFilter(m.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+              className={`px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0 cursor-pointer ${
                 methodFilter === m.id
-                  ? 'bg-emerald-800 text-white shadow'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-emerald-800 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
               {m.label}
@@ -261,20 +263,92 @@ export default function PaymentsPage() {
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
           <input
             type="text"
             placeholder="রশিদ নং, ভাড়াটিয়া বা নোট..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3.5 py-1.5 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+            className="w-full pl-10 pr-3.5 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm sm:text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Payments Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto w-full">
+      {/* Payments Section (Native Mobile Cards + Desktop 7-Column Table) */}
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+        {/* MOBILE VIEW (< md): Zero-Scroll App Cards */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {filteredPayments.length === 0 ? (
+            <div className="py-10 px-4 text-center text-sm text-slate-500 font-medium">
+              কোনো পেমেন্ট রেকর্ড পাওয়া যায়নি।
+            </div>
+          ) : (
+            filteredPayments.map((pay) => {
+              const flat = flats.find((f) => f.id === pay.flatId);
+              const tenant = tenants.find((t) => t.id === pay.tenantId);
+
+              return (
+                <div key={pay.id} className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="font-bold text-[15px] text-slate-900 truncate">
+                        {flat?.name} • {tenant?.name}
+                      </div>
+                      <div className="text-xs text-slate-500 font-medium mt-0.5">
+                        রসিদ: {toBnRaw(pay.receiptNo)} • {toBnRaw(pay.date)}
+                      </div>
+                    </div>
+                    <span className="font-display font-bold text-base text-emerald-700 whitespace-nowrap shrink-0">
+                      + ৳ {toBn(pay.amount)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border shrink-0 ${
+                          pay.method === 'bkash'
+                            ? 'bg-pink-50 text-pink-700 border-pink-200'
+                            : pay.method === 'nagad'
+                            ? 'bg-orange-50 text-orange-700 border-orange-200'
+                            : pay.method === 'rocket'
+                            ? 'bg-purple-50 text-purple-700 border-purple-200'
+                            : pay.method === 'bank'
+                            ? 'bg-blue-50 text-blue-700 border-blue-200'
+                            : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        }`}
+                      >
+                        {pay.method === 'cash'
+                          ? '💵 ক্যাশ'
+                          : pay.method === 'bkash'
+                          ? '📱 বিকাশ'
+                          : pay.method === 'nagad'
+                          ? '📱 নগদ'
+                          : pay.method === 'rocket'
+                          ? '🚀 রকেট'
+                          : '🏦 ব্যাংক'}
+                      </span>
+                      <span className="text-xs text-slate-600 font-medium truncate">
+                        {pay.collectedBy}
+                      </span>
+                    </div>
+
+                    <button
+                      onClick={() => handleOpenReceipt(pay)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl font-bold text-xs transition shrink-0"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>রসিদ দেখুন</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* DESKTOP VIEW (>= md): Full 7-Column Table */}
+        <div className="hidden md:block overflow-x-auto w-full">
           <table className="w-full min-w-[850px] text-left text-xs border-collapse">
             <thead>
               <tr className="bg-slate-50 text-slate-700 border-b border-slate-200 font-bold uppercase tracking-wider whitespace-nowrap">

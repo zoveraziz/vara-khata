@@ -187,36 +187,37 @@ export default function ExpensesPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm print:hidden">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs print:hidden">
         <div>
-          <h1 className="text-xl font-black text-slate-900 flex items-center gap-2">
-            <BarChart3 className="w-6 h-6 text-emerald-700" />
-            বাড়ির খরচ খাতা ও আয়-ব্যয় রিপোর্ট
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <BarChart3 className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-700 shrink-0" />
+            বাড়ির খরচ ও আয়-ব্যয়
           </h1>
-          <p className="text-[13.5px] sm:text-sm text-slate-600 font-medium mt-1">
+          <p className="hidden sm:block text-sm text-slate-600 font-normal mt-1">
             {activeProperty
               ? `${activeProperty.name} — মেরামত, স্টাফ বেতন, লিফট-জেনারেটর খরচ ও নিট লাভের পূর্ণাঙ্গ হিসাব।`
               : 'আপনার বাড়ির যাবতীয় খরচ লিখে রাখুন এবং মাসিক ও বাৎসরিক নিট লাভ দেখুন।'}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-3.5 py-2 border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl text-[13px] font-bold transition cursor-pointer"
+            className="flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2.5 min-h-[42px] border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-xl text-xs sm:text-[13px] font-bold transition cursor-pointer"
           >
-            <Printer className="w-4 h-4" />
-            <span>রিপোর্ট প্রিন্ট / পিডিএফ</span>
+            <Printer className="w-4 h-4 shrink-0" />
+            <span className="sm:hidden">প্রিন্ট / PDF</span>
+            <span className="hidden sm:inline">রিপোর্ট প্রিন্ট / পিডিএফ</span>
           </button>
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-[13px] sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            className="flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 min-h-[42px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
           >
-            <Plus className="w-4 h-4" />
-            <span>নতুন খরচ যোগ করুন</span>
+            <Plus className="w-4 h-4 shrink-0" />
+            <span>নতুন খরচ</span>
           </button>
         </div>
       </div>
@@ -229,65 +230,65 @@ export default function ExpensesPage() {
         <p className="text-xs text-slate-600 mt-0.5">{activeProperty?.address}</p>
       </div>
 
-      {/* Top 4 KPI Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">মোট ভাড়া আয়</span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-              <TrendingUp className="w-5 h-5" />
+      {/* Top 4 KPI Summary Cards (2x2 Compact App Grid on Mobile) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-xs sm:text-[15px] font-bold text-slate-700">মোট ভাড়া আয়</span>
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+              <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="text-xl sm:text-[22px] font-black text-emerald-800 mt-2.5 tracking-tight">৳ {toBn(totalIncome)}</p>
-          <p className="text-[13px] text-slate-700 font-medium mt-1.5">
-            মোট {toBn(propertyPayments.length)}টি পেমেন্ট থেকে প্রাপ্ত
+          <p className="font-display text-lg sm:text-[22px] font-bold text-emerald-800 mt-2 tracking-tight whitespace-nowrap">৳ {toBn(totalIncome)}</p>
+          <p className="text-[11.5px] sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
+            {toBn(propertyPayments.length)}টি পেমেন্ট
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">মোট বাড়ির খরচ</span>
-            <div className="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0">
-              <TrendingDown className="w-5 h-5" />
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-xs sm:text-[15px] font-bold text-slate-700">মোট খরচ</span>
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0">
+              <TrendingDown className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="text-xl sm:text-[22px] font-black text-rose-700 mt-2.5 tracking-tight">৳ {toBn(totalExpense)}</p>
-          <p className="text-[13px] text-slate-700 font-medium mt-1.5">
-            মেরামত, বেতন ও মেইনটেন্যান্স বাবদ
+          <p className="font-display text-lg sm:text-[22px] font-bold text-rose-700 mt-2 tracking-tight whitespace-nowrap">৳ {toBn(totalExpense)}</p>
+          <p className="text-[11.5px] sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
+            মেরামত ও পরিচালন
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">নিট লাভ / উদ্বৃত্ত</span>
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-xs sm:text-[15px] font-bold text-slate-700">নিট লাভ</span>
             <div
-              className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+              className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 ${
                 netProfit >= 0 ? 'bg-teal-100 text-teal-800' : 'bg-rose-100 text-rose-800'
               }`}
             >
-              <Wallet className="w-5 h-5" />
+              <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           <p
-            className={`text-xl sm:text-[22px] font-black mt-2.5 tracking-tight ${
+            className={`font-display text-lg sm:text-[22px] font-bold mt-2 tracking-tight whitespace-nowrap ${
               netProfit >= 0 ? 'text-slate-900' : 'text-rose-700'
             }`}
           >
             {netProfit < 0 ? '- ' : ''}৳ {toBn(Math.abs(netProfit))}
           </p>
-          <p className="text-[13px] text-emerald-800 font-bold mt-1.5">
-            মোট আয় থেকে সকল খরচ বাদ দিয়ে
+          <p className="text-[11.5px] sm:text-[13px] text-emerald-800 font-semibold mt-1 truncate">
+            সব খরচ বাদে
           </p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-sm sm:text-[15px] font-extrabold text-slate-800">মোট খরচের এন্ট্রি</span>
-            <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-              <Receipt className="w-5 h-5" />
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-xs sm:text-[15px] font-bold text-slate-700">খরচের এন্ট্রি</span>
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+              <Receipt className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="text-xl sm:text-[22px] font-black text-slate-900 mt-2.5 tracking-tight">
+          <p className="font-display text-lg sm:text-[22px] font-bold text-slate-900 mt-2 tracking-tight whitespace-nowrap">
             {toBn(propertyExpenses.length)} টি
           </p>
           <p className="text-[13px] text-slate-700 font-medium mt-1.5">
@@ -362,7 +363,61 @@ export default function ExpensesPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* MOBILE VIEW (< md): Zero-Scroll Expense App Cards */}
+          <div className="md:hidden divide-y divide-slate-100 print:hidden">
+            {filteredExpenses.length === 0 ? (
+              <div className="py-10 px-4 text-center text-sm text-slate-500 font-medium">
+                কোনো খরচের এন্ট্রি পাওয়া যায়নি। ওপরে &quot;নতুন খরচ&quot; বাটনে ট্যাপ করুন।
+              </div>
+            ) : (
+              filteredExpenses.map((exp) => {
+                const meta = CATEGORY_META[exp.category] || CATEGORY_META.other;
+                return (
+                  <div key={exp.id} className="p-4 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="font-bold text-[15px] text-slate-900 leading-snug">{exp.title}</div>
+                        {exp.note && <div className="text-xs text-slate-600 mt-0.5">{exp.note}</div>}
+                      </div>
+                      <span className="font-display font-bold text-[15px] text-rose-700 whitespace-nowrap shrink-0">
+                        - ৳ {toBn(exp.amount)}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                        <span className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-bold border ${meta.color}`}>
+                          {meta.label}
+                        </span>
+                        <span className="text-xs text-slate-500 font-medium">
+                          {toBnRaw(exp.date)} • {exp.paidBy}
+                        </span>
+                      </div>
+
+                      <button
+                        onClick={() => {
+                          if (isManager) {
+                            alert('খরচ ডিলিট করার অনুমতি শুধুমাত্র বাড়ির মালিকের রয়েছে।');
+                            return;
+                          }
+                          if (confirm('আপনি কি এই খরচের এন্ট্রিটি মুছতে চান?')) {
+                            deleteExpense(exp.id);
+                          }
+                        }}
+                        className="p-2 min-h-[38px] min-w-[38px] rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition flex items-center justify-center shrink-0 cursor-pointer"
+                        title="মুছে ফেলুন"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* DESKTOP VIEW (>= md) & PRINT: Full Expense Table */}
+          <div className="hidden md:block print:block overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-slate-100 text-slate-900 border-b border-slate-200 font-extrabold">
