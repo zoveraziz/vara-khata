@@ -146,7 +146,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex-1 flex flex-col min-w-0">
           <Navbar />
           <SubscriptionModal />
-          <main className="flex-1 w-full px-3.5 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-4 sm:py-6 lg:py-7 pb-8">
+          <main className="flex-1 w-full bg-slate-100/90 md:bg-transparent px-3 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-4 sm:py-6 lg:py-7 pb-8">
             {children}
           </main>
           <footer className="hidden md:block bg-white border-t border-slate-200/80 py-6 text-center text-[13px] text-slate-600 print:hidden">

@@ -323,8 +323,8 @@ export default function ExpensesPage() {
 
       {/* TAB 1: Expense Ledger */}
       {activeTab === 'ledger' && (
-        <div className="bg-white rounded-2xl border border-slate-300 md:border-slate-200 shadow-sm overflow-hidden">
-          <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 print:hidden">
+        <div className="md:bg-white md:rounded-2xl md:border md:border-slate-200 md:shadow-sm md:overflow-hidden">
+          <div className="bg-white rounded-2xl border border-slate-300 shadow-xs p-4 mb-3.5 md:mb-0 md:rounded-none md:border-0 md:border-b md:border-slate-200 md:shadow-none sm:p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 print:hidden">
             <div className="flex flex-wrap gap-1.5">
               <button
                 onClick={() => setCategoryFilter('all')}
@@ -352,44 +352,47 @@ export default function ExpensesPage() {
             </div>
 
             <div className="relative w-full md:w-60 shrink-0">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
               <input
                 type="text"
                 placeholder="খরচের বিবরণ খুঁজুন..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 border border-slate-300 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+                className="w-full pl-9 pr-3 py-2 md:py-1.5 border border-slate-300 rounded-xl text-sm md:text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-600 focus:outline-none"
               />
             </div>
           </div>
 
-          {/* MOBILE VIEW (< md): Zero-Scroll Expense App Cards */}
-          <div className="md:hidden divide-y divide-slate-100 print:hidden">
+          {/* MOBILE VIEW (< md): Individual Standalone White Expense Cards */}
+          <div className="md:hidden space-y-3.5 print:hidden">
             {filteredExpenses.length === 0 ? (
-              <div className="py-10 px-4 text-center text-sm text-slate-500 font-medium">
+              <div className="bg-white rounded-2xl border border-slate-300 py-10 px-4 text-center text-sm text-slate-700 font-semibold shadow-xs">
                 কোনো খরচের এন্ট্রি পাওয়া যায়নি। ওপরে &quot;নতুন খরচ&quot; বাটনে ট্যাপ করুন।
               </div>
             ) : (
               filteredExpenses.map((exp) => {
                 const meta = CATEGORY_META[exp.category] || CATEGORY_META.other;
                 return (
-                  <div key={exp.id} className="p-4 space-y-2">
+                  <div
+                    key={exp.id}
+                    className="bg-white rounded-2xl border border-slate-300 shadow-[0_3px_12px_rgba(15,23,42,0.07)] p-4 space-y-2.5"
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="font-bold text-[15px] text-slate-900 leading-snug">{exp.title}</div>
-                        {exp.note && <div className="text-xs text-slate-600 mt-0.5">{exp.note}</div>}
+                        <div className="font-bold text-[15.5px] text-slate-950 leading-snug">{exp.title}</div>
+                        {exp.note && <div className="text-[13px] text-slate-700 font-medium mt-0.5">{exp.note}</div>}
                       </div>
-                      <span className="font-display font-bold text-[15px] text-rose-700 whitespace-nowrap shrink-0">
+                      <span className="font-display font-bold text-[16px] text-rose-700 whitespace-nowrap shrink-0">
                         - ৳ {toBn(exp.amount)}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 pt-1">
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
                       <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                        <span className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-bold border ${meta.color}`}>
+                        <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${meta.color}`}>
                           {meta.label}
                         </span>
-                        <span className="text-xs text-slate-500 font-medium">
+                        <span className="text-[13px] text-slate-700 font-semibold">
                           {toBnRaw(exp.date)} • {exp.paidBy}
                         </span>
                       </div>
@@ -404,7 +407,7 @@ export default function ExpensesPage() {
                             deleteExpense(exp.id);
                           }
                         }}
-                        className="p-2 min-h-[38px] min-w-[38px] rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition flex items-center justify-center shrink-0 cursor-pointer"
+                        className="p-2 min-h-[38px] min-w-[38px] rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition flex items-center justify-center shrink-0 cursor-pointer"
                         title="মুছে ফেলুন"
                       >
                         <Trash2 className="w-4 h-4" />

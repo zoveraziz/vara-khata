@@ -304,9 +304,9 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
               </p>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-              {/* MOBILE VIEW (< md): Zero-Scroll App Cards */}
-              <div className="md:hidden divide-y divide-slate-100">
+            <div className="md:bg-white md:rounded-2xl md:border md:border-slate-200/90 md:shadow-xs md:overflow-hidden">
+              {/* MOBILE VIEW (< md): Individual Standalone White Cards */}
+              <div className="md:hidden space-y-3.5">
                 {unpaidList.map((item) => {
                   const msgText = getMessageText(
                     item.tenant.name,
@@ -317,17 +317,20 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
                   const waLink = getWhatsAppLink(item.tenant.phone, msgText);
 
                   return (
-                    <div key={item.bill.id} className="p-4 space-y-3">
+                    <div
+                      key={item.bill.id}
+                      className="bg-white rounded-2xl border border-slate-300 shadow-[0_3px_12px_rgba(15,23,42,0.07)] p-4 space-y-3"
+                    >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-bold text-[15px] text-slate-900 truncate">{item.tenant.name}</div>
-                          <div className="text-xs text-slate-600 font-medium mt-0.5">
+                          <div className="font-bold text-[16px] text-slate-950 truncate">{item.tenant.name}</div>
+                          <div className="text-[13.5px] text-slate-800 font-semibold mt-0.5">
                             {item.flat.name} • {toBnRaw(item.tenant.phone)}
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="block text-[11px] font-semibold text-slate-500">বকেয়া</span>
-                          <span className="font-display font-bold text-base text-rose-600 whitespace-nowrap">
+                          <span className="block text-[13px] font-bold text-slate-800">বকেয়া</span>
+                          <span className="font-display font-bold text-[16.5px] text-rose-600 whitespace-nowrap">
                             ৳ {toBn(item.bill.dueAmount)}
                           </span>
                         </div>
@@ -338,14 +341,14 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
                           href={waLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition"
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[13px] shadow-xs transition"
                         >
                           <MessageSquare className="w-4 h-4 shrink-0" />
                           <span>হোয়াটসঅ্যাপে পাঠান</span>
                         </a>
                         <button
                           onClick={() => handleSendSingle(item, 'sms')}
-                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs transition cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold text-[13px] transition cursor-pointer"
                         >
                           <Smartphone className="w-4 h-4 shrink-0" />
                           <span>এসএমএস পাঠান</span>
