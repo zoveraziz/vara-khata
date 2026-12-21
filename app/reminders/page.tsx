@@ -304,9 +304,9 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
               </p>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-              {/* MOBILE VIEW (< md): Zero-Scroll App Cards */}
-              <div className="md:hidden divide-y divide-slate-100">
+            <div className="md:bg-white md:rounded-2xl md:border md:border-slate-200/90 md:shadow-xs md:overflow-hidden">
+              {/* MOBILE VIEW (< md): Standalone High-Contrast Due Reminder Cards */}
+              <div className="md:hidden space-y-3.5">
                 {unpaidList.map((item) => {
                   const msgText = getMessageText(
                     item.tenant.name,
@@ -317,35 +317,47 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
                   const waLink = getWhatsAppLink(item.tenant.phone, msgText);
 
                   return (
-                    <div key={item.bill.id} className="p-4 space-y-3">
-                      <div className="flex items-start justify-between gap-2">
+                    <div
+                      key={item.bill.id}
+                      className="bg-white rounded-[18px] p-3 border border-[#CBD5E1] shadow-[0_6px_18px_rgba(15,23,42,0.08)]"
+                    >
+                      {/* Rose Due Header Ribbon */}
+                      <div className="bg-gradient-to-r from-[#BE123C] to-[#E11D48] rounded-xl px-3.5 py-2.5 text-white flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-bold text-[15px] text-slate-900 truncate">{item.tenant.name}</div>
-                          <div className="text-xs text-slate-600 font-medium mt-0.5">
-                            {item.flat.name} • {toBnRaw(item.tenant.phone)}
+                          <div className="font-display font-bold text-[16px] leading-snug truncate">
+                            {item.flat.name} • {item.tenant.name}
+                          </div>
+                          <div className="text-[12.5px] text-white/95 font-medium mt-0.5 truncate">
+                            📞 {toBnRaw(item.tenant.phone)}
                           </div>
                         </div>
-                        <div className="text-right shrink-0">
-                          <span className="block text-[11px] font-semibold text-slate-500">বকেয়া</span>
-                          <span className="font-display font-bold text-base text-rose-600 whitespace-nowrap">
-                            ৳ {toBn(item.bill.dueAmount)}
-                          </span>
-                        </div>
+                        <span className="bg-white/20 border border-white/45 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
+                          বকেয়া
+                        </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2">
+                      {/* Highlighted Due Strip */}
+                      <div className="mt-3 bg-[#FFF1F2] border border-[#FECDD3] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                        <span className="text-[13.5px] font-bold text-slate-950">বকেয়া পরিমাণ</span>
+                        <span className="font-display font-extrabold text-[18px] text-[#BE123C] whitespace-nowrap">
+                          ৳ {toBn(item.bill.dueAmount)}
+                        </span>
+                      </div>
+
+                      {/* Thumb-Friendly 44px Send Buttons */}
+                      <div className="grid grid-cols-2 gap-2 mt-3">
                         <a
                           href={waLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition"
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-xl bg-[#0D8A62] hover:bg-[#065F46] text-white font-bold text-[13.5px] shadow-sm transition"
                         >
                           <MessageSquare className="w-4 h-4 shrink-0" />
-                          <span>হোয়াটসঅ্যাপে পাঠান</span>
+                          <span>হোয়াটসঅ্যাপ</span>
                         </a>
                         <button
                           onClick={() => handleSendSingle(item, 'sms')}
-                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs transition cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-xl bg-[#F8FAFC] hover:bg-slate-100 text-slate-950 border-[1.5px] border-[#CBD5E1] font-bold text-[13.5px] transition cursor-pointer"
                         >
                           <Smartphone className="w-4 h-4 shrink-0" />
                           <span>এসএমএস পাঠান</span>

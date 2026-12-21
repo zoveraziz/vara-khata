@@ -127,7 +127,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white shadow-xs print:hidden">
+      <header className="sticky top-0 z-40 bg-gradient-to-r from-[#065F46] to-[#0D7A58] md:bg-none md:bg-white shadow-md md:shadow-xs print:hidden">
         
         {/* Manager Mode Active Notification Strip */}
         {FEATURE_ROLES_ENABLED && isManager && (
@@ -150,22 +150,32 @@ export default function Navbar() {
         )}
 
         {/* Row 1: Brand Logo, Property Switcher & User Profile */}
-        <div className="border-b border-slate-200/80 bg-white">
-          <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
-            <div className="flex items-center justify-between h-16">
+        <div className="border-b border-white/15 md:border-slate-200/80 bg-transparent md:bg-white">
+          <div className="w-full px-3.5 sm:px-6 lg:px-10 xl:px-14 2xl:px-16">
+            <div className="flex items-center justify-between h-[60px] md:h-16">
               
               {/* Brand Logo & Name (Mobile/Tablet) + Active Page Title (Desktop Sidebar Mode) */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3">
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition"
+                  className="md:hidden w-9 h-9 flex items-center justify-center rounded-xl bg-white/15 border border-white/25 text-white hover:bg-white/25 transition cursor-pointer"
                   aria-label="Toggle menu"
                 >
                   {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
 
-                <Link href="/dashboard" className="flex md:hidden items-center group">
-                  <BrandLogo size="md" showSubtitle={true} />
+                <Link href="/dashboard" className="flex md:hidden items-center gap-2 group">
+                  <div className="bg-white/95 p-1 rounded-xl shadow-xs">
+                    <BrandLogo size="sm" showSubtitle={false} className="[&>div:last-child]:hidden" />
+                  </div>
+                  <div className="flex flex-col leading-tight">
+                    <span className="font-display text-[17px] font-bold text-white tracking-tight">
+                      ভাড়া খাতা
+                    </span>
+                    <span className="text-[10.5px] font-semibold text-emerald-200">
+                      স্মার্ট রেন্ট ম্যানেজমেন্ট
+                    </span>
+                  </div>
                 </Link>
 
                 {(() => {
@@ -267,26 +277,26 @@ export default function Navbar() {
                             : ''
                         )
                       }
-                      className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition shadow-2xs ${
+                      className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full md:rounded-xl text-xs font-bold border transition shadow-2xs ${
                         isPending
-                          ? 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100 animate-pulse'
+                          ? 'bg-amber-400 md:bg-amber-50 text-slate-950 md:text-amber-900 border-amber-300 hover:bg-amber-100 animate-pulse'
                           : isExpired
-                          ? 'bg-rose-50 text-rose-800 border-rose-300 hover:bg-rose-100 animate-pulse'
+                          ? 'bg-rose-500 md:bg-rose-50 text-white md:text-rose-800 border-rose-300 hover:bg-rose-100 animate-pulse'
                           : subscription.planId === 'pro'
-                          ? 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
+                          ? 'bg-white/15 md:bg-emerald-50 text-white md:text-emerald-900 border-white/30 md:border-emerald-300 hover:bg-white/25 md:hover:bg-emerald-100'
                           : subscription.planId === 'samiti'
-                          ? 'bg-purple-50 text-purple-900 border-purple-300 hover:bg-purple-100'
-                          : 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'
+                          ? 'bg-white/15 md:bg-purple-50 text-white md:text-purple-900 border-white/30 md:border-purple-300 hover:bg-white/25 md:hover:bg-purple-100'
+                          : 'bg-white/15 md:bg-slate-100 text-white md:text-slate-800 border-white/30 md:border-slate-300 hover:bg-white/25 md:hover:bg-slate-200'
                       }`}
                       title="সাবস্ক্রিপশন ও প্যাকেজ বিস্তারিত"
                     >
                       <Crown
                         className={`w-3.5 h-3.5 ${
                           isPending
-                            ? 'text-amber-600'
+                            ? 'text-amber-900 md:text-amber-600'
                             : isExpired
-                            ? 'text-rose-600'
-                            : 'text-amber-600'
+                            ? 'text-white md:text-rose-600'
+                            : 'text-amber-300 md:text-amber-600'
                         }`}
                       />
                       <span className="hidden md:inline">
@@ -304,23 +314,23 @@ export default function Navbar() {
                 })()}
 
                 {/* User Profile & Logout */}
-                <div className="flex items-center gap-2 pl-2 border-l border-slate-300">
+                <div className="flex items-center gap-2 pl-2 border-l border-white/20 md:border-slate-300">
                   <div className="hidden sm:block text-right">
-                    <p className="text-[13px] font-extrabold text-slate-950 leading-tight">
+                    <p className="text-[13px] font-extrabold text-white md:text-slate-950 leading-tight">
                       {isDemoMode
                         ? 'ডেমো অ্যাকাউন্ট'
                         : isManager && managerStaff
                         ? managerStaff.name
                         : currentUser?.name || 'বাড়িওয়ালা'}
                     </p>
-                    <p className={`text-xs font-bold ${isDemoMode ? 'text-emerald-800' : isOwner ? 'text-amber-900' : 'text-blue-900'}`}>
+                    <p className={`text-xs font-bold ${isDemoMode ? 'text-emerald-200 md:text-emerald-800' : isOwner ? 'text-amber-200 md:text-amber-900' : 'text-blue-200 md:text-blue-900'}`}>
                       {isDemoMode ? 'লাইভ ডেমো অ্যাকাউন্ট' : isOwner ? 'বাড়িওয়ালা (মালিক)' : 'ম্যানেজার (সহকারী)'}
                     </p>
                   </div>
                   <button
                     onClick={logout}
                     title="লগআউট / সাইন আউট করুন"
-                    className="p-2 text-slate-900 hover:text-rose-700 bg-slate-100 hover:bg-rose-50 border border-slate-300 hover:border-rose-300 rounded-xl transition shadow-2xs flex items-center justify-center cursor-pointer"
+                    className="w-9 h-9 md:w-auto md:h-auto md:p-2 text-white md:text-slate-900 hover:bg-white/25 md:hover:text-rose-700 bg-white/15 md:bg-slate-100 md:hover:bg-rose-50 border border-white/25 md:border-slate-300 md:hover:border-rose-300 rounded-xl transition shadow-2xs flex items-center justify-center cursor-pointer"
                   >
                     <LogOut className="w-4 h-4 stroke-[2.3]" />
                   </button>
@@ -332,23 +342,20 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile Dedicated Sticky Bar: 'সক্রিয় বাড়ি' directly below navbar, frozen with header */}
-        <div className="sm:hidden border-b border-slate-200/90 bg-white/95 backdrop-blur-md px-4 py-2 flex items-center justify-between shadow-2xs">
-          <span className="text-xs font-bold text-slate-950 flex items-center gap-1.5">
-            <span className="text-sm">🏢</span>
-            <span>সক্রিয় বাড়ি:</span>
-          </span>
-          <div className="flex items-center gap-2">
+        {/* Mobile Dedicated Sticky Bar: Native Emerald Active Building Selector */}
+        <div className="sm:hidden bg-[#054E3A]/90 border-t border-white/15 px-3.5 py-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 flex-1 min-w-0">
             {properties.length === 0 ? (
               <button
                 type="button"
                 onClick={() => setShowAddPropertyModal(true)}
-                className="bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl px-3 py-1 text-xs font-bold shadow-2xs transition cursor-pointer"
+                className="bg-white hover:bg-emerald-50 text-emerald-950 rounded-xl px-3 py-1.5 text-xs font-bold shadow-xs transition cursor-pointer"
               >
                 + নতুন বাড়ি যুক্ত করুন
               </button>
             ) : (
-              <>
+              <div className="flex items-center gap-1.5 bg-white/15 border border-white/25 rounded-xl px-2.5 py-1.5 flex-1 min-w-0">
+                <span className="text-sm shrink-0">🏢</span>
                 <select
                   value={activePropertyId}
                   onChange={(e) => {
@@ -363,7 +370,7 @@ export default function Navbar() {
                     }
                     setActivePropertyId(e.target.value);
                   }}
-                  className="bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-bold text-slate-950 focus:outline-none max-w-[170px] truncate shadow-2xs"
+                  className="bg-transparent text-[13px] font-bold text-white focus:outline-none w-full truncate [&>option]:text-slate-950"
                 >
                   {properties.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -374,12 +381,14 @@ export default function Navbar() {
                     <option value="__add_new__">+ নতুন বাড়ি যুক্ত করুন</option>
                   )}
                 </select>
-                <span className="text-xs bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-md font-bold shrink-0">
-                  {toBn(occupiedCount)}/{toBn(propertyFlats.length)} ভাড়া
-                </span>
-              </>
+              </div>
             )}
           </div>
+          {properties.length > 0 && (
+            <span className="text-xs bg-white text-emerald-900 px-2.5 py-1 rounded-full font-extrabold shrink-0 shadow-2xs">
+              {toBn(occupiedCount)}/{toBn(propertyFlats.length)} ভাড়া
+            </span>
+          )}
         </div>
 
         {/* Row 2: Legacy top tab bar hidden since Left Grouped Sidebar activates from md (768px+) including mobile Desktop-Site (980px) */}
