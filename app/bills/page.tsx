@@ -124,165 +124,136 @@ export default function BillsPage() {
         </div>
       </div>
 
-      {/* Bills Ledger Card (Standalone High-Contrast Mobile Ledger Cards + Desktop 10-Column Table) */}
-      <div className="md:bg-white md:rounded-2xl md:border md:border-slate-200/90 md:shadow-xs md:overflow-hidden">
-        <div className="bg-white rounded-2xl border border-[#CBD5E1] shadow-sm p-3.5 mb-3.5 md:mb-0 md:rounded-none md:border-0 md:border-b md:border-slate-100 md:shadow-none sm:p-5 flex justify-between items-center md:bg-slate-50/50">
+      {/* Bills Ledger Card (Native Mobile Cards + Desktop 10-Column Ledger Table) */}
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
           <div>
-            <h2 className="text-[16px] sm:text-base font-bold text-slate-950">
+            <h2 className="text-[15px] sm:text-base font-bold text-slate-900">
               ভাড়ার বিস্তারিত হিসাব ({activeProperty?.name})
             </h2>
             <p className="hidden sm:block text-xs text-slate-600 font-medium mt-0.5">
               বকেয়া স্বয়ংক্রিয়ভাবে পরবর্তী মাসে ক্যারি-ফরওয়ার্ড হিসেবে যুক্ত থাকে
             </p>
           </div>
-          <span className="md:hidden bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0">
-            {toBn(propertyBills.length)}টি বিল
-          </span>
         </div>
 
-        {/* MOBILE VIEW (< md): Standalone Native Receipt-Ledger Cards (Style A + 2-Col Money) */}
-        <div className="md:hidden space-y-3.5 print:hidden">
+        {/* MOBILE VIEW (< md): Zero-Scroll App Cards */}
+        <div className="md:hidden divide-y divide-slate-100 print:hidden">
           {propertyBills.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-[#CBD5E1] py-10 px-4 text-center text-sm text-slate-700 font-semibold shadow-sm">
+            <div className="py-10 px-4 text-center text-sm text-slate-600 font-medium">
               এখনো কোনো মাসের বিল তৈরি হয়নি। ওপরে &quot;নতুন বিল তৈরি&quot; বাটনে ট্যাপ করুন।
             </div>
           ) : (
             propertyBills.map((bill) => {
               const flat = flats.find((f) => f.id === bill.flatId);
               const tenant = tenants.find((t) => t.id === bill.tenantId);
-              const isPaid = bill.status === 'paid';
-              const isPartial = bill.status === 'partial';
-              const ribbonClass = isPaid
-                ? 'bg-gradient-to-r from-[#065F46] to-[#0D8A62]'
-                : isPartial
-                ? 'bg-gradient-to-r from-[#B45309] to-[#D97706]'
-                : 'bg-gradient-to-r from-[#BE123C] to-[#E11D48]';
-              const statusText = isPaid ? 'পরিশোধিত' : isPartial ? 'আংশিক' : 'বকেয়া';
 
               return (
-                <div
-                  key={bill.id}
-                  className="bg-white rounded-[18px] p-3 border border-[#CBD5E1] shadow-[0_6px_18px_rgba(15,23,42,0.08)]"
-                >
-                  {/* Colored Top Ribbon with Month + Flat + Tenant + Status */}
-                  <div className={`${ribbonClass} rounded-xl px-3.5 py-2.5 text-white flex items-center justify-between gap-2`}>
+                <div key={bill.id} className="p-4 space-y-3">
+                  {/* Top Row: Month + Flat + Tenant + Status */}
+                  <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-[11.5px] font-bold text-white/90 tracking-wide">
-                        📅 {toBn(bill.monthName)}
-                      </div>
-                      <div className="font-display font-bold text-[16.5px] leading-snug truncate mt-0.5">
-                        {flat?.name} • {tenant?.name}
-                      </div>
+                      <span className="inline-block text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md mb-1">
+                        {toBn(bill.monthName)}
+                      </span>
+                      <div className="font-bold text-[15px] text-slate-900 truncate">{flat?.name}</div>
+                      <div className="text-[13px] text-slate-600 font-medium truncate">{tenant?.name}</div>
                     </div>
-                    <span className="bg-white/20 border border-white/45 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
-                      {statusText}
-                    </span>
+                    <div className="shrink-0">
+                      {bill.status === 'paid' && (
+                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                          পরিশোধিত
+                        </span>
+                      )}
+                      {bill.status === 'partial' && (
+                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                          আংশিক
+                        </span>
+                      )}
+                      {bill.status === 'unpaid' && (
+                        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">
+                          বকেয়া
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  {/* 2-Column Spacious Money Row (Total | Paid) */}
-                  <div className="grid grid-cols-2 gap-2.5 mt-3">
-                    <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-xl px-3 py-2">
-                      <span className="block text-[12px] font-bold text-[#1E40AF]">মোট মাসিক বিল</span>
-                      <span className="font-display font-bold text-[18px] text-slate-950 tracking-tight whitespace-nowrap">
-                        ৳ {toBn(bill.totalAmount)}
+                  {/* 3-Col Summary Totals */}
+                  <div className="grid grid-cols-3 gap-2 bg-slate-50 rounded-xl p-2.5 border border-slate-200/70 text-center">
+                    <div>
+                      <span className="block text-[11px] font-semibold text-slate-500">মোট বিল</span>
+                      <span className="font-display font-bold text-sm text-slate-900">৳ {toBn(bill.totalAmount)}</span>
+                    </div>
+                    <div className="border-x border-slate-200">
+                      <span className="block text-[11px] font-semibold text-slate-500">আদায়</span>
+                      <span className="font-display font-bold text-sm text-emerald-700">৳ {toBn(bill.paidAmount)}</span>
+                    </div>
+                    <div>
+                      <span className="block text-[11px] font-semibold text-slate-500">বাকি</span>
+                      <span className={`font-display font-bold text-sm ${bill.dueAmount > 0 ? 'text-rose-600' : 'text-slate-500'}`}>
+                        ৳ {toBn(bill.dueAmount)}
                       </span>
                     </div>
-                    <div className="bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl px-3 py-2">
-                      <span className="block text-[12px] font-bold text-[#065F46]">আদায় হয়েছে</span>
-                      <span className="font-display font-bold text-[18px] text-[#047857] tracking-tight whitespace-nowrap">
-                        ৳ {toBn(bill.paidAmount)}
-                      </span>
-                    </div>
                   </div>
 
-                  {/* Full-Width Highlighted Bottom Due / Clear Strip */}
-                  <div
-                    className={`mt-2.5 px-3.5 py-2.5 rounded-xl border flex items-center justify-between gap-2 ${
-                      isPaid
-                        ? 'bg-[#ECFDF5] border-[#A7F3D0]'
-                        : isPartial
-                        ? 'bg-[#FFFBEB] border-[#FDE68A]'
-                        : 'bg-[#FFF1F2] border-[#FECDD3]'
-                    }`}
-                  >
-                    <span className="text-[14px] font-bold text-slate-950">সর্বমোট বাকি</span>
-                    <span
-                      className={`font-display text-[18px] font-extrabold tracking-tight whitespace-nowrap ${
-                        isPaid ? 'text-[#047857]' : isPartial ? 'text-[#B45309]' : 'text-[#BE123C]'
-                      }`}
-                    >
-                      {bill.dueAmount > 0 ? `৳ ${toBn(bill.dueAmount)}` : '৳ ০ (ক্লিয়ার ✓)'}
-                    </span>
-                  </div>
-
-                  {/* Compact Charge Details Strip */}
-                  <div className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[12.5px] text-slate-800 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                    <div className="flex justify-between gap-1">
-                      <span className="text-slate-600 font-semibold">মূল ভাড়া:</span>
-                      <span className="font-bold text-slate-950">৳ {toBn(bill.baseRent)}</span>
+                  {/* Compact Charge Details */}
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-700 bg-white rounded-xl px-1">
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">মূল ভাড়া:</span>
+                      <span className="font-bold">৳ {toBn(bill.baseRent)}</span>
                     </div>
-                    <div className="flex justify-between gap-1">
-                      <span className="text-slate-600 font-semibold">বিদ্যুৎ:</span>
-                      <span className="font-bold text-slate-950">৳ {toBn(bill.electricityBill)}</span>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">বিদ্যুৎ ({toBn(bill.electricityUnits)} ইউ.):</span>
+                      <span className="font-bold">৳ {toBn(bill.electricityBill)}</span>
                     </div>
-                    <div className="flex justify-between gap-1">
-                      <span className="text-slate-600 font-semibold">গ্যাস ও কমন:</span>
-                      <span className="font-bold text-slate-950">৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}</span>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">গ্যাস ও কমন:</span>
+                      <span className="font-bold">৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}</span>
                     </div>
-                    <div className="flex justify-between gap-1">
-                      <span className="text-slate-600 font-semibold">পূর্বের বকেয়া:</span>
-                      <span className={`font-bold ${bill.previousDue > 0 ? 'text-[#BE123C]' : 'text-slate-500'}`}>
+                    <div className="flex justify-between">
+                      <span className="text-slate-500">পূর্বের বকেয়া:</span>
+                      <span className={`font-bold ${bill.previousDue > 0 ? 'text-rose-600' : 'text-slate-400'}`}>
                         {bill.previousDue > 0 ? `+৳ ${toBn(bill.previousDue)}` : '৳ ০'}
                       </span>
                     </div>
                   </div>
 
-                  {/* Thumb-Friendly 44px Actions */}
-                  <div className="flex items-center gap-2 mt-3">
-                    {bill.dueAmount > 0 ? (
-                      <>
-                        <button
-                          onClick={() => setSelectedBillForPayment(bill)}
-                          className="flex-1 py-2.5 min-h-[44px] bg-[#0D8A62] hover:bg-[#065F46] text-white font-bold rounded-xl text-[14px] shadow-sm transition active:scale-95 cursor-pointer"
-                        >
-                          {isPartial ? 'বাকি আদায় করুন' : 'ভাড়া আদায় করুন'}
-                        </button>
-                        <button
-                          onClick={() => setSelectedBillForReceipt(bill)}
-                          title="রসিদ"
-                          className="w-11 h-11 border-[1.5px] border-[#6EE7B7] bg-[#ECFDF5] hover:bg-emerald-100 text-[#059669] rounded-xl transition flex items-center justify-center shrink-0 cursor-pointer"
-                        >
-                          <FileText className="w-[18px] h-[18px]" />
-                        </button>
-                      </>
-                    ) : (
+                  {/* Thumb-Friendly Actions */}
+                  <div className="flex items-center gap-2 pt-0.5">
+                    {bill.dueAmount > 0 && (
                       <button
-                        onClick={() => setSelectedBillForReceipt(bill)}
-                        className="flex-1 py-2.5 min-h-[44px] border-[1.5px] border-[#0D8A62] bg-[#F0FDF4] hover:bg-emerald-100 text-[#065F46] font-bold rounded-xl text-[14px] transition cursor-pointer"
+                        onClick={() => setSelectedBillForPayment(bill)}
+                        className="flex-1 py-2 min-h-[40px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-[13px] shadow-xs transition active:scale-95"
                       >
-                        ডিজিটাল রসিদ দেখুন
+                        পেমেন্ট গ্রহণ
                       </button>
                     )}
                     <button
+                      onClick={() => setSelectedBillForReceipt(bill)}
+                      className={`${bill.dueAmount > 0 ? 'px-3.5' : 'flex-1'} py-2 min-h-[40px] border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl text-[13px] transition`}
+                    >
+                      রসিদ
+                    </button>
+                    <button
                       onClick={() => setSelectedBillForElectricity(bill)}
                       title="মিটার রিডিং"
-                      className="w-11 h-11 text-[#B45309] bg-[#FEF3C7] hover:bg-amber-100 border-[1.5px] border-[#FCD34D] rounded-xl transition flex items-center justify-center shrink-0 cursor-pointer"
+                      className="px-3 py-2 min-h-[40px] text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl transition flex items-center justify-center"
                     >
-                      <Zap className="w-[18px] h-[18px]" />
+                      <Zap className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => setSelectedBillForEdit(bill)}
                       title="বিল এডিট"
-                      className="w-11 h-11 text-slate-900 bg-[#F8FAFC] hover:bg-slate-100 border-[1.5px] border-[#CBD5E1] rounded-xl transition flex items-center justify-center shrink-0 cursor-pointer"
+                      className="px-3 py-2 min-h-[40px] text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition flex items-center justify-center"
                     >
-                      <PenLine className="w-[18px] h-[18px]" />
+                      <PenLine className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => deleteBill(bill.id)}
                       title="ডিলিট"
-                      className="w-11 h-11 text-rose-600 bg-rose-50 hover:bg-rose-100 border-[1.5px] border-rose-200 rounded-xl transition flex items-center justify-center shrink-0 cursor-pointer"
+                      className="px-2.5 py-2 min-h-[40px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition flex items-center justify-center"
                     >
-                      <Trash2 className="w-[18px] h-[18px]" />
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>

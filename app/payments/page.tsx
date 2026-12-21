@@ -274,12 +274,12 @@ export default function PaymentsPage() {
         </div>
       </div>
 
-      {/* Payments Section (Standalone High-Contrast Mobile Cards + Desktop 7-Column Table) */}
-      <div className="md:bg-white md:rounded-2xl md:border md:border-slate-200/90 md:shadow-xs md:overflow-hidden">
-        {/* MOBILE VIEW (< md): Standalone Receipt-Ledger Payment Cards */}
-        <div className="md:hidden space-y-3.5">
+      {/* Payments Section (Native Mobile Cards + Desktop 7-Column Table) */}
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+        {/* MOBILE VIEW (< md): Zero-Scroll App Cards */}
+        <div className="md:hidden divide-y divide-slate-100">
           {filteredPayments.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-[#CBD5E1] py-10 px-4 text-center text-sm text-slate-700 font-semibold shadow-sm">
+            <div className="py-10 px-4 text-center text-sm text-slate-500 font-medium">
               কোনো পেমেন্ট রেকর্ড পাওয়া যায়নি।
             </div>
           ) : (
@@ -288,47 +288,34 @@ export default function PaymentsPage() {
               const tenant = tenants.find((t) => t.id === pay.tenantId);
 
               return (
-                <div
-                  key={pay.id}
-                  className="bg-white rounded-[18px] p-3 border border-[#CBD5E1] shadow-[0_6px_18px_rgba(15,23,42,0.08)]"
-                >
-                  {/* Emerald Ribbon Header */}
-                  <div className="bg-gradient-to-r from-[#065F46] to-[#0D8A62] rounded-xl px-3.5 py-2.5 text-white flex items-center justify-between gap-2">
+                <div key={pay.id} className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="font-display font-bold text-[16px] leading-snug truncate">
+                      <div className="font-bold text-[15px] text-slate-900 truncate">
                         {flat?.name} • {tenant?.name}
                       </div>
-                      <div className="text-[12px] text-white/90 font-medium mt-0.5 truncate">
+                      <div className="text-xs text-slate-500 font-medium mt-0.5">
                         রসিদ: {toBnRaw(pay.receiptNo)} • {toBnRaw(pay.date)}
                       </div>
                     </div>
-                    <span className="bg-white/20 border border-white/40 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
-                      গৃহীত ✓
-                    </span>
-                  </div>
-
-                  {/* Highlighted Amount + Method Row */}
-                  <div className="mt-3 bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <span className="text-[13.5px] font-bold text-[#065F46]">আদায়কৃত টাকা</span>
-                    <span className="font-display font-extrabold text-[19px] text-[#047857] whitespace-nowrap">
+                    <span className="font-display font-bold text-base text-emerald-700 whitespace-nowrap shrink-0">
                       + ৳ {toBn(pay.amount)}
                     </span>
                   </div>
 
-                  {/* Footer Meta + Full Receipt Action */}
-                  <div className="flex items-center justify-between gap-2 mt-3">
+                  <div className="flex items-center justify-between gap-2 pt-1">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border shrink-0 ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border shrink-0 ${
                           pay.method === 'bkash'
-                            ? 'bg-pink-50 text-pink-800 border-pink-200'
+                            ? 'bg-pink-50 text-pink-700 border-pink-200'
                             : pay.method === 'nagad'
-                            ? 'bg-orange-50 text-orange-800 border-orange-200'
+                            ? 'bg-orange-50 text-orange-700 border-orange-200'
                             : pay.method === 'rocket'
-                            ? 'bg-purple-50 text-purple-800 border-purple-200'
+                            ? 'bg-purple-50 text-purple-700 border-purple-200'
                             : pay.method === 'bank'
-                            ? 'bg-blue-50 text-blue-800 border-blue-200'
-                            : 'bg-emerald-50 text-emerald-900 border-emerald-200'
+                            ? 'bg-blue-50 text-blue-700 border-blue-200'
+                            : 'bg-emerald-50 text-emerald-800 border-emerald-200'
                         }`}
                       >
                         {pay.method === 'cash'
@@ -341,16 +328,16 @@ export default function PaymentsPage() {
                           ? '🚀 রকেট'
                           : '🏦 ব্যাংক'}
                       </span>
-                      <span className="text-[13px] text-slate-800 font-semibold truncate">
+                      <span className="text-xs text-slate-600 font-medium truncate">
                         {pay.collectedBy}
                       </span>
                     </div>
 
                     <button
                       onClick={() => handleOpenReceipt(pay)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[42px] bg-[#F0FDF4] hover:bg-emerald-100 text-[#065F46] border-[1.5px] border-[#0D8A62] rounded-xl font-bold text-[13px] transition shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl font-bold text-xs transition shrink-0"
                     >
-                      <FileText className="w-4 h-4" />
+                      <FileText className="w-3.5 h-3.5" />
                       <span>রসিদ দেখুন</span>
                     </button>
                   </div>
