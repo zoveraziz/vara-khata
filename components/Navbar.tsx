@@ -7,6 +7,7 @@ import { useApp } from '@/context/AppContext';
 import { useAuth, UserRole } from '@/context/AuthContext';
 import BrandLogo from '@/components/BrandLogo';
 import PwaInstallButton from '@/components/PwaInstallButton';
+import ThemeToggle from '@/components/ThemeToggle';
 import { toBn } from '@/lib/bengali';
 import {
   Building2,
@@ -165,7 +166,7 @@ export default function Navbar() {
                 </button>
 
                 <Link href="/dashboard" className="flex md:hidden items-center group">
-                  <BrandLogo size="md" showSubtitle={true} />
+                  <BrandLogo size="sm" showSubtitle={true} />
                 </Link>
 
                 {(() => {
@@ -302,6 +303,9 @@ export default function Navbar() {
                     </button>
                   );
                 })()}
+
+                {/* Dark / Light Mode Toggle */}
+                <ThemeToggle />
 
                 {/* User Profile & Logout */}
                 <div className="flex items-center gap-2 pl-2 border-l border-slate-300">

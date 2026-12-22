@@ -166,3 +166,223 @@ body {
   border: none !important;
   box-shadow: none !important;
 }
+
+/* ==============================================================================
+   Executive Charcoal-Navy Dark Mode (html.dark)
+   Default Light Mode is 100% untouched. Printable Receipts & Police Forms stay pure white!
+   ============================================================================== */
+html.dark {
+  color-scheme: dark;
+  --background: #0b1120;
+  --foreground: #f8fafc;
+}
+
+html.dark body {
+  background-color: #0b1120 !important;
+  color: #f8fafc !important;
+}
+
+/* Main canvases & light section bands */
+html.dark main,
+html.dark .bg-slate-50,
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/90,
+html.dark .bg-slate-100\/80,
+html.dark .bg-slate-100\/70,
+html.dark .bg-slate-50\/90,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-50\/75,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/50,
+html.dark .bg-\[\#F8FAFC\],
+html.dark .bg-\[\#F3F8FF\],
+html.dark .from-blue-50\/90 {
+  background-color: #0f172a !important;
+  background-image: none !important;
+}
+
+/* Cards, Headers, Sidebars, Modals, Inputs (excluding official printable white sheets) */
+html.dark header:not(.printable-receipt-card *),
+html.dark aside,
+html.dark footer,
+html.dark .bg-white:not(:where(.printable-receipt-card, .printable-receipt-card *, .printable-police-card, .printable-police-card *, .printable-statement-card, .printable-statement-card *, .from-emerald-800 button, .from-emerald-800 a, .from-emerald-900 button, .from-emerald-900 a)),
+html.dark .md\:bg-white:not(.printable-receipt-card):not(.printable-receipt-card *),
+html.dark .bg-white\/95:not(.printable-receipt-card *),
+html.dark .bg-white\/90:not(.printable-receipt-card *),
+html.dark .bg-white\/80:not(.printable-receipt-card *) {
+  background-color: #111827 !important;
+}
+
+/* Hero top prism section in dark mode */
+html.dark .vk-hero-prism {
+  background: radial-gradient(ellipse 60% 55% at 88% 12%, rgba(16, 185, 129, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 10% 88%, rgba(59, 130, 246, 0.14) 0%, transparent 65%),
+    #0b1120 !important;
+}
+html.dark .vk-hero-grid {
+  opacity: 0.14 !important;
+}
+
+/* Subtle alternating ledger rows & table headers */
+html.dark thead tr,
+html.dark .bg-slate-200\/75 {
+  background-color: #1e293b !important;
+}
+html.dark .bg-slate-50\/75:not(.printable-receipt-card *),
+html.dark .bg-slate-50\/90:not(.printable-receipt-card *) {
+  background-color: #172033 !important;
+}
+
+/* Borders */
+html.dark .border-slate-100:not(.printable-receipt-card *),
+html.dark .border-slate-200:not(.printable-receipt-card *),
+html.dark .border-slate-200\/90:not(.printable-receipt-card *),
+html.dark .border-slate-200\/80:not(.printable-receipt-card *),
+html.dark .border-slate-200\/70:not(.printable-receipt-card *),
+html.dark .border-slate-300:not(.printable-receipt-card *),
+html.dark .border-gray-100:not(.printable-receipt-card *),
+html.dark .border-gray-200:not(.printable-receipt-card *),
+html.dark .border-gray-300:not(.printable-receipt-card *),
+html.dark .border-blue-200\/80:not(.printable-receipt-card *) {
+  border-color: #293548 !important;
+}
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200\/60 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #263246 !important;
+}
+
+/* Typography Hierarchy in Dark Mode */
+html.dark .text-slate-950:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-slate-900:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-gray-900:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-black:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-\[\#0F4A34\]:not(.printable-receipt-card *) {
+  color: #f8fafc !important;
+}
+
+html.dark .text-slate-800:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-gray-800:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-slate-700:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-gray-700:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *) {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-600:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-slate-500:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-gray-600:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
+html.dark .text-gray-500:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *) {
+  color: #94a3b8 !important;
+}
+
+/* Brand & Status Colors Readable on Dark Surfaces */
+html.dark .text-emerald-950:not(.printable-receipt-card *),
+html.dark .text-emerald-900:not(.printable-receipt-card *),
+html.dark .text-emerald-800:not(.printable-receipt-card *),
+html.dark .text-emerald-700:not(.printable-receipt-card *) {
+  color: #34d399 !important;
+}
+
+html.dark .text-rose-800:not(.printable-receipt-card *),
+html.dark .text-rose-700:not(.printable-receipt-card *),
+html.dark .text-rose-600:not(.printable-receipt-card *) {
+  color: #fb7185 !important;
+}
+
+html.dark .text-amber-950:not(.printable-receipt-card *),
+html.dark .text-amber-900:not(.printable-receipt-card *),
+html.dark .text-amber-800:not(.printable-receipt-card *),
+html.dark .text-amber-700:not(.printable-receipt-card *) {
+  color: #fbbf24 !important;
+}
+
+html.dark .text-blue-900:not(.printable-receipt-card *),
+html.dark .text-blue-800:not(.printable-receipt-card *),
+html.dark .text-blue-700:not(.printable-receipt-card *) {
+  color: #60a5fa !important;
+}
+
+html.dark .text-pink-800:not(.printable-receipt-card *),
+html.dark .text-pink-700:not(.printable-receipt-card *) {
+  color: #f472b6 !important;
+}
+
+/* Soft Status Tints in Dark Mode */
+html.dark .bg-emerald-50:not(.printable-receipt-card *),
+html.dark .bg-emerald-50\/55:not(.printable-receipt-card *),
+html.dark .bg-emerald-50\/60:not(.printable-receipt-card *),
+html.dark .bg-emerald-50\/70:not(.printable-receipt-card *),
+html.dark .bg-emerald-100:not(.printable-receipt-card *) {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+html.dark .bg-rose-50:not(.printable-receipt-card *),
+html.dark .bg-rose-50\/70:not(.printable-receipt-card *),
+html.dark .bg-rose-50\/40:not(.printable-receipt-card *),
+html.dark .bg-rose-100:not(.printable-receipt-card *) {
+  background-color: rgba(244, 63, 94, 0.15) !important;
+  border-color: rgba(244, 63, 94, 0.32) !important;
+}
+
+html.dark .bg-amber-50:not(.printable-receipt-card *),
+html.dark .bg-amber-50\/50:not(.printable-receipt-card *),
+html.dark .bg-amber-100:not(.printable-receipt-card *) {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(245, 158, 11, 0.32) !important;
+}
+
+html.dark .bg-blue-50:not(.printable-receipt-card *),
+html.dark .bg-blue-100:not(.printable-receipt-card *) {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+  border-color: rgba(59, 130, 246, 0.32) !important;
+}
+
+html.dark .bg-purple-50:not(.printable-receipt-card *),
+html.dark .bg-purple-100:not(.printable-receipt-card *) {
+  background-color: rgba(168, 85, 247, 0.15) !important;
+  border-color: rgba(168, 85, 247, 0.32) !important;
+}
+
+html.dark .bg-pink-50:not(.printable-receipt-card *) {
+  background-color: rgba(236, 72, 153, 0.15) !important;
+  border-color: rgba(236, 72, 153, 0.32) !important;
+}
+
+/* Inputs, Selects, Textareas in Dark Mode */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not(.printable-receipt-card *),
+html.dark select:not(.printable-receipt-card *),
+html.dark textarea:not(.printable-receipt-card *) {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Keep white CTA buttons inside dark emerald banners crisp */
+html.dark .from-emerald-800 button.bg-white,
+html.dark .from-emerald-800 a.bg-white,
+html.dark .from-emerald-900 button.bg-white,
+html.dark .from-emerald-900 a.bg-white {
+  background-color: #ffffff !important;
+  color: #064e3b !important;
+}
+html.dark .from-emerald-800 button.bg-white *,
+html.dark .from-emerald-800 a.bg-white *,
+html.dark .from-emerald-900 button.bg-white *,
+html.dark .from-emerald-900 a.bg-white * {
+  color: #064e3b !important;
+}
+
+/* Official Printable Receipts & Police Forms ALWAYS Stay Pure White Paper */
+html.dark .printable-receipt-card,
+html.dark .printable-police-card,
+html.dark .printable-statement-card {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}

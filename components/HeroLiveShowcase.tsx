@@ -13,8 +13,8 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
   const { content: siteContent } = useSiteContent();
 
   return (
-    <div className="w-full">
-      {/* Showcase Stage Card (Flush-Aligned on Mobile & Unified max-w-7xl on Desktop) */}
+    <div className="max-w-5xl mx-auto">
+      {/* Showcase Stage Card (Flush-Aligned on Mobile, Centered max-w-5xl Stage on Desktop) */}
       <div className="relative md:rounded-3xl md:bg-white md:border md:border-slate-200/90 md:shadow-[0_4px_16px_rgba(15,23,42,0.05)] md:p-7 md:overflow-hidden">
         {/* VIEW 1: Landlord Dashboard Preview (Original Clean Style + 100% Exact Arithmetic) */}
         {heroView === 'dashboard' && (
@@ -132,52 +132,47 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
                       </span>
                     </div>
 
-                    {/* 2-Column Compact Receipt Breakdown */}
-                    <div className="bg-slate-50/90 rounded-xl border border-slate-200 overflow-hidden">
-                      <div className="divide-y divide-slate-200/70">
-                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                          <span className="font-semibold text-slate-700">মূল ভাড়া</span>
-                          <span className="font-display font-bold text-[14.5px] text-slate-950 whitespace-nowrap">
-                            {row.rent}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                          <span className="font-semibold text-slate-700">{row.elecLabel}</span>
-                          <span className="font-display font-bold text-[14.5px] text-emerald-800 whitespace-nowrap">
-                            {row.elec}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                          <span className="font-semibold text-slate-700">গ্যাস ও সার্ভিস</span>
-                          <span className="font-display font-bold text-[14.5px] text-slate-950 whitespace-nowrap">
-                            {row.utility}
-                          </span>
-                        </div>
+                    {/* Smooth Uniform 1px Soft-Ledger Breakdown */}
+                    <div className="rounded-xl border border-slate-200/80 overflow-hidden divide-y divide-slate-200/60">
+                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-white">
+                        <span className="font-medium text-slate-600">মূল ভাড়া</span>
+                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                          {row.rent}
+                        </span>
                       </div>
-
-                      <div className="border-t-2 border-slate-200 bg-white divide-y divide-slate-100">
-                        <div
-                          className={`flex items-center justify-between px-3.5 py-2 text-[14px] ${
-                            row.isDue ? 'bg-rose-50/70' : 'bg-emerald-50/45'
+                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-slate-50/75">
+                        <span className="font-medium text-slate-600">{row.elecLabel}</span>
+                        <span className="font-display font-semibold text-[14.5px] text-emerald-800 whitespace-nowrap">
+                          {row.elec}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-white">
+                        <span className="font-medium text-slate-600">গ্যাস ও সার্ভিস</span>
+                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                          {row.utility}
+                        </span>
+                      </div>
+                      <div
+                        className={`flex items-center justify-between px-3.5 py-2 text-[14px] ${
+                          row.isDue ? 'bg-rose-50/70' : 'bg-emerald-50/55'
+                        }`}
+                      >
+                        <span className="font-semibold text-slate-900">মোট বিল</span>
+                        <span
+                          className={`font-display font-bold text-[15.5px] whitespace-nowrap ${
+                            row.isDue ? 'text-rose-700' : 'text-slate-950'
                           }`}
                         >
-                          <span className="font-bold text-slate-950">মোট বিল</span>
-                          <span
-                            className={`font-display font-extrabold text-[16px] whitespace-nowrap ${
-                              row.isDue ? 'text-rose-700' : 'text-slate-950'
-                            }`}
-                          >
-                            {row.total}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                          <span className="font-semibold text-slate-700">পেমেন্ট মাধ্যম</span>
-                          <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg font-bold text-xs border ${row.methodStyle}`}
-                          >
-                            {row.method}
-                          </span>
-                        </div>
+                          {row.total}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-white">
+                        <span className="font-medium text-slate-600">পেমেন্ট মাধ্যম</span>
+                        <span
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg font-bold text-xs border ${row.methodStyle}`}
+                        >
+                          {row.method}
+                        </span>
                       </div>
                     </div>
                   </div>

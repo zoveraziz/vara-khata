@@ -31,6 +31,7 @@ import BrandLogo from '@/components/BrandLogo';
 import PwaInstallButton from '@/components/PwaInstallButton';
 import SocialLinksBar from '@/components/SocialLinksBar';
 import HeroLiveShowcase from '@/components/HeroLiveShowcase';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function HomePage() {
   const { content: siteContent } = useSiteContent();
@@ -117,6 +118,9 @@ export default function HomePage() {
               <span>{lang === 'bn' ? 'বাং | EN' : 'EN | বাং'}</span>
             </button>
 
+            {/* Tab 4.5: Dark / Light Theme Toggle */}
+            <ThemeToggle className="h-[38px] w-[38px]" />
+
             {/* Tab 5: Login Button */}
             <Link
               href="/login"
@@ -129,6 +133,7 @@ export default function HomePage() {
 
           {/* Medium Screens & Mobile Actions */}
           <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle className="h-[34px] w-[34px] p-1.5" />
             <Link
               href="/login"
               className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 transition-all shadow-sm flex items-center gap-1"
@@ -227,7 +232,7 @@ export default function HomePage() {
       <section className="relative bg-white border-b border-slate-200/90 overflow-hidden z-10">
         {/* Top Prism + Check Grid Wrapper (Covers ONLY Headline, CTAs & Landlord Photo) */}
         <div
-          className="relative pt-8 sm:pt-10 md:pt-10 pb-12 sm:pb-14 border-b border-slate-200/80 overflow-hidden"
+          className="vk-hero-prism relative pt-8 sm:pt-10 md:pt-10 pb-12 sm:pb-14 border-b border-slate-200/80 overflow-hidden"
           style={{
             background:
               'radial-gradient(ellipse 60% 65% at 88% 15%, rgba(37, 99, 235, 0.13) 0%, transparent 65%), radial-gradient(ellipse 55% 60% at 10% 85%, rgba(13, 148, 136, 0.12) 0%, transparent 65%), #ffffff',
@@ -236,7 +241,7 @@ export default function HomePage() {
           {/* Subtle 44px × 44px Architectural Check Grid with Smooth Fade */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 pointer-events-none"
+            className="vk-hero-grid absolute inset-0 pointer-events-none"
             style={{
               backgroundImage:
                 'linear-gradient(to right, rgba(203, 213, 225, 0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(203, 213, 225, 0.65) 1px, transparent 1px)',
@@ -397,7 +402,7 @@ export default function HomePage() {
 
       {/* 3.2 Band 2: Light Ice-Blue/Indigo Band — Before vs After (Right below Dashboard Showcase!) */}
       <section id="comparison" className="py-16 sm:py-20 bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-sky-50/85 border-b border-slate-200/90 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-slate-800 text-xs font-bold border border-slate-200/90 shadow-2xs">
               {siteContent.comparison.badge}
@@ -479,7 +484,7 @@ export default function HomePage() {
 
       {/* 3.5 Band 3: Light Silver Band — 8 Core Features (2-Column Wide Cards + Green Conversion CTA Strip) */}
       <section id="features" className="scroll-mt-20 py-16 sm:py-20 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto mb-10 space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-emerald-900 text-xs font-semibold border border-slate-200/90 shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
@@ -638,7 +643,7 @@ export default function HomePage() {
 
       {/* 4. Band 4: Pure White Band — How it Works (Soft Ice-Blue-White Cards + Hover Elevation) */}
       <section className="py-20 sm:py-24 bg-white border-b border-slate-200/90 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200/80">
@@ -688,7 +693,7 @@ export default function HomePage() {
       {/* 5.5 Band 5: Light Silver Band — NRB Landlords Banner */}
       {siteContent.nrb && (
         <section className="py-10 sm:py-12 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="rounded-3xl py-5 sm:py-6 px-6 sm:px-8 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-950 text-white shadow-[0_8px_24px_rgba(15,23,42,0.12)] border border-emerald-700/60 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col sm:flex-row items-center justify-between gap-5 relative overflow-hidden">
               <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 transform skew-x-12 pointer-events-none"></div>
 
@@ -721,7 +726,7 @@ export default function HomePage() {
 
       {/* 6. Band 6: Pure White Band — Pricing Matrix (Silver-White & Ice-Blue-White Cards + 1px Thin Borders + Hover Elevation) */}
       <section id="pricing" className="py-20 sm:py-24 relative z-10 bg-white border-b border-slate-200/90">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header with Badge and Centered Value Banner */}
           <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14 space-y-4">
@@ -863,7 +868,7 @@ export default function HomePage() {
 
       {/* 9. Band 8: Pure White Band — Final High-Impact CTA Banner */}
       <section className="py-12 sm:py-16 relative z-10 bg-white border-b border-slate-200/90">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl py-7 sm:py-9 px-6 sm:px-12 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-950 text-center space-y-4 sm:space-y-5 shadow-[0_8px_24px_rgba(15,23,42,0.12)] border border-emerald-700/60 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden">
             <div className="max-w-4xl mx-auto relative z-10">
               {siteContent.finalCta.title ? (

@@ -385,73 +385,67 @@ export default function DashboardPage() {
                     <div className="shrink-0">{getStatusBadge(bill.status)}</div>
                   </div>
 
-                  {/* Compact 2-Column Receipt Ledger (3-Tier Refined Hierarchy) */}
-                  <div className="bg-slate-50/90 rounded-xl border border-slate-200 overflow-hidden">
-                    <div className="divide-y divide-slate-200/70">
-                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                        <span className="font-medium text-slate-600">মূল ভাড়া</span>
-                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
-                          ৳ {toBn(bill.baseRent)}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                        <span className="font-medium text-slate-600">বিদ্যুৎ</span>
-                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
-                          ৳ {toBn(bill.electricityBill)}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                        <span className="font-medium text-slate-600">গ্যাস ও কমন</span>
-                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
-                          ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
-                        </span>
-                      </div>
-                      {(bill.parkingBill || 0) > 0 && (
-                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                          <span className="font-medium text-slate-600">পার্কিং ভাড়া</span>
-                          <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
-                            ৳ {toBn(bill.parkingBill || 0)}
-                          </span>
-                        </div>
-                      )}
-                      {bill.previousDue > 0 && (
-                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                          <span className="font-medium text-rose-700">পূর্বের বকেয়া</span>
-                          <span className="font-display font-semibold text-[14.5px] text-rose-700 whitespace-nowrap">
-                            + ৳ {toBn(bill.previousDue)}
-                          </span>
-                        </div>
-                      )}
+                  {/* Smooth Uniform 1px Soft-Ledger Table (Zero Harsh Dividers) */}
+                  <div className="rounded-xl border border-slate-200/80 overflow-hidden divide-y divide-slate-200/60">
+                    <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-white">
+                      <span className="font-medium text-slate-600">মূল ভাড়া</span>
+                      <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                        ৳ {toBn(bill.baseRent)}
+                      </span>
                     </div>
-
-                    {/* Totals Section (Bold & Distinct) */}
-                    <div className="border-t-2 border-slate-200 bg-white divide-y divide-slate-100">
-                      <div className="flex items-center justify-between px-3.5 py-2 text-[14px]">
-                        <span className="font-semibold text-slate-800">মোট বিল</span>
-                        <span className="font-display font-bold text-[15.5px] text-slate-950 whitespace-nowrap">
-                          ৳ {toBn(bill.totalAmount)}
+                    <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-slate-50/75">
+                      <span className="font-medium text-slate-600">বিদ্যুৎ</span>
+                      <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                        ৳ {toBn(bill.electricityBill)}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-white">
+                      <span className="font-medium text-slate-600">গ্যাস ও কমন</span>
+                      <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                        ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
+                      </span>
+                    </div>
+                    {(bill.parkingBill || 0) > 0 && (
+                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-slate-50/75">
+                        <span className="font-medium text-slate-600">পার্কিং ভাড়া</span>
+                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                          ৳ {toBn(bill.parkingBill || 0)}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between px-3.5 py-2 text-[14px]">
-                        <span className="font-semibold text-slate-800">আদায়</span>
-                        <span className="font-display font-bold text-[15.5px] text-emerald-700 whitespace-nowrap">
-                          ৳ {toBn(bill.paidAmount)}
+                    )}
+                    {bill.previousDue > 0 && (
+                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-rose-50/40">
+                        <span className="font-medium text-rose-700">পূর্বের বকেয়া</span>
+                        <span className="font-display font-semibold text-[14.5px] text-rose-700 whitespace-nowrap">
+                          + ৳ {toBn(bill.previousDue)}
                         </span>
                       </div>
-                      <div
-                        className={`flex items-center justify-between px-3.5 py-2.5 text-[14px] ${
-                          bill.dueAmount > 0 ? 'bg-rose-50/75' : 'bg-emerald-50/55'
+                    )}
+                    <div className="flex items-center justify-between px-3.5 py-2 text-[14px] bg-slate-50/90">
+                      <span className="font-semibold text-slate-800">মোট বিল</span>
+                      <span className="font-display font-bold text-[15.5px] text-slate-950 whitespace-nowrap">
+                        ৳ {toBn(bill.totalAmount)}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between px-3.5 py-2 text-[14px] bg-white">
+                      <span className="font-semibold text-slate-800">আদায়</span>
+                      <span className="font-display font-bold text-[15.5px] text-emerald-700 whitespace-nowrap">
+                        ৳ {toBn(bill.paidAmount)}
+                      </span>
+                    </div>
+                    <div
+                      className={`flex items-center justify-between px-3.5 py-2.5 text-[14px] ${
+                        bill.dueAmount > 0 ? 'bg-rose-50/70' : 'bg-emerald-50/55'
+                      }`}
+                    >
+                      <span className="font-semibold text-slate-900">বাকি</span>
+                      <span
+                        className={`font-display font-bold text-[16.5px] whitespace-nowrap ${
+                          bill.dueAmount > 0 ? 'text-rose-600' : 'text-emerald-800'
                         }`}
                       >
-                        <span className="font-semibold text-slate-900">বাকি</span>
-                        <span
-                          className={`font-display font-bold text-[16.5px] whitespace-nowrap ${
-                            bill.dueAmount > 0 ? 'text-rose-600' : 'text-emerald-800'
-                          }`}
-                        >
-                          ৳ {toBn(bill.dueAmount)}
-                        </span>
-                      </div>
+                        ৳ {toBn(bill.dueAmount)}
+                      </span>
                     </div>
                   </div>
 
@@ -701,18 +695,18 @@ export default function DashboardPage() {
                     </span>
                   </div>
 
-                  <div className="bg-slate-50/90 border border-slate-200 rounded-xl divide-y divide-slate-200/70 text-[13px]">
-                    <div className="flex items-center justify-between px-3 py-1.5 gap-2">
-                      <span className="font-semibold text-slate-700">রসিদ নং</span>
-                      <span className="font-bold text-slate-950">{toBnRaw(pay.receiptNo)}</span>
+                  <div className="rounded-xl border border-slate-200/80 overflow-hidden divide-y divide-slate-200/60 text-[13px]">
+                    <div className="flex items-center justify-between px-3 py-2 gap-2 bg-white">
+                      <span className="font-medium text-slate-600">রসিদ নং</span>
+                      <span className="font-semibold text-slate-900">{toBnRaw(pay.receiptNo)}</span>
                     </div>
-                    <div className="flex items-center justify-between px-3 py-1.5 gap-2">
-                      <span className="font-semibold text-slate-700">তারিখ ও গ্রহণকারী</span>
-                      <span className="font-bold text-slate-950">{toBnRaw(pay.date)} • {pay.collectedBy}</span>
+                    <div className="flex items-center justify-between px-3 py-2 gap-2 bg-slate-50/75">
+                      <span className="font-medium text-slate-600">তারিখ ও গ্রহণকারী</span>
+                      <span className="font-semibold text-slate-900">{toBnRaw(pay.date)} • {pay.collectedBy}</span>
                     </div>
                     {pay.remarks && (
-                      <div className="px-3 py-1.5 text-[12.5px] text-slate-800 font-medium leading-relaxed">
-                        <span className="font-bold text-slate-900">নোট: </span>
+                      <div className="px-3 py-2 text-[12.5px] text-slate-700 font-medium leading-relaxed bg-white">
+                        <span className="font-semibold text-slate-800">নোট: </span>
                         {pay.remarks}
                       </div>
                     )}

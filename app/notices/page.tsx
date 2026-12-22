@@ -457,10 +457,10 @@ export default function NoticesAndParkingPage() {
                         </span>
                       </div>
 
-                      {/* Clean 2-Column Ledger Box */}
-                      <div className="bg-slate-50/90 rounded-xl border border-slate-200 divide-y divide-slate-200/70 text-[13.5px]">
-                        <div className="flex justify-between items-center px-3 py-2">
-                          <span className="text-slate-700 font-semibold">মাসিক পার্কিং ভাড়া</span>
+                      {/* Smooth Uniform 1px Soft-Ledger Box */}
+                      <div className="rounded-xl border border-slate-200/80 overflow-hidden divide-y divide-slate-200/60 text-[13.5px]">
+                        <div className="flex justify-between items-center px-3 py-2 bg-white">
+                          <span className="text-slate-600 font-medium">মাসিক পার্কিং ভাড়া</span>
                           <span className="font-display font-bold text-[15px] text-slate-950">
                             ৳ {toBn(slot.monthlyRent)}
                           </span>
@@ -468,32 +468,32 @@ export default function NoticesAndParkingPage() {
                         {slot.status === 'occupied' ? (
                           <>
                             {slot.ownerName && (
-                              <div className="flex justify-between items-center px-3 py-2 gap-2">
-                                <span className="text-slate-700 font-semibold shrink-0">গাড়ির মালিক</span>
-                                <span className="font-bold text-slate-950 text-right truncate">{slot.ownerName}</span>
+                              <div className="flex justify-between items-center px-3 py-2 gap-2 bg-slate-50/75">
+                                <span className="text-slate-600 font-medium shrink-0">গাড়ির মালিক</span>
+                                <span className="font-semibold text-slate-900 text-right truncate">{slot.ownerName}</span>
                               </div>
                             )}
                             {slot.flatName && (
-                              <div className="flex justify-between items-center px-3 py-2 gap-2">
-                                <span className="text-slate-700 font-semibold shrink-0">ঠিকানা / পরিচয়</span>
-                                <span className="font-bold text-emerald-800 text-right truncate">{slot.flatName}</span>
+                              <div className="flex justify-between items-center px-3 py-2 gap-2 bg-white">
+                                <span className="text-slate-600 font-medium shrink-0">ঠিকানা / পরিচয়</span>
+                                <span className="font-semibold text-emerald-800 text-right truncate">{slot.flatName}</span>
                               </div>
                             )}
                             {slot.vehicleNo && (
-                              <div className="flex justify-between items-center px-3 py-2 gap-2">
-                                <span className="text-slate-700 font-semibold shrink-0">গাড়ির নম্বর</span>
-                                <span className="font-bold text-slate-900 text-right truncate">{slot.vehicleNo}</span>
+                              <div className="flex justify-between items-center px-3 py-2 gap-2 bg-slate-50/75">
+                                <span className="text-slate-600 font-medium shrink-0">গাড়ির নম্বর</span>
+                                <span className="font-semibold text-slate-900 text-right truncate">{slot.vehicleNo}</span>
                               </div>
                             )}
                             {slot.phone && (
-                              <div className="flex justify-between items-center px-3 py-2 gap-2">
-                                <span className="text-slate-700 font-semibold shrink-0">মোবাইল</span>
-                                <span className="font-bold text-slate-900">{toBnRaw(slot.phone)}</span>
+                              <div className="flex justify-between items-center px-3 py-2 gap-2 bg-white">
+                                <span className="text-slate-600 font-medium shrink-0">মোবাইল</span>
+                                <span className="font-semibold text-slate-900">{toBnRaw(slot.phone)}</span>
                               </div>
                             )}
                           </>
                         ) : (
-                          <p className="text-xs text-amber-900 font-semibold px-3 py-2.5">
+                          <p className="text-xs text-amber-900 font-medium px-3 py-2.5 bg-amber-50/50">
                             এই পার্কিং স্লটটি বর্তমানে বহিরাগতদের ভাড়া দেওয়ার জন্য খালি রয়েছে।
                           </p>
                         )}
