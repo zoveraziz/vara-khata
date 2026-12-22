@@ -22,6 +22,7 @@ import {
   Sparkles,
   Landmark,
   FileText,
+  Car,
 } from 'lucide-react';
 
 const CATEGORY_META: Record<
@@ -72,6 +73,7 @@ export default function ExpensesPage() {
     flats,
     payments,
     expenses,
+    parkingSlots,
     addExpense,
     deleteExpense,
   } = useApp();
@@ -102,7 +104,12 @@ export default function ExpensesPage() {
     return flat?.propertyId === activePropertyId;
   });
 
-  const totalIncome = propertyPayments.reduce((sum, p) => sum + (p.amount || 0), 0);
+  const paidExternalParking = parkingSlots.filter(
+    (s) => s.propertyId === activePropertyId && s.status === 'occupied' && s.paymentStatus === 'paid'
+  );
+  const rentIncome = propertyPayments.reduce((sum, p) => sum + (p.amount || 0), 0);
+  const externalParkingIncome = paidExternalParking.reduce((sum, s) => sum + (s.monthlyRent || 0), 0);
+  const totalIncome = rentIncome + externalParkingIncome;
   const totalExpense = propertyExpenses.reduce((sum, e) => sum + (e.amount || 0), 0);
   const netProfit = totalIncome - totalExpense;
 
@@ -134,6 +141,9 @@ export default function ExpensesPage() {
   propertyPayments.forEach((p) => {
     if (p.date && p.date.length >= 7) monthKeys.add(p.date.slice(0, 7));
   });
+  paidExternalParking.forEach((s) => {
+    if (s.lastPaidDate && s.lastPaidDate.length >= 7) monthKeys.add(s.lastPaidDate.slice(0, 7));
+  });
   propertyExpenses.forEach((e) => {
     if (e.date && e.date.length >= 7) monthKeys.add(e.date.slice(0, 7));
   });
@@ -153,13 +163,17 @@ export default function ExpensesPage() {
   const monthlySummary = Array.from(monthKeys)
     .sort((a, b) => b.localeCompare(a))
     .map((ym) => {
-      const inc = propertyPayments
+      const rentInc = propertyPayments
         .filter((p) => p.date?.startsWith(ym))
         .reduce((s, p) => s + p.amount, 0);
+      const parkInc = paidExternalParking
+        .filter((s) => s.lastPaidDate?.startsWith(ym))
+        .reduce((sum, s) => sum + (s.monthlyRent || 0), 0);
+      const inc = rentInc + parkInc;
       const exp = propertyExpenses
         .filter((e) => e.date?.startsWith(ym))
         .reduce((s, e) => s + e.amount, 0);
-      return { ym, label: formatMonthKey(ym), inc, exp, net: inc - exp };
+      return { ym, label: formatMonthKey(ym), rentInc, parkInc, inc, exp, net: inc - exp };
     });
 
   const handleAddExpense = (e: React.FormEvent) => {
@@ -234,14 +248,31 @@ export default function ExpensesPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-xs sm:text-[15px] font-bold text-slate-700">মোট ভাড়া আয়</span>
+            <span className="text-xs sm:text-[15px] font-bold text-slate-700">মোট আয়</span>
             <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
               <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
           <p className="font-display text-lg sm:text-[22px] font-bold text-emerald-800 mt-2 tracking-tight whitespace-nowrap">৳ {toBn(totalIncome)}</p>
           <p className="text-[11.5px] sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
-            {toBn(propertyPayments.length)}টি পেমেন্ট
+            {externalParkingIncome > 0
+              ? `ভাড়া ৳${toBn(rentIncome)} + পার্কিং ৳${toBn(externalParkingIncome)}`
+              : `${toBn(propertyPayments.length)}টি পেমেন্ট`}
+          </p>
+        </div>
+
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="text-xs sm:text-[15px] font-bold text-slate-700">বহিরাগত পার্কিং আয়</span>
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
+              <Car className="w-4 h-4 sm:w-5 sm:h-5" />
+            </div>
+          </div>
+          <p className="font-display text-lg sm:text-[22px] font-bold text-blue-800 mt-2 tracking-tight whitespace-nowrap">
+            ৳ {toBn(externalParkingIncome)}
+          </p>
+          <p className="text-[11.5px] sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
+            {toBn(paidExternalParking.length)}টি স্লট পরিশোধিত
           </p>
         </div>
 
@@ -254,7 +285,7 @@ export default function ExpensesPage() {
           </div>
           <p className="font-display text-lg sm:text-[22px] font-bold text-rose-700 mt-2 tracking-tight whitespace-nowrap">৳ {toBn(totalExpense)}</p>
           <p className="text-[11.5px] sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
-            মেরামত ও পরিচালন
+            {toBn(propertyExpenses.length)}টি এন্ট্রি
           </p>
         </div>
 
@@ -278,21 +309,6 @@ export default function ExpensesPage() {
           </p>
           <p className="text-[11.5px] sm:text-[13px] text-emerald-800 font-semibold mt-1 truncate">
             সব খরচ বাদে
-          </p>
-        </div>
-
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
-          <div className="flex items-center justify-between gap-1.5">
-            <span className="text-xs sm:text-[15px] font-bold text-slate-700">খরচের এন্ট্রি</span>
-            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-              <Receipt className="w-4 h-4 sm:w-5 sm:h-5" />
-            </div>
-          </div>
-          <p className="font-display text-lg sm:text-[22px] font-bold text-slate-900 mt-2 tracking-tight whitespace-nowrap">
-            {toBn(propertyExpenses.length)} টি
-          </p>
-          <p className="text-[13px] text-slate-700 font-medium mt-1.5">
-            {toBn(categoryBreakdown.length)}টি খাতে নথিভুক্ত খরচ
           </p>
         </div>
       </div>
@@ -558,7 +574,12 @@ export default function ExpensesPage() {
                       <tr key={row.ym} className="hover:bg-slate-50">
                         <td className="py-3 px-3 font-extrabold text-slate-900">{row.label}</td>
                         <td className="py-3 px-3 text-right font-bold text-emerald-800">
-                          + ৳ {toBn(row.inc)}
+                          <div>+ ৳ {toBn(row.inc)}</div>
+                          {row.parkInc > 0 && (
+                            <div className="text-[11px] font-semibold text-blue-700">
+                              (বহিরাগত পার্কিং: ৳{toBn(row.parkInc)})
+                            </div>
+                          )}
                         </td>
                         <td className="py-3 px-3 text-right font-bold text-rose-700">
                           - ৳ {toBn(row.exp)}

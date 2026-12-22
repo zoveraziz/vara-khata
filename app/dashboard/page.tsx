@@ -39,6 +39,7 @@ export default function DashboardPage() {
     tenants,
     bills,
     payments,
+    parkingSlots,
     addProperty,
     generateMonthlyBills,
     reminderSettings,
@@ -98,6 +99,9 @@ export default function DashboardPage() {
   const vacantCount = propertyFlats.filter((f) => f.status === 'vacant').length;
   const unpaidBillsCount = propertyBills.filter((b) => b.dueAmount > 0).length;
   const paidBillsCount = propertyBills.filter((b) => b.dueAmount === 0).length;
+  const externalParkingIncome = parkingSlots
+    .filter((s) => s.propertyId === activePropertyId && s.status === 'occupied' && s.paymentStatus === 'paid')
+    .reduce((sum, s) => sum + (s.monthlyRent || 0), 0);
   const propertyFlatIds = new Set(propertyFlats.map((f) => f.id));
   const propertyPayments = payments.filter((p) => propertyFlatIds.has(p.flatId));
 
@@ -235,6 +239,11 @@ export default function DashboardPage() {
             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
             <span>আদায়: {toBn(collectionRate)}%</span>
           </div>
+          {externalParkingIncome > 0 && (
+            <p className="mt-1 text-[11px] sm:text-xs text-blue-700 font-bold truncate">
+              + বহিরাগত পার্কিং: ৳ {toBn(externalParkingIncome)}
+            </p>
+          )}
         </div>
 
         {/* Total Due */}
