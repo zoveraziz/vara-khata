@@ -13,8 +13,8 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
   const { content: siteContent } = useSiteContent();
 
   return (
-    <div className="max-w-5xl mx-auto">
-      {/* Showcase Stage Card (Flush-Aligned on Mobile, Matte White Stage on Desktop) */}
+    <div className="w-full">
+      {/* Showcase Stage Card (Flush-Aligned on Mobile & Unified max-w-7xl on Desktop) */}
       <div className="relative md:rounded-3xl md:bg-white md:border md:border-slate-200/90 md:shadow-[0_4px_16px_rgba(15,23,42,0.05)] md:p-7 md:overflow-hidden">
         {/* VIEW 1: Landlord Dashboard Preview (Original Clean Style + 100% Exact Arithmetic) */}
         {heroView === 'dashboard' && (

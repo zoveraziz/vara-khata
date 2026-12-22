@@ -397,7 +397,7 @@ export default function HomePage() {
 
       {/* 3.2 Band 2: Light Ice-Blue/Indigo Band — Before vs After (Right below Dashboard Showcase!) */}
       <section id="comparison" className="py-16 sm:py-20 bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-sky-50/85 border-b border-slate-200/90 relative z-10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-slate-800 text-xs font-bold border border-slate-200/90 shadow-2xs">
               {siteContent.comparison.badge}
@@ -479,7 +479,7 @@ export default function HomePage() {
 
       {/* 3.5 Band 3: Light Silver Band — 8 Core Features (2-Column Wide Cards + Green Conversion CTA Strip) */}
       <section id="features" className="scroll-mt-20 py-16 sm:py-20 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto mb-10 space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-emerald-900 text-xs font-semibold border border-slate-200/90 shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
@@ -638,7 +638,7 @@ export default function HomePage() {
 
       {/* 4. Band 4: Pure White Band — How it Works (Soft Ice-Blue-White Cards + Hover Elevation) */}
       <section className="py-20 sm:py-24 bg-white border-b border-slate-200/90 relative z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto space-y-3 mb-14">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200/80">
@@ -688,7 +688,7 @@ export default function HomePage() {
       {/* 5.5 Band 5: Light Silver Band — NRB Landlords Banner */}
       {siteContent.nrb && (
         <section className="py-10 sm:py-12 bg-slate-100/80 border-b border-slate-200/90 relative z-10">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="rounded-3xl py-5 sm:py-6 px-6 sm:px-8 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-950 text-white shadow-[0_8px_24px_rgba(15,23,42,0.12)] border border-emerald-700/60 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col sm:flex-row items-center justify-between gap-5 relative overflow-hidden">
               <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-white/5 transform skew-x-12 pointer-events-none"></div>
 
@@ -721,7 +721,7 @@ export default function HomePage() {
 
       {/* 6. Band 6: Pure White Band — Pricing Matrix (Silver-White & Ice-Blue-White Cards + 1px Thin Borders + Hover Elevation) */}
       <section id="pricing" className="py-20 sm:py-24 relative z-10 bg-white border-b border-slate-200/90">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header with Badge and Centered Value Banner */}
           <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-14 space-y-4">
@@ -863,7 +863,7 @@ export default function HomePage() {
 
       {/* 9. Band 8: Pure White Band — Final High-Impact CTA Banner */}
       <section className="py-12 sm:py-16 relative z-10 bg-white border-b border-slate-200/90">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl py-7 sm:py-9 px-6 sm:px-12 bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-950 text-center space-y-4 sm:space-y-5 shadow-[0_8px_24px_rgba(15,23,42,0.12)] border border-emerald-700/60 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden">
             <div className="max-w-4xl mx-auto relative z-10">
               {siteContent.finalCta.title ? (

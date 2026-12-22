@@ -246,52 +246,52 @@ export default function ExpensesPage() {
 
       {/* Top 4 KPI Summary Cards (2x2 Compact App Grid on Mobile) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-xs sm:text-[15px] font-bold text-slate-700">মোট আয়</span>
+            <span className="text-[13px] sm:text-sm font-medium text-slate-600">মোট আয়</span>
             <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
               <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="font-display text-lg sm:text-[22px] font-bold text-emerald-800 mt-2 tracking-tight whitespace-nowrap">৳ {toBn(totalIncome)}</p>
-          <p className="text-[11.5px] sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
+          <p className="font-display text-[21px] sm:text-[25px] font-bold text-emerald-800 mt-2 tracking-tight whitespace-nowrap">৳ {toBn(totalIncome)}</p>
+          <p className="text-xs sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
             {externalParkingIncome > 0
-              ? `ভাড়া ৳${toBn(rentIncome)} + পার্কিং ৳${toBn(externalParkingIncome)}`
+              ? `ভাড়া ৳ ${toBn(rentIncome)} + পার্কিং ৳ ${toBn(externalParkingIncome)}`
               : `${toBn(propertyPayments.length)}টি পেমেন্ট`}
           </p>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-xs sm:text-[15px] font-bold text-slate-700">বহিরাগত পার্কিং আয়</span>
+            <span className="text-[13px] sm:text-sm font-medium text-slate-600">বহিরাগত পার্কিং আয়</span>
             <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
               <Car className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="font-display text-lg sm:text-[22px] font-bold text-blue-800 mt-2 tracking-tight whitespace-nowrap">
+          <p className="font-display text-[21px] sm:text-[25px] font-bold text-blue-800 mt-2 tracking-tight whitespace-nowrap">
             ৳ {toBn(externalParkingIncome)}
           </p>
-          <p className="text-[11.5px] sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
+          <p className="text-xs sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
             {toBn(paidExternalParking.length)}টি স্লট পরিশোধিত
           </p>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-xs sm:text-[15px] font-bold text-slate-700">মোট খরচ</span>
+            <span className="text-[13px] sm:text-sm font-medium text-slate-600">মোট খরচ</span>
             <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0">
               <TrendingDown className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="font-display text-lg sm:text-[22px] font-bold text-rose-700 mt-2 tracking-tight whitespace-nowrap">৳ {toBn(totalExpense)}</p>
-          <p className="text-[11.5px] sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
+          <p className="font-display text-[21px] sm:text-[25px] font-bold text-rose-700 mt-2 tracking-tight whitespace-nowrap">৳ {toBn(totalExpense)}</p>
+          <p className="text-xs sm:text-[13px] text-slate-600 font-medium mt-1 truncate">
             {toBn(propertyExpenses.length)}টি এন্ট্রি
           </p>
         </div>
 
-        <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-xs sm:text-[15px] font-bold text-slate-700">নিট লাভ</span>
+            <span className="text-[13px] sm:text-sm font-medium text-slate-600">নিট লাভ</span>
             <div
               className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 ${
                 netProfit >= 0 ? 'bg-teal-100 text-teal-800' : 'bg-rose-100 text-rose-800'
@@ -301,13 +301,13 @@ export default function ExpensesPage() {
             </div>
           </div>
           <p
-            className={`font-display text-lg sm:text-[22px] font-bold mt-2 tracking-tight whitespace-nowrap ${
-              netProfit >= 0 ? 'text-slate-900' : 'text-rose-700'
+            className={`font-display text-[21px] sm:text-[25px] font-bold mt-2 tracking-tight whitespace-nowrap ${
+              netProfit >= 0 ? 'text-slate-950' : 'text-rose-700'
             }`}
           >
             {netProfit < 0 ? '- ' : ''}৳ {toBn(Math.abs(netProfit))}
           </p>
-          <p className="text-[11.5px] sm:text-[13px] text-emerald-800 font-semibold mt-1 truncate">
+          <p className="text-xs sm:text-[13px] text-emerald-700 font-medium mt-1 truncate">
             সব খরচ বাদে
           </p>
         </div>

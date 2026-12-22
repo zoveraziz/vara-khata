@@ -178,41 +178,41 @@ export default function BillsPage() {
                     </div>
                   </div>
 
-                  {/* Compact 2-Column Receipt Ledger (Left: Labels, Right: Amounts) */}
+                  {/* Compact 2-Column Receipt Ledger (3-Tier Refined Hierarchy) */}
                   <div className="bg-slate-50/90 rounded-xl border border-slate-200 overflow-hidden">
                     <div className="divide-y divide-slate-200/70">
                       <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                        <span className="font-semibold text-slate-700">মূল ভাড়া</span>
-                        <span className="font-display font-bold text-[14.5px] text-slate-950 whitespace-nowrap">
+                        <span className="font-medium text-slate-600">মূল ভাড়া</span>
+                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
                           ৳ {toBn(bill.baseRent)}
                         </span>
                       </div>
                       <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                        <span className="font-semibold text-slate-700">
+                        <span className="font-medium text-slate-600">
                           বিদ্যুৎ ({toBn(bill.electricityUnits)} ইউনিট)
                         </span>
-                        <span className="font-display font-bold text-[14.5px] text-slate-950 whitespace-nowrap">
+                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
                           ৳ {toBn(bill.electricityBill)}
                         </span>
                       </div>
                       <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                        <span className="font-semibold text-slate-700">গ্যাস ও কমন</span>
-                        <span className="font-display font-bold text-[14.5px] text-slate-950 whitespace-nowrap">
+                        <span className="font-medium text-slate-600">গ্যাস ও কমন</span>
+                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
                           ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
                         </span>
                       </div>
                       {(bill.parkingBill || 0) > 0 && (
                         <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                          <span className="font-semibold text-slate-700">পার্কিং ভাড়া</span>
-                          <span className="font-display font-bold text-[14.5px] text-slate-950 whitespace-nowrap">
+                          <span className="font-medium text-slate-600">পার্কিং ভাড়া</span>
+                          <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
                             ৳ {toBn(bill.parkingBill || 0)}
                           </span>
                         </div>
                       )}
                       {bill.previousDue > 0 && (
                         <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
-                          <span className="font-semibold text-rose-700">পূর্বের বকেয়া</span>
-                          <span className="font-display font-bold text-[14.5px] text-rose-700 whitespace-nowrap">
+                          <span className="font-medium text-rose-700">পূর্বের বকেয়া</span>
+                          <span className="font-display font-semibold text-[14.5px] text-rose-700 whitespace-nowrap">
                             + ৳ {toBn(bill.previousDue)}
                           </span>
                         </div>
@@ -222,13 +222,13 @@ export default function BillsPage() {
                     {/* Totals Section (Bold & Distinct) */}
                     <div className="border-t-2 border-slate-200 bg-white divide-y divide-slate-100">
                       <div className="flex items-center justify-between px-3.5 py-2 text-[14px]">
-                        <span className="font-bold text-slate-900">মোট বিল</span>
+                        <span className="font-semibold text-slate-800">মোট বিল</span>
                         <span className="font-display font-bold text-[15.5px] text-slate-950 whitespace-nowrap">
                           ৳ {toBn(bill.totalAmount)}
                         </span>
                       </div>
                       <div className="flex items-center justify-between px-3.5 py-2 text-[14px]">
-                        <span className="font-bold text-slate-900">আদায়</span>
+                        <span className="font-semibold text-slate-800">আদায়</span>
                         <span className="font-display font-bold text-[15.5px] text-emerald-700 whitespace-nowrap">
                           ৳ {toBn(bill.paidAmount)}
                         </span>
@@ -238,9 +238,9 @@ export default function BillsPage() {
                           bill.dueAmount > 0 ? 'bg-rose-50/75' : 'bg-emerald-50/55'
                         }`}
                       >
-                        <span className="font-bold text-slate-950">বাকি</span>
+                        <span className="font-semibold text-slate-900">বাকি</span>
                         <span
-                          className={`font-display font-extrabold text-[16px] whitespace-nowrap ${
+                          className={`font-display font-bold text-[16.5px] whitespace-nowrap ${
                             bill.dueAmount > 0 ? 'text-rose-600' : 'text-emerald-800'
                           }`}
                         >
