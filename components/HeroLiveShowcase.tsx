@@ -47,19 +47,160 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
               </div>
             </div>
 
-            {/* Dashboard Table Mockup */}
+            {/* Dashboard Table Mockup (Clean Standalone Mobile Cards + Desktop Full Table) */}
             <div className="rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
-              <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
-                  <span className="text-xs font-black text-slate-900">{siteContent.hero.tableTitle}</span>
+              <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0" />
+                  <span className="text-xs sm:text-[13px] font-black text-slate-900 leading-snug">
+                    {siteContent.hero.tableTitle}
+                  </span>
                 </div>
-                <Link href="/dashboard?demo=true" className="text-xs font-bold text-emerald-800 hover:underline">
+                <Link href="/dashboard?demo=true" className="text-xs font-bold text-emerald-800 hover:underline whitespace-nowrap shrink-0">
                   {siteContent.hero.tableLink}
                 </Link>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* MOBILE VIEW (< md): Zero Horizontal Scroll — Standalone 2-Column Receipt Cards */}
+              <div className="md:hidden bg-slate-100/80 p-3 space-y-3">
+                {[
+                  {
+                    badge: '১এ',
+                    badgeStyle: 'bg-emerald-50 text-emerald-900 border-emerald-300',
+                    flat: 'ফ্ল্যাট ১-এ',
+                    tenant: 'মোঃ রফিকুল ইসলাম (ব্যাংকার)',
+                    rent: '৳ ১৮,০০০',
+                    elecLabel: 'বিদ্যুৎ (১২০ ইউনিট)',
+                    elec: '৳ ১,২০০',
+                    utility: '৳ ২,৫৮০',
+                    total: '৳ ২১,৭৮০',
+                    method: '💵 ক্যাশ',
+                    methodStyle: 'bg-slate-100 text-slate-800 border-slate-200',
+                    status: 'পরিশোধিত',
+                    isDue: false,
+                  },
+                  {
+                    badge: '২বি',
+                    badgeStyle: 'bg-emerald-50 text-emerald-900 border-emerald-300',
+                    flat: 'ফ্ল্যাট ২-বি',
+                    tenant: 'তানভীর আহমেদ (ব্যবসায়ী)',
+                    rent: '৳ ১৬,০০০',
+                    elecLabel: 'বিদ্যুৎ (১৩৫ ইউনিট)',
+                    elec: '৳ ১,৩৫০',
+                    utility: '৳ ২,৫৮০',
+                    total: '৳ ১৯,৯৩০',
+                    method: '📱 বিকাশ',
+                    methodStyle: 'bg-pink-50 text-pink-800 border-pink-200',
+                    status: 'পরিশোধিত',
+                    isDue: false,
+                  },
+                  {
+                    badge: '৩সি',
+                    badgeStyle: 'bg-slate-100 text-slate-800 border-slate-300',
+                    flat: 'ফ্ল্যাট ৩-সি',
+                    tenant: 'ইঞ্জি. কবির হোসেন (প্রকৌশলী)',
+                    rent: '৳ ২০,০০০',
+                    elecLabel: 'বিদ্যুৎ (১১০ ইউনিট)',
+                    elec: '৳ ১,১০০',
+                    utility: '৳ ২,৫৮০',
+                    total: '৳ ২৩,৬৮০',
+                    method: '⏳ বকেয়া',
+                    methodStyle: 'bg-rose-50 text-rose-800 border-rose-200',
+                    status: 'বকেয়া (এসএমএস)',
+                    isDue: true,
+                  },
+                ].map((row) => (
+                  <div
+                    key={row.badge}
+                    className="bg-white rounded-2xl border border-slate-300 shadow-[0_3px_10px_rgba(15,23,42,0.06)] p-3.5 space-y-2.5"
+                  >
+                    {/* Top Row: Flat Badge + Name + Status */}
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`w-9 h-9 rounded-xl border font-extrabold text-xs flex items-center justify-center shrink-0 ${row.badgeStyle}`}
+                        >
+                          {row.badge}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-bold text-[15px] text-slate-950 leading-snug truncate">
+                            {row.flat}
+                          </div>
+                          <div className="text-[12.5px] text-slate-700 font-semibold truncate">
+                            {row.tenant}
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-bold text-[11.5px] border shrink-0 whitespace-nowrap ${
+                          row.isDue
+                            ? 'bg-rose-50 text-rose-800 border-rose-200'
+                            : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        }`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            row.isDue ? 'bg-rose-600' : 'bg-emerald-600'
+                          }`}
+                        />
+                        {row.status}
+                      </span>
+                    </div>
+
+                    {/* 2-Column Compact Receipt Breakdown */}
+                    <div className="bg-slate-50/90 rounded-xl border border-slate-200 overflow-hidden">
+                      <div className="divide-y divide-slate-200/70">
+                        <div className="flex items-center justify-between px-3 py-1.5 text-[13px]">
+                          <span className="font-semibold text-slate-700">মূল ভাড়া</span>
+                          <span className="font-display font-bold text-[14px] text-slate-950 whitespace-nowrap">
+                            {row.rent}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between px-3 py-1.5 text-[13px]">
+                          <span className="font-semibold text-slate-700">{row.elecLabel}</span>
+                          <span className="font-display font-bold text-[14px] text-emerald-800 whitespace-nowrap">
+                            {row.elec}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between px-3 py-1.5 text-[13px]">
+                          <span className="font-semibold text-slate-700">গ্যাস ও সার্ভিস</span>
+                          <span className="font-display font-bold text-[14px] text-slate-950 whitespace-nowrap">
+                            {row.utility}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="border-t-2 border-slate-200 bg-white divide-y divide-slate-100">
+                        <div
+                          className={`flex items-center justify-between px-3 py-2 text-[13.5px] ${
+                            row.isDue ? 'bg-rose-50/70' : 'bg-emerald-50/45'
+                          }`}
+                        >
+                          <span className="font-bold text-slate-950">মোট বিল</span>
+                          <span
+                            className={`font-display font-extrabold text-[15.5px] whitespace-nowrap ${
+                              row.isDue ? 'text-rose-700' : 'text-slate-950'
+                            }`}
+                          >
+                            {row.total}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between px-3 py-1.5 text-[13px]">
+                          <span className="font-semibold text-slate-700">পেমেন্ট মাধ্যম</span>
+                          <span
+                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg font-bold text-xs border ${row.methodStyle}`}
+                          >
+                            {row.method}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* DESKTOP VIEW (>= md): Full 7-Column Table (Untouched) */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full min-w-[780px] whitespace-nowrap text-left text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr className="bg-slate-50/80 text-slate-700 font-bold border-b border-slate-200">
