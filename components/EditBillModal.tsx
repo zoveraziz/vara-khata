@@ -16,6 +16,7 @@ import {
   AlertCircle,
   Save,
   Lock,
+  Car,
 } from 'lucide-react';
 
 interface EditBillModalProps {
@@ -31,6 +32,7 @@ export default function EditBillModal({ bill, onClose }: EditBillModalProps) {
   const [electricityBill, setElectricityBill] = useState<number>(0);
   const [waterBill, setWaterBill] = useState<number>(0);
   const [serviceCharge, setServiceCharge] = useState<number>(0);
+  const [parkingBill, setParkingBill] = useState<number>(0);
   const [otherBill, setOtherBill] = useState<number>(0);
   const [dueDate, setDueDate] = useState<string>('');
 
@@ -41,6 +43,7 @@ export default function EditBillModal({ bill, onClose }: EditBillModalProps) {
       setElectricityBill(bill.electricityBill || 0);
       setWaterBill(bill.waterBill || 0);
       setServiceCharge(bill.serviceCharge || 0);
+      setParkingBill(bill.parkingBill || 0);
       setOtherBill(bill.otherBill || 0);
       setDueDate(bill.dueDate || '');
     }
@@ -52,7 +55,7 @@ export default function EditBillModal({ bill, onClose }: EditBillModalProps) {
   const tenant = tenants.find((t) => t.id === bill.tenantId);
 
   const newTotal =
-    baseRent + electricityBill + gasBill + waterBill + serviceCharge + otherBill + bill.previousDue;
+    baseRent + electricityBill + gasBill + waterBill + serviceCharge + parkingBill + otherBill + bill.previousDue;
   const newDue = Math.max(0, newTotal - bill.paidAmount);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -63,6 +66,7 @@ export default function EditBillModal({ bill, onClose }: EditBillModalProps) {
       electricityBill,
       waterBill,
       serviceCharge,
+      parkingBill,
       otherBill,
       dueDate,
     });
@@ -189,6 +193,21 @@ export default function EditBillModal({ bill, onClose }: EditBillModalProps) {
               />
             </div>
 
+            {/* Parking Bill */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                <Car className="w-3.5 h-3.5 text-emerald-600" />
+                <span>পার্কিং / গ্যারেজ ভাড়া (৳):</span>
+              </label>
+              <input
+                type="number"
+                min="0"
+                value={parkingBill}
+                onChange={(e) => setParkingBill(Number(e.target.value) || 0)}
+                className="w-full text-sm font-bold bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-emerald-600"
+              />
+            </div>
+
             {/* Other Bill */}
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
@@ -224,7 +243,7 @@ export default function EditBillModal({ bill, onClose }: EditBillModalProps) {
             <div className="flex justify-between items-center text-xs text-slate-600">
               <span>চলতি মাসের মোট বিল:</span>
               <span className="font-bold text-slate-900">
-                ৳ {(baseRent + electricityBill + gasBill + waterBill + serviceCharge + otherBill).toLocaleString()}
+                ৳ {(baseRent + electricityBill + gasBill + waterBill + serviceCharge + parkingBill + otherBill).toLocaleString()}
               </span>
             </div>
             {bill.previousDue > 0 && (

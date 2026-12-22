@@ -104,6 +104,8 @@ export default function ReceiptModal({
       (bill.electricityBill > 0 ? `• বিদ্যুৎ বিল (${bill.electricityUnits} ইউনিট): ৳${bill.electricityBill.toLocaleString()}\n` : '') +
       (bill.gasBill > 0 ? `• গ্যাস বিল: ৳${bill.gasBill.toLocaleString()}\n` : '') +
       (bill.waterBill + bill.serviceCharge > 0 ? `• পানি ও সার্ভিস চার্জ: ৳${(bill.waterBill + bill.serviceCharge).toLocaleString()}\n` : '') +
+      ((bill.parkingBill || 0) > 0 ? `• গ্যারেজ / পার্কিং ভাড়া: ৳${(bill.parkingBill || 0).toLocaleString()}\n` : '') +
+      (bill.otherBill > 0 ? `• অন্যান্য চার্জ: ৳${bill.otherBill.toLocaleString()}\n` : '') +
       (bill.previousDue > 0 ? `• পূর্বের বকেয়া: ৳${bill.previousDue.toLocaleString()}\n` : '') +
       `---------------------------------\n` +
       `💵 সর্বমোট প্রদেয় বিল: ৳${bill.totalAmount.toLocaleString()}\n` +
@@ -258,6 +260,22 @@ export default function ReceiptModal({
                   <td className="py-1.5 px-2 text-gray-800">পানি ও সার্ভিস চার্জ / কমন বিল</td>
                   <td className="py-1.5 px-2 text-right font-semibold">
                     ৳ {(bill.waterBill + bill.serviceCharge).toLocaleString()}
+                  </td>
+                </tr>
+              )}
+              {(bill.parkingBill || 0) > 0 && (
+                <tr>
+                  <td className="py-1.5 px-2 text-gray-800">গ্যারেজ / পার্কিং ভাড়া</td>
+                  <td className="py-1.5 px-2 text-right font-semibold">
+                    ৳ {(bill.parkingBill || 0).toLocaleString()}
+                  </td>
+                </tr>
+              )}
+              {bill.otherBill > 0 && (
+                <tr>
+                  <td className="py-1.5 px-2 text-gray-800">অন্যান্য / মেরামত চার্জ</td>
+                  <td className="py-1.5 px-2 text-right font-semibold">
+                    ৳ {bill.otherBill.toLocaleString()}
                   </td>
                 </tr>
               )}

@@ -30,6 +30,7 @@ export interface Flat {
   gasBill: number;
   waterBill: number;
   serviceCharge: number;
+  parkingBill?: number;
   status: FlatStatus;
   currentTenantId?: string;
 }
@@ -77,6 +78,7 @@ export interface Bill {
   gasBill: number;
   waterBill: number;
   serviceCharge: number;
+  parkingBill?: number;
   otherBill: number;
   previousDue: number;
   totalAmount: number;
@@ -203,12 +205,15 @@ export interface ParkingSlot {
   propertyId: string;
   slotNo: string;
   vehicleType: 'car' | 'bike';
+  renterType?: 'tenant' | 'external';
   vehicleNo?: string;
   ownerName?: string;
   phone?: string;
   flatName?: string;
   monthlyRent: number;
   status: 'occupied' | 'vacant';
+  paymentStatus?: 'paid' | 'unpaid';
+  lastPaidDate?: string;
 }
 
 export type PartnerAgentStatus = 'pending' | 'approved' | 'suspended';

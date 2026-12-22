@@ -65,6 +65,7 @@ interface AppContextType {
       gasBill: number;
       waterBill: number;
       serviceCharge: number;
+      parkingBill: number;
       otherBill: number;
       dueDate: string;
     }>
@@ -155,10 +156,11 @@ function recalculateDues(billList: Bill[]): Bill[] {
       const gasBill = b.gasBill || 0;
       const waterBill = b.waterBill || 0;
       const serviceCharge = b.serviceCharge || 0;
+      const parkingBill = b.parkingBill || 0;
       const otherBill = b.otherBill || 0;
 
       const totalAmount =
-        baseRent + electricityBill + gasBill + waterBill + serviceCharge + otherBill + runningPreviousDue;
+        baseRent + electricityBill + gasBill + waterBill + serviceCharge + parkingBill + otherBill + runningPreviousDue;
       const paidAmount = b.paidAmount || 0;
       const dueAmount = Math.max(0, totalAmount - paidAmount);
 
@@ -630,6 +632,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const gasBill = onlyBaseRent ? 0 : (existingBill ? existingBill.gasBill : (flat.gasBill || 0));
       const waterBill = onlyBaseRent ? 0 : (existingBill ? existingBill.waterBill : (flat.waterBill || 0));
       const serviceCharge = onlyBaseRent ? 0 : (existingBill ? existingBill.serviceCharge : (flat.serviceCharge || 0));
+      const parkingBill = onlyBaseRent ? 0 : (existingBill ? (existingBill.parkingBill || 0) : (flat.parkingBill || 0));
       
       const prevMeterReading = existingBill ? existingBill.prevMeterReading : (flat.lastMeterReading || 0);
       const currMeterReading = existingBill ? existingBill.currMeterReading : (flat.lastMeterReading || 0);
@@ -639,7 +642,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const otherBill = existingBill ? existingBill.otherBill : 0;
 
       const totalAmount =
-        baseRent + electricityBill + gasBill + waterBill + serviceCharge + otherBill + previousDue;
+        baseRent + electricityBill + gasBill + waterBill + serviceCharge + parkingBill + otherBill + previousDue;
 
       // Preserve already collected payments if re-generating for this month
       const paidAmount = existingBill ? existingBill.paidAmount : 0;
@@ -666,6 +669,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         gasBill,
         waterBill,
         serviceCharge,
+        parkingBill,
         otherBill,
         previousDue,
         totalAmount,
@@ -694,6 +698,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       gasBill: number;
       waterBill: number;
       serviceCharge: number;
+      parkingBill: number;
       otherBill: number;
       dueDate: string;
     }>
@@ -705,11 +710,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const gasBill = updates.gasBill !== undefined ? updates.gasBill : b.gasBill;
       const waterBill = updates.waterBill !== undefined ? updates.waterBill : b.waterBill;
       const serviceCharge = updates.serviceCharge !== undefined ? updates.serviceCharge : b.serviceCharge;
+      const parkingBill = updates.parkingBill !== undefined ? updates.parkingBill : (b.parkingBill || 0);
       const otherBill = updates.otherBill !== undefined ? updates.otherBill : b.otherBill;
       const dueDate = updates.dueDate || b.dueDate;
 
       const totalAmount =
-        baseRent + electricityBill + gasBill + waterBill + serviceCharge + otherBill + b.previousDue;
+        baseRent + electricityBill + gasBill + waterBill + serviceCharge + parkingBill + otherBill + b.previousDue;
       const dueAmount = Math.max(0, totalAmount - b.paidAmount);
       let status: PaymentStatus = 'unpaid';
       if (b.paidAmount >= totalAmount) status = 'paid';
@@ -722,6 +728,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         gasBill,
         waterBill,
         serviceCharge,
+        parkingBill,
         otherBill,
         dueDate,
         totalAmount,
@@ -746,6 +753,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         b.gasBill +
         b.waterBill +
         b.serviceCharge +
+        (b.parkingBill || 0) +
         b.otherBill +
         b.previousDue;
       const dueAmount = Math.max(0, totalAmount - b.paidAmount);

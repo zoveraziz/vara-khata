@@ -204,6 +204,14 @@ export default function BillsPage() {
                           ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
                         </span>
                       </div>
+                      {(bill.parkingBill || 0) > 0 && (
+                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
+                          <span className="font-semibold text-slate-700">পার্কিং ভাড়া</span>
+                          <span className="font-display font-bold text-[14.5px] text-slate-950 whitespace-nowrap">
+                            ৳ {toBn(bill.parkingBill || 0)}
+                          </span>
+                        </div>
+                      )}
                       {bill.previousDue > 0 && (
                         <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
                           <span className="font-semibold text-rose-700">পূর্বের বকেয়া</span>
@@ -343,11 +351,11 @@ export default function BillsPage() {
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
                         <span className="font-bold text-slate-900 text-sm">
-                          ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
+                          ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge + (bill.parkingBill || 0))}
                         </span>
                         <button
                           onClick={() => setSelectedBillForEdit(bill)}
-                          title="গ্যাস, পানি ও সার্ভিস চার্জ যোগ/এডিট করুন"
+                          title="গ্যাস, পানি, সার্ভিস চার্জ ও পার্কিং যোগ/এডিট করুন"
                           className="p-1 rounded-md text-emerald-800 bg-emerald-50 hover:bg-emerald-100 hover:text-emerald-950 border border-emerald-300 shadow-2xs print:hidden transition"
                         >
                           <PenLine className="w-3.5 h-3.5" />
@@ -355,6 +363,11 @@ export default function BillsPage() {
                       </div>
                       <div className="text-xs font-semibold text-slate-700 mt-0.5">
                         গ্যাস: ৳ {toBn(bill.gasBill)} <span className="text-slate-300">|</span> কমন: ৳ {toBn(bill.waterBill + bill.serviceCharge)}
+                        {(bill.parkingBill || 0) > 0 && (
+                          <>
+                            {' '}<span className="text-slate-300">|</span> পার্কিং: ৳ {toBn(bill.parkingBill || 0)}
+                          </>
+                        )}
                       </div>
                     </td>
 
