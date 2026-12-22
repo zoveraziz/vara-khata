@@ -443,28 +443,6 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
               </div>
             </div>
           )}
-
-          {/* Explanation Box */}
-          <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-5">
-            <h4 className="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-2 mb-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-700" />
-              <span>স্বয়ংক্রিয় ১ থেকে ৫ তারিখ ফিল্টারিং নীতি:</span>
-            </h4>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-emerald-900/90 font-medium leading-relaxed">
-              <div className="bg-white/80 p-3 rounded-xl border border-emerald-100">
-                <p className="font-bold text-emerald-950 mb-1">১. শুধুমাত্র বকেয়া তালিকা</p>
-                যেসব ভাড়াটিয়া মাসের ১ তারিখেও ভাড়া দেননি, কেবল তাঁদের মোবাইল ও হোয়াটসঅ্যাপে রিমাইন্ডার মেসেজ শিডিউল হবে।
-              </div>
-              <div className="bg-white/80 p-3 rounded-xl border border-emerald-100">
-                <p className="font-bold text-emerald-950 mb-1">২. পরিশোধের সাথে সাথে স্টপ</p>
-                ভাড়াটিয়া ভাড়া দেওয়ার পর ড্যাশবোর্ডে পেমেন্ট রেকর্ড করার সাথে সাথে তাঁকে স্বয়ংক্রিয়ভাবে তালিকা থেকে বাদ দেওয়া হয়।
-              </div>
-              <div className="bg-white/80 p-3 rounded-xl border border-emerald-100">
-                <p className="font-bold text-emerald-950 mb-1">৩. বাটন ফোনেও কার্যকরী</p>
-                এসএমএস মোড চালু রাখলে ইন্টারনেট বা স্মার্টফোন ছাড়া যেকোনো সাধারণ মোবাইল ফোনেও বাংলা মেসেজ পৌঁছে যাবে।
-              </div>
-            </div>
-          </div>
         </div>
       )}
 

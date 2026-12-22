@@ -347,11 +347,6 @@ export default function NoticesAndParkingPage() {
       {/* TAB 2: External / Non-Tenant Garage & Parking Management */}
       {activeTab === 'parking' && (
         <div className="space-y-4 sm:space-y-5 print:hidden">
-          {/* Clear Separation Info Banner */}
-          <div className="bg-blue-50/80 border border-blue-200 rounded-2xl px-4 py-3 text-xs sm:text-[13px] text-blue-950 font-medium leading-relaxed">
-            <strong className="font-bold">বহিরাগত (বাইরের) গাড়ি ও বাইক পার্কিং:</strong> এখানে শুধু ভবনের বাইরের মানুষদের গ্যারেজ ভাড়ার হিসাব রাখুন। ভবনের ফ্ল্যাট ভাড়াটিয়াদের পার্কিং ভাড়া সরাসরি <strong>ভাড়াটিয়া যোগ করার সময়</strong> ও তাদের <strong>মাসিক ফ্ল্যাট বিলেই</strong> যুক্ত থাকে।
-          </div>
-
           {/* Parking KPI Strip (2x2 on Mobile, 4-Col on Desktop) */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-xs">

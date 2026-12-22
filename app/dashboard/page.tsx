@@ -177,15 +177,15 @@ export default function DashboardPage() {
           <div>
             <div className="inline-flex items-center gap-1.5 bg-emerald-900/60 text-emerald-100 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold mb-1.5 sm:mb-2.5 border border-emerald-600/60 shadow-2xs">
               <Calendar className="w-3.5 h-3.5 text-emerald-200" />
-              <span>চলতি মাস: {currentMonthLabel}</span>
+              <span>{currentMonthLabel}</span>
             </div>
             <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-white drop-shadow-2xs">
-              {activeProperty ? activeProperty.name : 'ভাড়া খাতা — একদম ফ্রেশ ড্যাশবোর্ড'}
+              {activeProperty ? activeProperty.name : 'ভাড়া খাতা ড্যাশবোর্ড'}
             </h1>
-            <p className="hidden sm:block text-emerald-50 text-sm mt-1.5 max-w-xl font-normal leading-relaxed">
+            <p className="hidden sm:block text-emerald-50 text-sm mt-1 max-w-xl font-normal leading-relaxed">
               {activeProperty
-                ? `${activeProperty.address} — খাতা-কলম ছাড়াই সব ফ্ল্যাটের ভাড়া ও বিলের স্বয়ংক্রিয় হিসাব।`
-                : 'শুরু করতে প্রথমে আপনার বাড়ি বা ভবন যুক্ত করুন, এরপর ফ্ল্যাট, ভাড়াটিয়া এবং মাসিক বিল এন্ট্রি দিন।'}
+                ? activeProperty.address
+                : 'শুরু করতে প্রথমে আপনার বাড়ি যুক্ত করুন।'}
             </p>
           </div>
 
@@ -205,8 +205,8 @@ export default function DashboardPage() {
                   className="flex items-center justify-center gap-1.5 sm:gap-2 bg-white hover:bg-emerald-50 text-emerald-900 font-bold px-3 sm:px-4 py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer"
                 >
                   <Receipt className="w-4 h-4 text-emerald-700 shrink-0" />
-                  <span className="sm:hidden">বিল জেনারেট</span>
-                  <span className="hidden sm:inline">এক ক্লিকে মাসের বিল জেনারেট</span>
+                  <span className="sm:hidden">বিল তৈরি</span>
+                  <span className="hidden sm:inline">মাসের বিল তৈরি</span>
                 </button>
 
                 <Link
@@ -290,49 +290,7 @@ export default function DashboardPage() {
           <p className="font-display text-lg sm:text-[22px] font-bold text-slate-900 mt-2 tracking-tight whitespace-nowrap">
             ৳ {toBn(totalBilled)}
           </p>
-          <p className="mt-1.5 text-[11.5px] sm:text-[13px] text-slate-600 font-medium truncate">
-            ভাড়া ও ইউটিলিটি সহ
-          </p>
         </div>
-      </div>
-
-      {/* Auto-Reminder Quick Status Banner (Slim Single-Row on Mobile) */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-5 flex items-center justify-between gap-3 shadow-2xs">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-xs">
-            <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span className="font-bold text-slate-900 text-[13px] sm:text-[15px] truncate">
-                অটো রিমাইন্ডার (১–{toBn(reminderSettings.endDay)} তারিখ)
-              </span>
-              <span className={`text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full ${
-                reminderSettings.enabled
-                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                  : 'bg-rose-100 text-rose-800 border border-rose-300'
-              }`}>
-                {reminderSettings.enabled ? 'সক্রিয়' : 'নিষ্ক্রিয়'}
-              </span>
-            </div>
-            <p className="text-xs sm:text-[13px] text-slate-600 font-medium mt-0.5 truncate sm:whitespace-normal">
-              {propertyBills.length === 0
-                ? 'ভাড়ার বিল তৈরি হলে অটো রিমাইন্ডার কাজ করবে।'
-                : unpaidBillsCount > 0
-                ? `${toBn(unpaidBillsCount)} জন ভাড়াটিয়ার ভাড়া বাকি রয়েছে।`
-                : 'সকল ভাড়াটিয়ার চলতি মাসের ভাড়া পরিশোধিত।'}
-            </p>
-          </div>
-        </div>
-
-        <Link
-          href="/reminders"
-          className="flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold px-3 sm:px-4 py-2 min-h-[40px] rounded-xl text-xs sm:text-[13px] border border-emerald-200 shadow-2xs transition whitespace-nowrap shrink-0"
-        >
-          <span className="sm:hidden">সেটিংস</span>
-          <span className="hidden sm:inline">রিমাইন্ডার ড্যাশবোর্ড ও সেটিংস</span>
-          <ArrowUpRight className="w-4 h-4" />
-        </Link>
       </div>
 
       {/* Main Bills & Collection Section (Standalone Clean Mobile Cards + Desktop Full Table) */}
@@ -343,11 +301,8 @@ export default function DashboardPage() {
             <div>
               <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                 <Receipt className="w-5 h-5 text-emerald-700 shrink-0" />
-                চলতি মাসের ভাড়ার তালিকা
+                ভাড়ার তালিকা
               </h2>
-              <p className="hidden sm:block text-[13px] text-slate-600 font-normal mt-0.5">
-                টাকা পাওয়া মাত্রই ‘পেমেন্ট গ্রহণ’ বাটনে ক্লিক করে সাথে সাথে কনফার্ম করুন।
-              </p>
             </div>
 
             <div className="w-full sm:w-auto relative">
@@ -690,11 +645,8 @@ export default function DashboardPage() {
           <div>
             <h3 className="font-bold text-slate-950 text-base sm:text-lg flex items-center gap-2">
               <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" />
-              সম্প্রতি গৃহীত পেমেন্ট হিস্ট্রি
+              সাম্প্রতিক পেমেন্ট
             </h3>
-            <p className="hidden sm:block text-[13px] text-slate-700 font-medium mt-0.5">
-              নগদ, বিকাশ ও ব্যাংকের মাধ্যমে গৃহীত ভাড়ার তালিকা
-            </p>
           </div>
           <Link
             href="/payments"

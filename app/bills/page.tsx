@@ -131,9 +131,6 @@ export default function BillsPage() {
             <h2 className="text-[15.5px] sm:text-base font-bold text-slate-950">
               ভাড়ার বিস্তারিত হিসাব ({activeProperty?.name})
             </h2>
-            <p className="hidden sm:block text-xs text-slate-600 font-medium mt-0.5">
-              বকেয়া স্বয়ংক্রিয়ভাবে পরবর্তী মাসে ক্যারি-ফরওয়ার্ড হিসেবে যুক্ত থাকে
-            </p>
           </div>
         </div>
 
