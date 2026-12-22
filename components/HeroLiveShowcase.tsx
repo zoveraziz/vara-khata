@@ -14,11 +14,11 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
 
   return (
     <div className="max-w-5xl mx-auto">
-      {/* Showcase Stage Card (Clean Matte White, Thin 1px Border & Soft Executive Shadow) */}
-      <div className="relative rounded-3xl bg-white border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] p-4 sm:p-7 overflow-hidden">
+      {/* Showcase Stage Card (Flush-Aligned on Mobile, Matte White Stage on Desktop) */}
+      <div className="relative md:rounded-3xl md:bg-white md:border md:border-slate-200/90 md:shadow-[0_4px_16px_rgba(15,23,42,0.05)] md:p-7 md:overflow-hidden">
         {/* VIEW 1: Landlord Dashboard Preview (Original Clean Style + 100% Exact Arithmetic) */}
         {heroView === 'dashboard' && (
-          <div className="space-y-5 animate-in fade-in duration-200">
+          <div className="space-y-4 sm:space-y-5 animate-in fade-in duration-200">
             {/* Top Stats Row */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-[0_4px_16px_rgba(15,23,42,0.05)] hover:bg-white hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
@@ -47,9 +47,9 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
               </div>
             </div>
 
-            {/* Dashboard Table Mockup (Clean Standalone Mobile Cards + Desktop Full Table) */}
-            <div className="rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
-              <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            {/* Dashboard Table Mockup (Flush-Aligned Full-Width 2 Mobile Cards + Desktop 3-Row Full Table) */}
+            <div className="md:rounded-2xl md:bg-white md:border md:border-slate-200/90 md:overflow-hidden md:shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
+              <div className="px-4 py-3 bg-slate-50 rounded-2xl border border-slate-200/90 md:rounded-none md:border-0 md:border-b md:border-slate-200 flex flex-wrap items-center justify-between gap-2 shadow-2xs md:shadow-none">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0" />
                   <span className="text-xs sm:text-[13px] font-black text-slate-900 leading-snug">
@@ -61,8 +61,8 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
                 </Link>
               </div>
 
-              {/* MOBILE VIEW (< md): Zero Horizontal Scroll — Standalone 2-Column Receipt Cards */}
-              <div className="md:hidden bg-slate-100/80 p-3 space-y-3">
+              {/* MOBILE VIEW (< md): Flush Full-Width Standalone 2-Column Cards (1 Paid + 1 Due) */}
+              <div className="md:hidden mt-3 space-y-3">
                 {[
                   {
                     badge: '১এ',
@@ -74,21 +74,6 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
                     elec: '৳ ১,২০০',
                     utility: '৳ ২,৫৮০',
                     total: '৳ ২১,৭৮০',
-                    method: '💵 ক্যাশ',
-                    methodStyle: 'bg-slate-100 text-slate-800 border-slate-200',
-                    status: 'পরিশোধিত',
-                    isDue: false,
-                  },
-                  {
-                    badge: '২বি',
-                    badgeStyle: 'bg-emerald-50 text-emerald-900 border-emerald-300',
-                    flat: 'ফ্ল্যাট ২-বি',
-                    tenant: 'তানভীর আহমেদ (ব্যবসায়ী)',
-                    rent: '৳ ১৬,০০০',
-                    elecLabel: 'বিদ্যুৎ (১৩৫ ইউনিট)',
-                    elec: '৳ ১,৩৫০',
-                    utility: '৳ ২,৫৮০',
-                    total: '৳ ১৯,৯৩০',
                     method: '📱 বিকাশ',
                     methodStyle: 'bg-pink-50 text-pink-800 border-pink-200',
                     status: 'পরিশোধিত',
@@ -112,27 +97,27 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
                 ].map((row) => (
                   <div
                     key={row.badge}
-                    className="bg-white rounded-2xl border border-slate-300 shadow-[0_3px_10px_rgba(15,23,42,0.06)] p-3.5 space-y-2.5"
+                    className="bg-white rounded-2xl border border-slate-300 shadow-[0_3px_12px_rgba(15,23,42,0.07)] p-4 space-y-3"
                   >
                     {/* Top Row: Flat Badge + Name + Status */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span
-                          className={`w-9 h-9 rounded-xl border font-extrabold text-xs flex items-center justify-center shrink-0 ${row.badgeStyle}`}
+                          className={`w-10 h-10 rounded-xl border font-extrabold text-[13px] flex items-center justify-center shrink-0 ${row.badgeStyle}`}
                         >
                           {row.badge}
                         </span>
                         <div className="min-w-0">
-                          <div className="font-bold text-[15px] text-slate-950 leading-snug truncate">
+                          <div className="font-bold text-[15.5px] text-slate-950 leading-snug truncate">
                             {row.flat}
                           </div>
-                          <div className="text-[12.5px] text-slate-700 font-semibold truncate">
+                          <div className="text-[13px] text-slate-700 font-semibold truncate">
                             {row.tenant}
                           </div>
                         </div>
                       </div>
                       <span
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-bold text-[11.5px] border shrink-0 whitespace-nowrap ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-bold text-xs border shrink-0 whitespace-nowrap ${
                           row.isDue
                             ? 'bg-rose-50 text-rose-800 border-rose-200'
                             : 'bg-emerald-50 text-emerald-800 border-emerald-200'
@@ -150,21 +135,21 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
                     {/* 2-Column Compact Receipt Breakdown */}
                     <div className="bg-slate-50/90 rounded-xl border border-slate-200 overflow-hidden">
                       <div className="divide-y divide-slate-200/70">
-                        <div className="flex items-center justify-between px-3 py-1.5 text-[13px]">
+                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
                           <span className="font-semibold text-slate-700">মূল ভাড়া</span>
-                          <span className="font-display font-bold text-[14px] text-slate-950 whitespace-nowrap">
+                          <span className="font-display font-bold text-[14.5px] text-slate-950 whitespace-nowrap">
                             {row.rent}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between px-3 py-1.5 text-[13px]">
+                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
                           <span className="font-semibold text-slate-700">{row.elecLabel}</span>
-                          <span className="font-display font-bold text-[14px] text-emerald-800 whitespace-nowrap">
+                          <span className="font-display font-bold text-[14.5px] text-emerald-800 whitespace-nowrap">
                             {row.elec}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between px-3 py-1.5 text-[13px]">
+                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
                           <span className="font-semibold text-slate-700">গ্যাস ও সার্ভিস</span>
-                          <span className="font-display font-bold text-[14px] text-slate-950 whitespace-nowrap">
+                          <span className="font-display font-bold text-[14.5px] text-slate-950 whitespace-nowrap">
                             {row.utility}
                           </span>
                         </div>
@@ -172,20 +157,20 @@ export default function HeroLiveShowcase({ heroView }: HeroLiveShowcaseProps) {
 
                       <div className="border-t-2 border-slate-200 bg-white divide-y divide-slate-100">
                         <div
-                          className={`flex items-center justify-between px-3 py-2 text-[13.5px] ${
+                          className={`flex items-center justify-between px-3.5 py-2 text-[14px] ${
                             row.isDue ? 'bg-rose-50/70' : 'bg-emerald-50/45'
                           }`}
                         >
                           <span className="font-bold text-slate-950">মোট বিল</span>
                           <span
-                            className={`font-display font-extrabold text-[15.5px] whitespace-nowrap ${
+                            className={`font-display font-extrabold text-[16px] whitespace-nowrap ${
                               row.isDue ? 'text-rose-700' : 'text-slate-950'
                             }`}
                           >
                             {row.total}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between px-3 py-1.5 text-[13px]">
+                        <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px]">
                           <span className="font-semibold text-slate-700">পেমেন্ট মাধ্যম</span>
                           <span
                             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg font-bold text-xs border ${row.methodStyle}`}
