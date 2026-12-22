@@ -57,6 +57,10 @@ export interface Tenant {
   emergencyContactPhone: string;
   emergencyContactAddress: string;
   photoUrl?: string;
+  hasParking?: boolean;
+  parkingVehicleType?: 'car' | 'bike';
+  parkingRent?: number;
+  parkingVehicleNo?: string;
   status: 'active' | 'left';
   createdAt: string;
 }

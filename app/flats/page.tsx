@@ -43,7 +43,6 @@ export default function FlatsPage() {
   const [gasBill, setGasBill] = useState('1080');
   const [waterBill, setWaterBill] = useState('500');
   const [serviceCharge, setServiceCharge] = useState('1200');
-  const [parkingBill, setParkingBill] = useState('0');
 
   const activeProperty = properties.find((p) => p.id === activePropertyId);
   const propertyFlats = flats.filter((f) => f.propertyId === activePropertyId);
@@ -82,14 +81,12 @@ export default function FlatsPage() {
       gasBill: parseFloat(gasBill) || 0,
       waterBill: parseFloat(waterBill) || 0,
       serviceCharge: parseFloat(serviceCharge) || 0,
-      parkingBill: parseFloat(parkingBill) || 0,
       status: 'vacant',
     });
 
     setName('');
     setRent('');
     setMeterNo('');
-    setParkingBill('0');
     setAttachedBaths('1');
     setCommonBaths('1');
     setDiningSpace('drawing_dining');
@@ -535,7 +532,7 @@ export default function FlatsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">গ্যাস বিল</label>
                   <input
@@ -560,17 +557,6 @@ export default function FlatsPage() {
                     type="number"
                     value={serviceCharge}
                     onChange={(e) => setServiceCharge(e.target.value)}
-                    className="w-full px-2.5 py-1.5 border border-gray-300 rounded-xl text-xs focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">পার্কিং ভাড়া</label>
-                  <input
-                    type="number"
-                    min="0"
-                    placeholder="০ (ঐচ্ছিক)"
-                    value={parkingBill}
-                    onChange={(e) => setParkingBill(e.target.value)}
                     className="w-full px-2.5 py-1.5 border border-gray-300 rounded-xl text-xs focus:outline-none"
                   />
                 </div>

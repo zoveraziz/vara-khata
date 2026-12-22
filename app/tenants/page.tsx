@@ -147,6 +147,14 @@ export default function TenantsPage() {
                       <span className="text-slate-900 font-bold">অগ্রিম/জামানত:</span>
                       <strong className="text-emerald-900 font-black">৳ {toBn(tenant.advanceDeposit)}</strong>
                     </div>
+                    {tenant.hasParking && (tenant.parkingRent || 0) > 0 && (
+                      <div className="flex justify-between items-center">
+                        <span className="text-slate-900 font-bold">
+                          পার্কিং ({tenant.parkingVehicleType === 'bike' ? 'বাইক' : 'কার'}):
+                        </span>
+                        <strong className="text-emerald-900 font-black">৳ {toBn(tenant.parkingRent || 0)}/মাস</strong>
+                      </div>
+                    )}
                     <div className="flex justify-between items-center">
                       <span className="text-slate-900 font-bold">মোট হিসাবকৃত মাস:</span>
                       <strong className="text-slate-950 font-black">{toBn(tenantBills.length)} মাস</strong>

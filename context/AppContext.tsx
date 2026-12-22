@@ -570,10 +570,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setTenants(updatedTenants);
     saveToStorage('vk_tenants', updatedTenants);
 
-    // Also mark the flat as occupied and set currentTenantId
+    // Also mark the flat as occupied, set currentTenantId, and sync tenant's parking rent
     updateFlat(tenantData.flatId, {
       status: 'occupied',
       currentTenantId: newTenant.id,
+      parkingBill: tenantData.hasParking ? (tenantData.parkingRent || 0) : 0,
     });
   };
 
@@ -586,7 +587,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const deleteTenant = (id: string) => {
     const tenant = tenants.find((t) => t.id === id);
     if (tenant) {
-      updateFlat(tenant.flatId, { status: 'vacant', currentTenantId: undefined });
+      updateFlat(tenant.flatId, { status: 'vacant', currentTenantId: undefined, parkingBill: 0 });
     }
     const updated = tenants.filter((t) => t.id !== id);
     setTenants(updated);

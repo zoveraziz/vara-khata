@@ -50,8 +50,6 @@ export default function NoticesAndParkingPage() {
   const {
     properties,
     activePropertyId,
-    flats,
-    updateFlat,
     notices,
     addNotice,
     deleteNotice,
@@ -63,7 +61,7 @@ export default function NoticesAndParkingPage() {
   const { isManager } = useAuth();
 
   const [activeTab, setActiveTab] = useState<'notices' | 'parking'>('notices');
-  const [parkingFilter, setParkingFilter] = useState<'all' | 'external' | 'tenant' | 'vacant'>('all');
+  const [parkingFilter, setParkingFilter] = useState<'all' | 'due' | 'paid' | 'vacant'>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [printNotice, setPrintNotice] = useState<BuildingNotice | null>(null);
 
@@ -74,18 +72,16 @@ export default function NoticesAndParkingPage() {
   const [nCategory, setNCategory] = useState<NoticeCategory>('general');
   const [nDate, setNDate] = useState('2026-12-01');
 
-  // Parking modal states
+  // External Parking modal states
   const [showParkingModal, setShowParkingModal] = useState(false);
   const [pSlotNo, setPSlotNo] = useState('');
   const [pType, setPType] = useState<'car' | 'bike'>('car');
-  const [pRenterType, setPRenterType] = useState<'external' | 'tenant'>('external');
   const [pRent, setPRent] = useState('3000');
   const [pStatus, setPStatus] = useState<'occupied' | 'vacant'>('occupied');
   const [pVehicleNo, setPVehicleNo] = useState('');
   const [pOwnerName, setPOwnerName] = useState('');
   const [pPhone, setPPhone] = useState('');
-  const [pFlatName, setPFlatName] = useState('');
-  const [pSyncFlatBill, setPSyncFlatBill] = useState(true);
+  const [pAddress, setPAddress] = useState('');
 
   useEffect(() => {
     setNDate(new Date().toISOString().split('T')[0]);
@@ -94,11 +90,10 @@ export default function NoticesAndParkingPage() {
   const activeProperty = properties.find((p) => p.id === activePropertyId);
   const propertyNotices = notices.filter((n) => n.propertyId === activePropertyId);
   const propertySlots = parkingSlots.filter((s) => s.propertyId === activePropertyId);
-  const propertyFlats = flats.filter((f) => f.propertyId === activePropertyId);
 
   const occupiedSlots = propertySlots.filter((s) => s.status === 'occupied');
-  const externalSlotsCount = occupiedSlots.filter((s) => s.renterType === 'external' || (!s.renterType && !s.flatName)).length;
-  const tenantSlotsCount = occupiedSlots.length - externalSlotsCount;
+  const dueSlotsCount = occupiedSlots.filter((s) => s.paymentStatus !== 'paid').length;
+  const paidSlotsCount = occupiedSlots.filter((s) => s.paymentStatus === 'paid').length;
   const vacantSlotsCount = propertySlots.length - occupiedSlots.length;
   const totalParkingIncome = occupiedSlots.reduce((sum, s) => sum + (s.monthlyRent || 0), 0);
 
@@ -106,8 +101,7 @@ export default function NoticesAndParkingPage() {
     if (parkingFilter === 'all') return true;
     if (parkingFilter === 'vacant') return s.status === 'vacant';
     if (s.status !== 'occupied') return false;
-    const isExternal = s.renterType === 'external' || (!s.renterType && !s.flatName);
-    return parkingFilter === 'external' ? isExternal : !isExternal;
+    return parkingFilter === 'paid' ? s.paymentStatus === 'paid' : s.paymentStatus !== 'paid';
   });
 
   const buildParkingWhatsAppUrl = (slot: typeof propertySlots[number]) => {
@@ -174,31 +168,21 @@ export default function NoticesAndParkingPage() {
       propertyId: activePropertyId,
       slotNo: pSlotNo.trim(),
       vehicleType: pType,
-      renterType: pStatus === 'occupied' ? pRenterType : undefined,
+      renterType: 'external',
       monthlyRent: parsedRent,
       status: pStatus,
       paymentStatus: pStatus === 'occupied' ? 'unpaid' : undefined,
       vehicleNo: pStatus === 'occupied' ? pVehicleNo.trim() || undefined : undefined,
       ownerName: pStatus === 'occupied' ? pOwnerName.trim() || undefined : undefined,
       phone: pStatus === 'occupied' ? pPhone.trim() || undefined : undefined,
-      flatName: pStatus === 'occupied' ? pFlatName.trim() || undefined : undefined,
+      flatName: pStatus === 'occupied' ? pAddress.trim() || undefined : undefined,
     });
-
-    // If assigned to an in-building flat and sync is checked, auto-sync flat's monthly parkingBill
-    if (pStatus === 'occupied' && pRenterType === 'tenant' && pSyncFlatBill && pFlatName.trim()) {
-      const matchedFlat = propertyFlats.find(
-        (f) => f.name.trim().toLowerCase() === pFlatName.trim().toLowerCase()
-      );
-      if (matchedFlat) {
-        updateFlat(matchedFlat.id, { parkingBill: parsedRent });
-      }
-    }
 
     setPSlotNo('');
     setPVehicleNo('');
     setPOwnerName('');
     setPPhone('');
-    setPFlatName('');
+    setPAddress('');
     setShowParkingModal(false);
   };
 
@@ -262,7 +246,7 @@ export default function NoticesAndParkingPage() {
           }`}
         >
           <Car className="w-4 h-4" />
-          <span>গ্যারেজ ও পার্কিং ({toBn(propertySlots.length)})</span>
+          <span>বহিরাগত পার্কিং ({toBn(propertySlots.length)})</span>
         </button>
       </div>
 
@@ -360,43 +344,48 @@ export default function NoticesAndParkingPage() {
         </div>
       )}
 
-      {/* TAB 2: Garage & Parking Management (Building Tenants + External Parkers) */}
+      {/* TAB 2: External / Non-Tenant Garage & Parking Management */}
       {activeTab === 'parking' && (
         <div className="space-y-4 sm:space-y-5 print:hidden">
+          {/* Clear Separation Info Banner */}
+          <div className="bg-blue-50/80 border border-blue-200 rounded-2xl px-4 py-3 text-xs sm:text-[13px] text-blue-950 font-medium leading-relaxed">
+            <strong className="font-bold">বহিরাগত (বাইরের) গাড়ি ও বাইক পার্কিং:</strong> এখানে শুধু ভবনের বাইরের মানুষদের গ্যারেজ ভাড়ার হিসাব রাখুন। ভবনের ফ্ল্যাট ভাড়াটিয়াদের পার্কিং ভাড়া সরাসরি <strong>ভাড়াটিয়া যোগ করার সময়</strong> ও তাদের <strong>মাসিক ফ্ল্যাট বিলেই</strong> যুক্ত থাকে।
+          </div>
+
           {/* Parking KPI Strip (2x2 on Mobile, 4-Col on Desktop) */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-xs">
-              <span className="text-xs sm:text-sm font-bold text-slate-700">মোট পার্কিং স্লট</span>
+              <span className="text-xs sm:text-sm font-bold text-slate-700">মোট বহিরাগত স্লট</span>
               <p className="font-display text-lg sm:text-[22px] font-bold text-slate-950 mt-1.5">
                 {toBn(propertySlots.length)} টি
               </p>
             </div>
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-xs">
-              <span className="text-xs sm:text-sm font-bold text-slate-700">বাইরের গ্রাহক (অন্যান্য)</span>
-              <p className="font-display text-lg sm:text-[22px] font-bold text-blue-700 mt-1.5">
-                {toBn(externalSlotsCount)} টি
-              </p>
-            </div>
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-xs">
-              <span className="text-xs sm:text-sm font-bold text-slate-700">ভবনের ভাড়াটিয়া / খালি</span>
+              <span className="text-xs sm:text-sm font-bold text-slate-700">ভাড়া দেওয়া / খালি</span>
               <p className="font-display text-lg sm:text-[22px] font-bold text-emerald-800 mt-1.5">
-                {toBn(tenantSlotsCount)} / {toBn(vacantSlotsCount)} টি
+                {toBn(occupiedSlots.length)} / {toBn(vacantSlotsCount)} টি
               </p>
             </div>
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-xs">
-              <span className="text-xs sm:text-sm font-bold text-slate-700">মাসিক পার্কিং আয়</span>
+              <span className="text-xs sm:text-sm font-bold text-slate-700">বকেয়া স্লট</span>
+              <p className="font-display text-lg sm:text-[22px] font-bold text-rose-600 mt-1.5">
+                {toBn(dueSlotsCount)} টি
+              </p>
+            </div>
+            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300 md:border-slate-200 shadow-xs">
+              <span className="text-xs sm:text-sm font-bold text-slate-700">মাসিক বহিরাগত আয়</span>
               <p className="font-display text-lg sm:text-[22px] font-bold text-slate-950 mt-1.5">
                 ৳ {toBn(totalParkingIncome)}
               </p>
             </div>
           </div>
 
-          {/* Filter Pills: All | External | Building Tenants | Vacant */}
+          {/* Filter Pills: All | Due | Paid | Vacant */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
             {[
               { id: 'all' as const, label: `সব স্লট (${toBn(propertySlots.length)})` },
-              { id: 'external' as const, label: `বাইরের গ্রাহক (${toBn(externalSlotsCount)})` },
-              { id: 'tenant' as const, label: `ভবনের ভাড়াটিয়া (${toBn(tenantSlotsCount)})` },
+              { id: 'due' as const, label: `বকেয়া (${toBn(dueSlotsCount)})` },
+              { id: 'paid' as const, label: `পরিশোধিত (${toBn(paidSlotsCount)})` },
               { id: 'vacant' as const, label: `খালি (${toBn(vacantSlotsCount)})` },
             ].map((tab) => (
               <button
@@ -417,15 +406,14 @@ export default function NoticesAndParkingPage() {
           {filteredParkingSlots.length === 0 ? (
             <div className="py-14 px-4 text-center bg-white rounded-2xl border border-slate-300 md:border-slate-200">
               <Car className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-base font-bold text-slate-800">কোনো পার্কিং স্লট পাওয়া যায়নি</h3>
+              <h3 className="text-base font-bold text-slate-800">কোনো বহিরাগত পার্কিং স্লট পাওয়া যায়নি</h3>
               <p className="text-xs text-slate-600 mt-1">
-                উপরের &quot;নতুন পার্কিং স্লট যোগ&quot; বাটনে ট্যাপ করে বাইরের গাড়ি বা ভবনের ভাড়াটিয়ার পার্কিং স্লট যুক্ত করুন।
+                উপরের &quot;নতুন পার্কিং স্লট যোগ&quot; বাটনে ট্যাপ করে বাইরের গাড়ি বা বাইক পার্কিং স্লট যুক্ত করুন।
               </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredParkingSlots.map((slot) => {
-                const isExternal = slot.renterType === 'external' || (!slot.renterType && !slot.flatName);
                 const isPaid = slot.paymentStatus === 'paid';
 
                 return (
@@ -451,22 +439,9 @@ export default function NoticesAndParkingPage() {
                           </div>
                           <div className="min-w-0">
                             <h4 className="font-bold text-slate-950 text-[15.5px] truncate">{slot.slotNo}</h4>
-                            <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                              <span className="text-xs font-semibold text-slate-600">
-                                {slot.vehicleType === 'car' ? 'প্রাইভেট কার' : 'মোটরসাইকেল'}
-                              </span>
-                              {slot.status === 'occupied' && (
-                                <span
-                                  className={`text-[11px] font-bold px-2 py-0.5 rounded-md border ${
-                                    isExternal
-                                      ? 'bg-blue-50 text-blue-800 border-blue-200'
-                                      : 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                  }`}
-                                >
-                                  {isExternal ? 'বাইরের গ্রাহক' : 'ভবনের ভাড়াটিয়া'}
-                                </span>
-                              )}
-                            </div>
+                            <span className="text-xs font-semibold text-slate-600 block">
+                              {slot.vehicleType === 'car' ? 'প্রাইভেট কার স্লট' : 'মোটরসাইকেল স্লট'}
+                            </span>
                           </div>
                         </div>
 
@@ -499,15 +474,13 @@ export default function NoticesAndParkingPage() {
                           <>
                             {slot.ownerName && (
                               <div className="flex justify-between items-center px-3 py-2 gap-2">
-                                <span className="text-slate-700 font-semibold shrink-0">নাম</span>
+                                <span className="text-slate-700 font-semibold shrink-0">গাড়ির মালিক</span>
                                 <span className="font-bold text-slate-950 text-right truncate">{slot.ownerName}</span>
                               </div>
                             )}
                             {slot.flatName && (
                               <div className="flex justify-between items-center px-3 py-2 gap-2">
-                                <span className="text-slate-700 font-semibold shrink-0">
-                                  {isExternal ? 'পরিচয় / ঠিকানা' : 'ফ্ল্যাট'}
-                                </span>
+                                <span className="text-slate-700 font-semibold shrink-0">ঠিকানা / পরিচয়</span>
                                 <span className="font-bold text-emerald-800 text-right truncate">{slot.flatName}</span>
                               </div>
                             )}
@@ -526,7 +499,7 @@ export default function NoticesAndParkingPage() {
                           </>
                         ) : (
                           <p className="text-xs text-amber-900 font-semibold px-3 py-2.5">
-                            এই পার্কিং স্লটটি বর্তমানে ভাড়া দেওয়ার জন্য খালি রয়েছে।
+                            এই পার্কিং স্লটটি বর্তমানে বহিরাগতদের ভাড়া দেওয়ার জন্য খালি রয়েছে।
                           </p>
                         )}
                       </div>
@@ -777,7 +750,7 @@ export default function NoticesAndParkingPage() {
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
                 <Car className="w-5 h-5 text-emerald-700" />
-                নতুন পার্কিং স্লট যুক্ত করুন
+                নতুন বহিরাগত পার্কিং স্লট যুক্ত করুন
               </h3>
               <button
                 onClick={() => setShowParkingModal(false)}
@@ -844,65 +817,26 @@ export default function NoticesAndParkingPage() {
 
               {pStatus === 'occupied' && (
                 <div className="space-y-3 pt-2 border-t border-slate-100">
-                  {/* Renter Type Toggle: External (Others) vs In-Building Tenant */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1.5">গ্রাহকের ধরন নির্বাচন করুন</label>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setPRenterType('external')}
-                        className={`py-2 px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                          pRenterType === 'external'
-                            ? 'bg-blue-700 text-white border-blue-700'
-                            : 'bg-slate-50 text-slate-800 border-slate-300 hover:bg-slate-100'
-                        }`}
-                      >
-                        বাইরের গ্রাহক (অন্যান্য)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPRenterType('tenant')}
-                        className={`py-2 px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                          pRenterType === 'tenant'
-                            ? 'bg-emerald-700 text-white border-emerald-700'
-                            : 'bg-slate-50 text-slate-800 border-slate-300 hover:bg-slate-100'
-                        }`}
-                      >
-                        ভবনের ফ্ল্যাট ভাড়াটিয়া
-                      </button>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
-                      {pRenterType === 'external' ? 'গাড়ির মালিকের নাম' : 'ভাড়াটিয়ার নাম'}
-                    </label>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">গাড়ির মালিকের নাম</label>
                     <input
                       type="text"
                       value={pOwnerName}
                       onChange={(e) => setPOwnerName(e.target.value)}
-                      placeholder={pRenterType === 'external' ? 'যেমন: কামরুল হাসান' : 'যেমন: মোঃ রফিকুল ইসলাম'}
+                      placeholder="যেমন: কামরুল হাসান"
                       className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold"
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 mb-1">
-                        {pRenterType === 'external' ? 'ঠিকানা / পরিচয়' : 'ফ্ল্যাট নম্বর'}
-                      </label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">ঠিকানা / পরিচয়</label>
                       <input
                         type="text"
-                        list={pRenterType === 'tenant' ? 'vk-flats-datalist' : undefined}
-                        value={pFlatName}
-                        onChange={(e) => setPFlatName(e.target.value)}
-                        placeholder={pRenterType === 'external' ? 'যেমন: পাশের বাড়ি / রোড ৫' : 'যেমন: ফ্ল্যাট ১-এ'}
+                        value={pAddress}
+                        onChange={(e) => setPAddress(e.target.value)}
+                        placeholder="যেমন: পাশের বাড়ি / রোড ৫"
                         className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold"
                       />
-                      <datalist id="vk-flats-datalist">
-                        {propertyFlats.map((f) => (
-                          <option key={f.id} value={f.name} />
-                        ))}
-                      </datalist>
                     </div>
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর</label>
@@ -925,20 +859,6 @@ export default function NoticesAndParkingPage() {
                       className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold"
                     />
                   </div>
-
-                  {pRenterType === 'tenant' && (
-                    <label className="flex items-start gap-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={pSyncFlatBill}
-                        onChange={(e) => setPSyncFlatBill(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 text-emerald-700 rounded"
-                      />
-                      <span className="text-[11.5px] font-bold text-emerald-950 leading-snug">
-                        এই ফ্ল্যাটের মাসিক বিলেও পার্কিং ভাড়া (৳{toBn(parseFloat(pRent) || 0)}) অটো যুক্ত করুন
-                      </span>
-                    </label>
-                  )}
                 </div>
               )}
 
