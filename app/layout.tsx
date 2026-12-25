@@ -83,7 +83,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900"
+        className="bg-slate-50 text-slate-900 min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-900"
       >
         <AuthProvider>
           <AppProvider>

@@ -18,12 +18,42 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--vk-sans);
-  line-height: 1.55;
+  line-height: 1.6;
   font-variant-numeric: tabular-nums;
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Cap overly heavy 800/900 weights to clean 700 (Bold) so Bengali script never looks bloated on Desktop */
+.font-extrabold,
+.font-black {
+  font-weight: 700 !important;
+}
+
+/* Crisp readable small text on mobile without altering any table or card layout */
+@media (max-width: 767px) {
+  .text-\[10px\]:not(.printable-receipt-card *):not(.printable-police-card *),
+  .text-\[11px\]:not(.printable-receipt-card *):not(.printable-police-card *),
+  .text-\[11\.5px\]:not(.printable-receipt-card *):not(.printable-police-card *) {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  .text-xs:not(.printable-receipt-card *):not(.printable-police-card *):not(header *):not(button):not(button *) {
+    font-size: 13px !important;
+    line-height: 1.48 !important;
+  }
+}
+
+/* Strengthen washed-out light-mode gray captions so small text stays clear on phones */
+html:not(.dark) .text-slate-400:not(.printable-receipt-card *),
+html:not(.dark) .text-gray-400:not(.printable-receipt-card *) {
+  color: #475569 !important;
+}
+html:not(.dark) .text-slate-500:not(.printable-receipt-card *),
+html:not(.dark) .text-gray-500:not(.printable-receipt-card *) {
+  color: #334155 !important;
 }
 
 .font-display {
@@ -266,14 +296,14 @@ html.dark .text-slate-800:not(.printable-receipt-card *):not(.printable-police-c
 html.dark .text-gray-800:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
 html.dark .text-slate-700:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
 html.dark .text-gray-700:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *) {
-  color: #cbd5e1 !important;
+  color: #e2e8f0 !important;
 }
 
 html.dark .text-slate-600:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
 html.dark .text-slate-500:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
 html.dark .text-gray-600:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *),
 html.dark .text-gray-500:not(.printable-receipt-card *):not(.printable-police-card *):not(.printable-statement-card *) {
-  color: #94a3b8 !important;
+  color: #cbd5e1 !important;
 }
 
 /* Brand & Status Colors Readable on Dark Surfaces */

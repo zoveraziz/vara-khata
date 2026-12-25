@@ -63,7 +63,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-slate-900 font-sans selection:bg-blue-100 selection:text-slate-950 antialiased overflow-x-clip">
+    <div className="min-h-screen w-full bg-white text-slate-900 font-sans selection:bg-blue-100 selection:text-slate-950 overflow-x-clip">
       
       {/* 1. Header (Clean White, Subtle Slate Border, Mobile Responsive Dropdown) */}
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs transition-all">
