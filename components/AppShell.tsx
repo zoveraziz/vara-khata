@@ -146,11 +146,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex-1 flex flex-col min-w-0">
           <Navbar />
           <SubscriptionModal />
-          <main className="flex-1 w-full bg-slate-100/90 md:bg-transparent px-3 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 py-4 sm:py-6 lg:py-7 pb-8">
-            {children}
+          <main className="flex-1 w-full bg-[#E6ECF2] px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-7 pb-8">
+            <div className="w-full max-w-[1320px] mx-auto">
+              {children}
+            </div>
           </main>
-          <footer className="hidden md:block bg-white border-t border-slate-200/80 py-6 text-center text-[13px] text-slate-600 print:hidden">
-            <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-16 flex flex-col sm:flex-row justify-between items-center gap-2.5">
+          <footer className="hidden md:block bg-white border-t border-slate-200/90 py-6 text-center text-[13px] text-slate-600 print:hidden">
+            <div className="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2.5">
               <p>
                 © ২০২৬ <strong className="text-slate-900 font-bold">ভাড়া খাতা</strong> — বাংলাদেশের বাড়িওয়ালা ও মার্কেট মালিকদের বিশ্বস্ত সহচর।
                 <Link href="/admin" className="text-slate-500 hover:text-emerald-700 underline text-xs ml-3 transition-colors">

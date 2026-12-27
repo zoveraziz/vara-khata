@@ -107,97 +107,101 @@ export default function TenantsPage() {
             return (
               <div
                 key={tenant.id}
-                className="bg-white rounded-2xl border border-slate-300 p-5 shadow-md md:shadow-xs hover:border-slate-400 hover:shadow-md transition flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-slate-300 shadow-[0_2px_10px_rgba(15,23,42,0.07)] hover:border-slate-400 hover:shadow-md transition flex flex-col justify-between overflow-hidden min-w-0"
               >
                 <div>
-                  {/* Flat Badge & Status */}
-                  <div className="flex justify-between items-center pb-3 border-b border-slate-200">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-black bg-emerald-50 text-emerald-950 border border-emerald-300 shadow-2xs">
-                      <Building className="w-3.5 h-3.5 text-emerald-700" />
+                  {/* Flat Badge & Start Date */}
+                  <div className="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-200/80 flex flex-wrap justify-between items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-950 border border-emerald-300">
+                      <Building className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                       {flat?.name || 'ফ্ল্যাট নির্ধারিত হয়নি'}
                     </span>
-                    <span className="text-xs text-slate-900 font-bold">
-                      শুরু: <strong className="font-black text-slate-950">{toBn(tenant.startDate)}</strong>
+                    <span className="text-xs text-slate-700 font-semibold">
+                      শুরু: <strong className="font-bold text-slate-950">{toBn(tenant.startDate)}</strong>
                     </span>
                   </div>
 
                   {/* Tenant Basic Info */}
-                  <div className="mt-4 flex items-start gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-950 border border-emerald-300 flex items-center justify-center font-black text-lg shadow-2xs">
+                  <div className="px-4 sm:px-5 py-4 flex items-start gap-3">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-950 border border-emerald-300 flex items-center justify-center font-bold text-lg shrink-0">
                       {tenant.name.charAt(0)}
                     </div>
-                    <div>
-                      <h3 className="font-black text-base text-slate-950 leading-tight">
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-base text-slate-950 leading-tight break-words">
                         {tenant.name}
                       </h3>
-                      <p className="text-xs text-slate-800 font-bold mt-0.5">{tenant.occupation}</p>
-                      <p className="text-xs text-emerald-900 font-mono font-black mt-1">
+                      <p className="text-xs text-slate-700 font-semibold mt-0.5 break-words">{tenant.occupation}</p>
+                      <p className="text-xs text-emerald-900 font-mono font-bold mt-1">
                         {toBn(tenant.phone)}
                       </p>
                     </div>
                   </div>
 
-                  {/* Details & NID */}
-                  <div className="mt-4 space-y-2.5 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-300 shadow-2xs">
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-900 font-bold">এনআইডি (NID):</span>
-                      <strong className="text-slate-950 font-mono font-black">{toBn(tenant.nid)}</strong>
+                  {/* Direct Flush Hairline Details Rows (No Nested Gray Box & Zoom-Safe Wrapping) */}
+                  <div className="border-t border-slate-200/80 divide-y divide-slate-200/65 text-[13px]">
+                    <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-slate-50/55">
+                      <span className="text-slate-700 font-medium">এনআইডি (NID)</span>
+                      <strong className="text-slate-950 font-mono font-semibold break-all">{toBn(tenant.nid)}</strong>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-900 font-bold">অগ্রিম/জামানত:</span>
-                      <strong className="text-emerald-900 font-black">৳ {toBn(tenant.advanceDeposit)}</strong>
+                    <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-white">
+                      <span className="text-slate-700 font-medium">অগ্রিম/জামানত</span>
+                      <strong className="font-display text-emerald-900 font-bold">৳ {toBn(tenant.advanceDeposit)}</strong>
                     </div>
                     {tenant.hasParking && (tenant.parkingRent || 0) > 0 && (
-                      <div className="flex justify-between items-center">
-                        <span className="text-slate-900 font-bold">
-                          পার্কিং ({tenant.parkingVehicleType === 'bike' ? 'বাইক' : 'কার'}):
+                      <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-slate-50/55">
+                        <span className="text-slate-700 font-medium">
+                          পার্কিং ({tenant.parkingVehicleType === 'bike' ? 'বাইক' : 'কার'})
                         </span>
-                        <strong className="text-emerald-900 font-black">৳ {toBn(tenant.parkingRent || 0)}/মাস</strong>
+                        <strong className="font-display text-emerald-900 font-bold">৳ {toBn(tenant.parkingRent || 0)}/মাস</strong>
                       </div>
                     )}
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-900 font-bold">মোট হিসাবকৃত মাস:</span>
-                      <strong className="text-slate-950 font-black">{toBn(tenantBills.length)} মাস</strong>
+                    <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-slate-50/55">
+                      <span className="text-slate-700 font-medium">মোট হিসাবকৃত মাস</span>
+                      <strong className="text-slate-950 font-semibold">{toBn(tenantBills.length)} মাস</strong>
                     </div>
-                    <div className="flex justify-between items-center border-t border-slate-200/90 pt-2">
-                      <span className="text-slate-900 font-bold">বর্তমান বকেয়া:</span>
+                    <div
+                      className={`px-4 sm:px-5 py-2.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 ${
+                        totalDue > 0 ? 'bg-rose-50/65' : 'bg-emerald-50/55'
+                      }`}
+                    >
+                      <span className="text-slate-900 font-semibold">বর্তমান বকেয়া</span>
                       {totalDue > 0 ? (
-                        <strong className="text-rose-700 font-black text-sm">৳ {toBn(totalDue)}</strong>
+                        <strong className="font-display text-rose-700 font-bold text-sm">৳ {toBn(totalDue)}</strong>
                       ) : (
-                        <span className="text-emerald-900 font-black">পরিশোধিত ✓</span>
+                        <span className="text-emerald-900 font-bold">পরিশোধিত ✓</span>
                       )}
                     </div>
                   </div>
                 </div>
 
                 {/* Card Actions */}
-                <div className="mt-5 pt-3 border-t border-slate-200 flex flex-col gap-2">
+                <div className="p-4 sm:p-5 border-t border-slate-200/80 bg-white flex flex-col gap-2">
                   {/* Tenant Rent History Statement Button */}
                   <button
                     onClick={() => setSelectedTenantForStatement(tenant)}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-black transition shadow-sm active:scale-98"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition shadow-xs active:scale-98 cursor-pointer"
                   >
-                    <History className="w-4 h-4 text-emerald-200" />
+                    <History className="w-4 h-4 text-emerald-200 shrink-0" />
                     <span>ভাড়ার স্টেটমেন্ট ও পেমেন্ট হিস্ট্রি</span>
                   </button>
 
                   {/* Bangladesh Police Form Button */}
                   <button
                     onClick={() => setSelectedTenantForPoliceForm(tenant)}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-black transition shadow-sm active:scale-98"
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-3 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-bold transition shadow-xs active:scale-98 cursor-pointer"
                   >
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>পুলিশ ভাড়াটিয়া ফরম ডাউনলোড (PDF)</span>
                   </button>
 
-                  <div className="flex items-center justify-between pt-1">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div className="flex flex-wrap items-center gap-2">
                       <a
                         href={`tel:${tenant.phone}`}
                         title="সরাসরি কল দিন"
-                        className="px-2.5 py-1.5 bg-emerald-50 text-emerald-950 border border-emerald-300 rounded-lg hover:bg-emerald-100 text-xs flex items-center gap-1 font-bold shadow-2xs"
+                        className="px-3 py-1.5 bg-emerald-50 text-emerald-950 border border-emerald-300 rounded-lg hover:bg-emerald-100 text-xs flex items-center gap-1 font-bold"
                       >
-                        <Phone className="w-3.5 h-3.5 text-emerald-700" />
+                        <Phone className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                         <span>কল দিন</span>
                       </a>
 
@@ -206,9 +210,9 @@ export default function TenantsPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         title="হোয়াটসঅ্যাপে মেসেজ পাঠান"
-                        className="px-2.5 py-1.5 bg-green-50 text-green-950 border border-green-300 rounded-lg hover:bg-green-100 text-xs flex items-center gap-1 font-bold shadow-2xs"
+                        className="px-3 py-1.5 bg-emerald-50 text-emerald-950 border border-emerald-300 rounded-lg hover:bg-emerald-100 text-xs flex items-center gap-1 font-bold"
                       >
-                        <MessageCircle className="w-3.5 h-3.5 text-green-700" />
+                        <MessageCircle className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                         <span>WhatsApp</span>
                       </a>
                     </div>
@@ -225,7 +229,7 @@ export default function TenantsPage() {
                       }}
                       title={isManager ? 'ম্যানেজার হিসেবে ভাড়াটিয়া মোছার অনুমতি নেই' : 'ভাড়াটিয়া রিমুভ করুন'}
                       className={`p-1.5 rounded-lg transition ${
-                        isManager ? 'text-slate-300 cursor-not-allowed' : 'text-slate-400 hover:text-rose-600'
+                        isManager ? 'text-slate-300 cursor-not-allowed' : 'text-slate-500 hover:text-rose-600'
                       }`}
                     >
                       <Trash2 className="w-4 h-4" />

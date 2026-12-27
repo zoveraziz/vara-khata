@@ -222,84 +222,84 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* KPI Stats Grid (2x2 Compact App Grid on Mobile, 4-Col on Desktop) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {/* KPI Stats Grid (Zoom-Safe 2x2 Mobile, 4-Col Desktop — Strict 3-Color Executive Palette) */}
+      <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Total Collected */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300/90 shadow-[0_2px_8px_rgba(15,23,42,0.06)] hover:shadow-md transition min-w-0">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-[13px] sm:text-sm font-medium text-slate-600">আদায়কৃত ভাড়া</span>
+            <span className="text-[13px] sm:text-sm font-semibold text-slate-700">আদায়কৃত ভাড়া</span>
             <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
               <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="font-display text-[21px] sm:text-[25px] font-bold text-slate-950 mt-2 tracking-tight whitespace-nowrap">
+          <p className="font-display text-[clamp(18px,4.8vw,25px)] font-bold text-slate-950 mt-2 tracking-tight leading-tight break-words">
             ৳ {toBn(totalCollected)}
           </p>
-          <div className="mt-1.5 flex items-center gap-1 text-xs sm:text-[13px] text-emerald-700 font-medium">
+          <div className="mt-1.5 flex items-center gap-1 text-xs sm:text-[13px] text-emerald-800 font-semibold">
             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
             <span>আদায়: {toBn(collectionRate)}%</span>
           </div>
           {externalParkingIncome > 0 && (
-            <p className="mt-1 text-[11.5px] sm:text-xs text-blue-700 font-semibold truncate">
+            <p className="mt-1 text-[12px] sm:text-xs text-emerald-800 font-semibold">
               + বহিরাগত পার্কিং: ৳ {toBn(externalParkingIncome)}
             </p>
           )}
         </div>
 
         {/* Total Due */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300/90 shadow-[0_2px_8px_rgba(15,23,42,0.06)] hover:shadow-md transition min-w-0">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-[13px] sm:text-sm font-medium text-slate-600">মোট বকেয়া</span>
+            <span className="text-[13px] sm:text-sm font-semibold text-slate-700">মোট বকেয়া</span>
             <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0">
               <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="font-display text-[21px] sm:text-[25px] font-bold text-rose-600 mt-2 tracking-tight whitespace-nowrap">
+          <p className="font-display text-[clamp(18px,4.8vw,25px)] font-bold text-rose-700 mt-2 tracking-tight leading-tight break-words">
             ৳ {toBn(totalDue)}
           </p>
-          <p className="mt-1.5 text-xs sm:text-[13px] text-slate-600 font-medium truncate">
+          <p className="mt-1.5 text-xs sm:text-[13px] text-slate-700 font-medium">
             {unpaidBillsCount > 0 ? `${toBn(unpaidBillsCount)}টি ফ্ল্যাট বাকি` : 'কোনো বকেয়া নেই'}
           </p>
         </div>
 
         {/* Flats Occupancy */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300/90 shadow-[0_2px_8px_rgba(15,23,42,0.06)] hover:shadow-md transition min-w-0">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-[13px] sm:text-sm font-medium text-slate-600">ফ্ল্যাট অবস্থা</span>
-            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
+            <span className="text-[13px] sm:text-sm font-semibold text-slate-700">ফ্ল্যাট অবস্থা</span>
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
               <Building className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <div className="flex items-baseline gap-1 mt-2">
-            <span className="font-display text-[21px] sm:text-[25px] font-bold text-slate-950">{toBn(occupiedCount)}</span>
-            <span className="text-xs sm:text-sm font-medium text-slate-600">/ {toBn(propertyFlats.length)} ভাড়া</span>
+          <div className="flex flex-wrap items-baseline gap-1 mt-2">
+            <span className="font-display text-[clamp(18px,4.8vw,25px)] font-bold text-slate-950 leading-tight">{toBn(occupiedCount)}</span>
+            <span className="text-xs sm:text-sm font-semibold text-slate-700">/ {toBn(propertyFlats.length)} ভাড়া</span>
           </div>
-          <p className="mt-1.5 text-xs sm:text-[13px] text-amber-700 font-medium truncate">
+          <p className="mt-1.5 text-xs sm:text-[13px] text-amber-800 font-semibold">
             {toBn(vacantCount)}টি ফ্ল্যাট খালি
           </p>
         </div>
 
         {/* Total Invoiced */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition">
+        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300/90 shadow-[0_2px_8px_rgba(15,23,42,0.06)] hover:shadow-md transition min-w-0">
           <div className="flex items-center justify-between gap-1.5">
-            <span className="text-[13px] sm:text-sm font-medium text-slate-600">মোট বিল দাবি</span>
-            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center shrink-0">
+            <span className="text-[13px] sm:text-sm font-semibold text-slate-700">মোট বিল দাবি</span>
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center shrink-0">
               <Receipt className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="font-display text-[21px] sm:text-[25px] font-bold text-slate-950 mt-2 tracking-tight whitespace-nowrap">
+          <p className="font-display text-[clamp(18px,4.8vw,25px)] font-bold text-slate-950 mt-2 tracking-tight leading-tight break-words">
             ৳ {toBn(totalBilled)}
           </p>
         </div>
       </div>
 
-      {/* Main Bills & Collection Section (Standalone Clean Mobile Cards + Desktop Full Table) */}
-      <div className="md:bg-white md:rounded-2xl md:border md:border-slate-200/90 md:shadow-xs md:overflow-hidden">
+      {/* Main Bills & Collection Section (Clean 2-Layer Standalone Mobile Cards + Desktop Full Table) */}
+      <div className="md:bg-white md:rounded-2xl md:border md:border-slate-300/90 md:shadow-[0_2px_10px_rgba(15,23,42,0.06)] md:overflow-hidden">
         {/* Filter & Search Header */}
-        <div className="bg-white rounded-2xl border border-slate-300 shadow-xs p-4 mb-3.5 md:mb-0 md:rounded-none md:border-0 md:border-b md:border-slate-200 md:shadow-none sm:p-5 space-y-3">
+        <div className="bg-white rounded-2xl border border-slate-300 shadow-[0_2px_8px_rgba(15,23,42,0.06)] p-4 mb-3.5 md:mb-0 md:rounded-none md:border-0 md:border-b md:border-slate-200 md:shadow-none sm:p-5 space-y-3">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <h2 className="text-base sm:text-lg font-bold text-slate-950 flex items-center gap-2">
                 <Receipt className="w-5 h-5 text-emerald-700 shrink-0" />
                 ভাড়ার তালিকা
               </h2>
@@ -312,20 +312,20 @@ export default function DashboardPage() {
                 placeholder="ফ্ল্যাট বা ভাড়াটিয়া খুঁজুন..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full sm:w-64 pl-10 pr-3.5 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-900 font-semibold"
+                className="w-full sm:w-64 pl-10 pr-3.5 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none text-slate-950 font-semibold"
               />
             </div>
           </div>
 
-          {/* 1-Click Status Filter Tabs (All | Due | Paid) */}
-          <div className="grid grid-cols-3 sm:flex sm:items-center gap-2">
+          {/* 1-Click Status Filter Tabs (Zoom-Safe Wrapping Pills) */}
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setStatusFilter('all')}
-              className={`px-3 py-2 min-h-[40px] rounded-xl text-[13px] font-bold border transition cursor-pointer whitespace-nowrap ${
+              className={`flex-auto sm:flex-none px-2.5 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-[12.5px] sm:text-[13px] font-bold border transition cursor-pointer whitespace-nowrap ${
                 statusFilter === 'all'
                   ? 'bg-slate-900 text-white border-slate-900 shadow-2xs'
-                  : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'
+                  : 'bg-slate-50 text-slate-900 border-slate-300 hover:bg-slate-100'
               }`}
             >
               সব ({toBn(propertyBills.length)})
@@ -333,10 +333,10 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => setStatusFilter('due')}
-              className={`px-3 py-2 min-h-[40px] rounded-xl text-[13px] font-bold border transition cursor-pointer whitespace-nowrap ${
+              className={`flex-auto sm:flex-none px-2.5 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-[12.5px] sm:text-[13px] font-bold border transition cursor-pointer whitespace-nowrap ${
                 statusFilter === 'due'
-                  ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
-                  : 'bg-rose-50/70 text-rose-800 border-rose-200 hover:bg-rose-100'
+                  ? 'bg-rose-700 text-white border-rose-700 shadow-2xs'
+                  : 'bg-rose-50/70 text-rose-900 border-rose-200 hover:bg-rose-100'
               }`}
             >
               বকেয়া ({toBn(unpaidBillsCount)})
@@ -344,10 +344,10 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={() => setStatusFilter('paid')}
-              className={`px-3 py-2 min-h-[40px] rounded-xl text-[13px] font-bold border transition cursor-pointer whitespace-nowrap ${
+              className={`flex-auto sm:flex-none px-2.5 sm:px-3.5 py-2 min-h-[40px] rounded-xl text-[12.5px] sm:text-[13px] font-bold border transition cursor-pointer whitespace-nowrap ${
                 statusFilter === 'paid'
                   ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
-                  : 'bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                  : 'bg-emerald-50/70 text-emerald-900 border-emerald-200 hover:bg-emerald-100'
               }`}
             >
               পরিশোধিত ({toBn(paidBillsCount)})
@@ -355,7 +355,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* MOBILE VIEW (< md): Individual Standalone Card per Flat */}
+        {/* MOBILE VIEW (< md): Clean 2-Layer Standalone Card per Flat (Zero Box-Inside-Box) */}
         <div className="md:hidden space-y-3.5">
           {filteredBills.length === 0 ? (
             <div className="bg-white rounded-2xl border border-slate-300 py-10 px-4 text-center text-sm text-slate-700 font-semibold shadow-xs">
@@ -369,79 +369,79 @@ export default function DashboardPage() {
               return (
                 <div
                   key={bill.id}
-                  className="bg-white rounded-2xl border border-slate-300 shadow-[0_3px_12px_rgba(15,23,42,0.07)] p-4 space-y-3"
+                  className="bg-white rounded-2xl border border-slate-300 shadow-[0_2px_10px_rgba(15,23,42,0.07)] overflow-hidden"
                 >
                   {/* Top Row: Flat + Tenant + Status */}
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="px-4 py-3.5 flex flex-wrap items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 font-bold text-[13px] flex items-center justify-center shrink-0">
                         {toBnFlatBadge(flat?.name)}
                       </span>
                       <div className="min-w-0">
-                        <div className="font-bold text-[16px] text-slate-950 truncate leading-snug">{flat?.name}</div>
-                        <div className="text-[13.5px] text-slate-700 font-medium truncate">{tenant?.name}</div>
+                        <div className="font-bold text-[16px] text-slate-950 leading-snug break-words">{flat?.name}</div>
+                        <div className="text-[13.5px] text-slate-700 font-medium break-words">{tenant?.name}</div>
                       </div>
                     </div>
                     <div className="shrink-0">{getStatusBadge(bill.status)}</div>
                   </div>
 
-                  {/* Smooth Uniform 1px Soft-Ledger Table (Zero Harsh Dividers) */}
-                  <div className="rounded-xl border border-slate-200/80 overflow-hidden divide-y divide-slate-200/60">
-                    <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-white">
-                      <span className="font-medium text-slate-600">মূল ভাড়া</span>
-                      <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                  {/* Direct Flush Hairline Ledger Rows (No Nested Inner Box!) */}
+                  <div className="border-t border-slate-200/80 divide-y divide-slate-200/65">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-white">
+                      <span className="font-medium text-slate-700">মূল ভাড়া</span>
+                      <span className="font-display font-semibold text-[14.5px] text-slate-950">
                         ৳ {toBn(bill.baseRent)}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-slate-50/75">
-                      <span className="font-medium text-slate-600">বিদ্যুৎ</span>
-                      <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-slate-50/75">
+                      <span className="font-medium text-slate-700">বিদ্যুৎ</span>
+                      <span className="font-display font-semibold text-[14.5px] text-slate-950">
                         ৳ {toBn(bill.electricityBill)}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-white">
-                      <span className="font-medium text-slate-600">গ্যাস ও কমন</span>
-                      <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-white">
+                      <span className="font-medium text-slate-700">গ্যাস ও কমন</span>
+                      <span className="font-display font-semibold text-[14.5px] text-slate-950">
                         ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
                       </span>
                     </div>
                     {(bill.parkingBill || 0) > 0 && (
-                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-slate-50/75">
-                        <span className="font-medium text-slate-600">পার্কিং ভাড়া</span>
-                        <span className="font-display font-semibold text-[14.5px] text-slate-900 whitespace-nowrap">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-slate-50/75">
+                        <span className="font-medium text-slate-700">পার্কিং ভাড়া</span>
+                        <span className="font-display font-semibold text-[14.5px] text-slate-950">
                           ৳ {toBn(bill.parkingBill || 0)}
                         </span>
                       </div>
                     )}
                     {bill.previousDue > 0 && (
-                      <div className="flex items-center justify-between px-3.5 py-2 text-[13.5px] bg-rose-50/40">
-                        <span className="font-medium text-rose-700">পূর্বের বকেয়া</span>
-                        <span className="font-display font-semibold text-[14.5px] text-rose-700 whitespace-nowrap">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-rose-50/45">
+                        <span className="font-medium text-rose-800">পূর্বের বকেয়া</span>
+                        <span className="font-display font-semibold text-[14.5px] text-rose-800">
                           + ৳ {toBn(bill.previousDue)}
                         </span>
                       </div>
                     )}
-                    <div className="flex items-center justify-between px-3.5 py-2 text-[14px] bg-slate-50/90">
-                      <span className="font-semibold text-slate-800">মোট বিল</span>
-                      <span className="font-display font-bold text-[15.5px] text-slate-950 whitespace-nowrap">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[14px] bg-slate-50/90">
+                      <span className="font-semibold text-slate-900">মোট বিল</span>
+                      <span className="font-display font-bold text-[15.5px] text-slate-950">
                         ৳ {toBn(bill.totalAmount)}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between px-3.5 py-2 text-[14px] bg-white">
-                      <span className="font-semibold text-slate-800">আদায়</span>
-                      <span className="font-display font-bold text-[15.5px] text-emerald-700 whitespace-nowrap">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[14px] bg-white">
+                      <span className="font-semibold text-slate-900">আদায়</span>
+                      <span className="font-display font-bold text-[15.5px] text-emerald-800">
                         ৳ {toBn(bill.paidAmount)}
                       </span>
                     </div>
                     <div
-                      className={`flex items-center justify-between px-3.5 py-2.5 text-[14px] ${
-                        bill.dueAmount > 0 ? 'bg-rose-50/70' : 'bg-emerald-50/55'
+                      className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2.5 text-[14px] ${
+                        bill.dueAmount > 0 ? 'bg-rose-50/75' : 'bg-emerald-50/60'
                       }`}
                     >
-                      <span className="font-semibold text-slate-900">বাকি</span>
+                      <span className="font-semibold text-slate-950">বাকি</span>
                       <span
-                        className={`font-display font-bold text-[16.5px] whitespace-nowrap ${
-                          bill.dueAmount > 0 ? 'text-rose-600' : 'text-emerald-800'
+                        className={`font-display font-bold text-[16.5px] ${
+                          bill.dueAmount > 0 ? 'text-rose-700' : 'text-emerald-800'
                         }`}
                       >
                         ৳ {toBn(bill.dueAmount)}
@@ -449,12 +449,12 @@ export default function DashboardPage() {
                     </div>
                   </div>
 
-                  {/* Clean Text-Only Action Row (No Cluttering Icons) */}
-                  <div className="flex items-center gap-2 pt-0.5">
+                  {/* Clean Text-Only Zoom-Safe Action Row */}
+                  <div className="px-4 py-3 border-t border-slate-200/80 bg-white flex flex-wrap items-center gap-2">
                     {bill.dueAmount > 0 && (
                       <button
                         onClick={() => setSelectedBillForPayment(bill)}
-                        className="flex-1 inline-flex items-center justify-center px-3 py-2 min-h-[42px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold text-[14px] shadow-xs transition active:scale-95 cursor-pointer"
+                        className="flex-1 min-w-[110px] inline-flex items-center justify-center px-3 py-2 min-h-[42px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold text-[14px] shadow-xs transition active:scale-95 cursor-pointer"
                       >
                         আদায় করুন
                       </button>
@@ -462,7 +462,7 @@ export default function DashboardPage() {
 
                     <button
                       onClick={() => setSelectedBillForReceipt(bill)}
-                      className={`${bill.dueAmount > 0 ? 'px-4' : 'flex-1 px-3'} inline-flex items-center justify-center py-2 min-h-[42px] border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 rounded-xl font-bold text-[14px] transition cursor-pointer`}
+                      className={`${bill.dueAmount > 0 ? 'px-4' : 'flex-1 px-3'} inline-flex items-center justify-center py-2 min-h-[42px] border border-slate-300 bg-white hover:bg-slate-50 text-slate-950 rounded-xl font-bold text-[14px] transition cursor-pointer`}
                     >
                       রসিদ
                     </button>
@@ -679,34 +679,34 @@ export default function DashboardPage() {
               return (
                 <div
                   key={pay.id}
-                  className="bg-white rounded-2xl border border-slate-300 shadow-[0_3px_10px_rgba(15,23,42,0.06)] p-4 space-y-2.5"
+                  className="bg-white rounded-2xl border border-slate-300 shadow-[0_2px_10px_rgba(15,23,42,0.07)] overflow-hidden"
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="px-4 py-3.5 flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="font-bold text-[15.5px] text-slate-950 leading-snug">
+                      <div className="font-bold text-[15.5px] text-slate-950 leading-snug break-words">
                         {flat?.name} • {tenant?.name}
                       </div>
                       <span className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-md border mt-1 ${methodDetails.style}`}>
                         {methodDetails.label}
                       </span>
                     </div>
-                    <span className="font-display font-bold text-[17px] text-emerald-700 whitespace-nowrap shrink-0">
+                    <span className="font-display font-bold text-[17px] text-emerald-800 shrink-0">
                       + ৳ {toBn(pay.amount)}
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 overflow-hidden divide-y divide-slate-200/60 text-[13px]">
-                    <div className="flex items-center justify-between px-3 py-2 gap-2 bg-white">
-                      <span className="font-medium text-slate-600">রসিদ নং</span>
-                      <span className="font-semibold text-slate-900">{toBnRaw(pay.receiptNo)}</span>
+                  <div className="border-t border-slate-200/80 divide-y divide-slate-200/65 text-[13px]">
+                    <div className="flex flex-wrap items-center justify-between px-4 py-2 gap-x-2 gap-y-0.5 bg-white">
+                      <span className="font-medium text-slate-700">রসিদ নং</span>
+                      <span className="font-semibold text-slate-950">{toBnRaw(pay.receiptNo)}</span>
                     </div>
-                    <div className="flex items-center justify-between px-3 py-2 gap-2 bg-slate-50/75">
-                      <span className="font-medium text-slate-600">তারিখ ও গ্রহণকারী</span>
-                      <span className="font-semibold text-slate-900">{toBnRaw(pay.date)} • {pay.collectedBy}</span>
+                    <div className="flex flex-wrap items-center justify-between px-4 py-2 gap-x-2 gap-y-0.5 bg-slate-50/75">
+                      <span className="font-medium text-slate-700">তারিখ ও গ্রহণকারী</span>
+                      <span className="font-semibold text-slate-950">{toBnRaw(pay.date)} • {pay.collectedBy}</span>
                     </div>
                     {pay.remarks && (
-                      <div className="px-3 py-2 text-[12.5px] text-slate-700 font-medium leading-relaxed bg-white">
-                        <span className="font-semibold text-slate-800">নোট: </span>
+                      <div className="px-4 py-2 text-[12.5px] text-slate-700 font-medium leading-relaxed bg-white">
+                        <span className="font-semibold text-slate-900">নোট: </span>
                         {pay.remarks}
                       </div>
                     )}
