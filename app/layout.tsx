@@ -47,8 +47,31 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://varakhata-bd.vercel.app'),
   title: 'ভাড়া খাতা - বাড়িওয়ালাদের স্মার্ট রেন্ট ম্যানেজমেন্ট',
   description: 'খাতা-কলম ছাড়াই বাড়ি ও ফ্ল্যাটের মাসিক ভাড়া, বকেয়া, সাব-মিটার বিল ও ভাড়াটিয়া পুলিশ ভেরিফিকেশন ফরম পরিচালনা করুন।',
+  openGraph: {
+    type: 'website',
+    locale: 'bn_BD',
+    url: 'https://varakhata-bd.vercel.app',
+    siteName: 'ভাড়া খাতা',
+    title: 'ভাড়া খাতা — বাড়িওয়ালাদের স্মার্ট রেন্ট ম্যানেজমেন্ট',
+    description: 'খাতা-কলম ছাড়াই বাড়ি ও ফ্ল্যাটের মাসিক ভাড়া, বকেয়া, সাব-মিটার বিল ও WhatsApp মানি রসিদ পরিচালনা করুন।',
+    images: [
+      {
+        url: '/og-varakhata.png',
+        width: 1200,
+        height: 630,
+        alt: 'ভাড়া খাতা — SoftMetic',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ভাড়া খাতা — বাড়িওয়ালাদের স্মার্ট রেন্ট ম্যানেজমেন্ট',
+    description: 'খাতা-কলম ছাড়াই বাড়ি ও ফ্ল্যাটের মাসিক ভাড়া, বকেয়া, সাব-মিটার বিল ও WhatsApp মানি রসিদ পরিচালনা করুন।',
+    images: ['/og-varakhata.png'],
+  },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
