@@ -371,16 +371,16 @@ export default function FlatsPage() {
 
       {/* Add Flat Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 text-gray-900 border border-gray-100 my-8">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-              <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                <Building2 className="w-5 h-5 text-emerald-600" />
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-5 sm:p-6 text-slate-950 border border-slate-300 my-8">
+            <div className="flex items-center justify-between pb-3.5 border-b border-slate-200/80">
+              <h3 className="text-lg font-bold text-slate-950 flex items-center gap-2">
+                <Building2 className="w-5 h-5 text-emerald-700" />
                 নতুন ফ্ল্যাট বা রুম যোগ করুন
               </h3>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-gray-400 hover:text-gray-600 p-1 rounded-lg"
+                className="text-slate-500 hover:text-slate-900 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

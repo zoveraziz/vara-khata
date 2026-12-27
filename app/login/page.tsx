@@ -50,21 +50,21 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#E6ECF2] flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Link href="/" className="inline-flex items-center">
           <BrandLogo size="lg" showSubtitle={true} />
         </Link>
-        <h2 className="mt-4 text-2xl font-black text-slate-900 tracking-tight">
+        <h2 className="mt-4 text-2xl font-bold text-slate-950 tracking-tight">
           আপনার অ্যাকাউন্টে লগইন করুন
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs sm:text-[13px] text-slate-700 font-medium">
           আপনার বাড়ি বা ফ্ল্যাটের ভাড়া ও বিলের খতিয়ানে প্রবেশ করুন।
         </p>
       </div>
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        <div className="bg-white py-8 px-6 shadow-xl rounded-3xl sm:px-10 border border-slate-200/80">
+      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-white py-7 px-6 shadow-[0_6px_24px_rgba(15,23,42,0.08)] rounded-2xl sm:rounded-3xl sm:px-9 border border-slate-300">
           {error && (
             <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
@@ -85,7 +85,7 @@ export default function LoginPage() {
                   placeholder="যেমন: 01711223344"
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  className="vk-num w-full pl-10 pr-3.5 py-2.5 min-h-[44px] border border-slate-300 rounded-xl text-[15px] text-slate-950 font-semibold focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 focus:outline-none"
                 />
               </div>
             </div>

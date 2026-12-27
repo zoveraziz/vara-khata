@@ -321,16 +321,16 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
                       key={item.bill.id}
                       className="bg-white rounded-2xl border border-slate-300 shadow-[0_3px_12px_rgba(15,23,42,0.07)] p-4 space-y-3"
                     >
-                      <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-bold text-[16px] text-slate-950 truncate">{item.tenant.name}</div>
-                          <div className="text-[13.5px] text-slate-800 font-semibold mt-0.5">
-                            {item.flat.name} • {toBnRaw(item.tenant.phone)}
+                          <div className="font-bold text-[16px] text-slate-950 break-words">{item.tenant.name}</div>
+                          <div className="text-[13.5px] text-slate-700 font-semibold mt-0.5">
+                            {item.flat.name} • <span className="vk-num text-[14.5px] text-slate-900 font-bold">{toBnRaw(item.tenant.phone)}</span>
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="block text-[13px] font-bold text-slate-800">বকেয়া</span>
-                          <span className="font-display font-bold text-[16.5px] text-rose-600 whitespace-nowrap">
+                          <span className="block text-[12.5px] font-semibold text-slate-700">বকেয়া</span>
+                          <span className="font-display font-bold text-[18px] text-rose-700">
                             ৳ {toBn(item.bill.dueAmount)}
                           </span>
                         </div>
@@ -390,14 +390,14 @@ ${customNote ? `\nবিশেষ দ্রষ্টব্য: ${customNote}` : 
                               {item.flat.name}
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 font-mono font-bold text-slate-700 whitespace-nowrap">
-                            {item.tenant.phone}
+                          <td className="py-3.5 px-4 vk-num text-[14px] font-bold text-slate-900 whitespace-nowrap">
+                            {toBnRaw(item.tenant.phone)}
                           </td>
                           <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                            <div className="font-black text-rose-600 text-sm sm:text-base">
-                              ৳ {item.bill.dueAmount.toLocaleString()}
+                            <div className="font-display font-bold text-rose-700 text-[16px]">
+                              ৳ {toBn(item.bill.dueAmount)}
                             </div>
-                            <div className="text-xs text-slate-400">মোট বিল: ৳{item.bill.totalAmount.toLocaleString()}</div>
+                            <div className="vk-num text-[12.5px] text-slate-700">মোট বিল: ৳ {toBn(item.bill.totalAmount)}</div>
                           </td>
                           <td className="py-3.5 px-4 text-center whitespace-nowrap">
                             <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { Bill } from '@/types';
+import { toBn } from '@/lib/formatters';
 import {
   X,
   Receipt,
@@ -75,25 +76,25 @@ export default function EditBillModal({ bill, onClose }: EditBillModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 text-slate-900 border border-slate-100 animate-in fade-in zoom-in-95 my-8">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-5 sm:p-6 text-slate-950 border border-slate-300 animate-in fade-in zoom-in-95 my-8">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-200/80">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shrink-0">
               <Receipt className="w-5 h-5 text-emerald-700" />
             </div>
             <div>
-              <h3 className="text-base font-black text-slate-900">
+              <h3 className="text-base font-bold text-slate-950">
                 ভাড়া ও ইউটিলিটি বিল এডিট
               </h3>
-              <p className="text-xs text-slate-500">
-                {flat?.name} — {tenant?.name} ({bill.monthName})
+              <p className="text-xs text-slate-700 font-medium">
+                {flat?.name} — {tenant?.name} ({toBn(bill.monthName)})
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition"
+            className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -239,45 +240,45 @@ export default function EditBillModal({ bill, onClose }: EditBillModalProps) {
           </div>
 
           {/* Recalculation Summary Box */}
-          <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/80 rounded-2xl p-4 space-y-2">
-            <div className="flex justify-between items-center text-xs text-slate-600">
-              <span>চলতি মাসের মোট বিল:</span>
-              <span className="font-bold text-slate-900">
-                ৳ {(baseRent + electricityBill + gasBill + waterBill + serviceCharge + parkingBill + otherBill).toLocaleString()}
+          <div className="bg-slate-50 border border-slate-300/90 rounded-2xl overflow-hidden divide-y divide-slate-200/75">
+            <div className="px-4 py-2.5 flex justify-between items-center text-[13px] text-slate-700 bg-white">
+              <span className="font-medium">চলতি মাসের মোট বিল</span>
+              <span className="font-display font-bold text-[16px] text-slate-950">
+                ৳ {toBn(baseRent + electricityBill + gasBill + waterBill + serviceCharge + parkingBill + otherBill)}
               </span>
             </div>
             {bill.previousDue > 0 && (
-              <div className="flex justify-between items-center text-xs text-rose-600">
-                <span>পূর্বের বকেয়া যোগ:</span>
-                <span className="font-bold">+ ৳ {bill.previousDue.toLocaleString()}</span>
+              <div className="px-4 py-2.5 flex justify-between items-center text-[13px] text-rose-800 bg-rose-50/45">
+                <span className="font-medium">পূর্বের বকেয়া যোগ</span>
+                <span className="font-display font-bold text-[16px]">+ ৳ {toBn(bill.previousDue)}</span>
               </div>
             )}
             {bill.paidAmount > 0 && (
-              <div className="flex justify-between items-center text-xs text-emerald-700">
-                <span>ইতিমধ্যে পরিশোধিত:</span>
-                <span className="font-bold">- ৳ {bill.paidAmount.toLocaleString()}</span>
+              <div className="px-4 py-2.5 flex justify-between items-center text-[13px] text-emerald-800 bg-white">
+                <span className="font-medium">ইতিমধ্যে পরিশোধিত</span>
+                <span className="font-display font-bold text-[16px]">- ৳ {toBn(bill.paidAmount)}</span>
               </div>
             )}
-            <div className="border-t border-emerald-200/80 pt-2 flex justify-between items-center text-sm font-black text-slate-900">
-              <span>সর্বমোট বর্তমান বকেয়া:</span>
-              <span className="text-base text-rose-600 font-black">
-                ৳ {newDue.toLocaleString()}
+            <div className={`px-4 py-3 flex justify-between items-center text-sm font-bold text-slate-950 ${newDue > 0 ? 'bg-rose-50/75' : 'bg-emerald-50/60'}`}>
+              <span>সর্বমোট বর্তমান বকেয়া</span>
+              <span className={`font-display text-[18px] font-bold ${newDue > 0 ? 'text-rose-700' : 'text-emerald-800'}`}>
+                ৳ {toBn(newDue)}
               </span>
             </div>
           </div>
 
           {/* Footer Actions */}
-          <div className="flex items-center justify-end gap-2.5 pt-2">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold rounded-xl text-xs transition"
+              className="px-4 py-2.5 min-h-[42px] border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold rounded-xl text-xs transition cursor-pointer"
             >
               বাতিল
             </button>
             <button
               type="submit"
-              className="flex items-center gap-1.5 px-5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs shadow-md transition active:scale-95"
+              className="flex items-center gap-1.5 px-5 py-2.5 min-h-[42px] bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs shadow-md transition active:scale-95 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>বিল আপডেট সংরক্ষণ করুন</span>

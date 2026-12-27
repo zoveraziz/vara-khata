@@ -17,6 +17,7 @@ import {
   Car,
 } from 'lucide-react';
 import Link from 'next/link';
+import { toBn } from '@/lib/formatters';
 
 function NewTenantForm() {
   const router = useRouter();
@@ -100,49 +101,49 @@ function NewTenantForm() {
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Back button & Title */}
-      <div className="flex items-center gap-3">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-300 shadow-[0_2px_10px_rgba(15,23,42,0.07)] flex items-center gap-3">
         <Link
           href="/tenants"
-          className="p-2 bg-white rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition"
+          className="p-2.5 bg-slate-50 rounded-xl border border-slate-300 text-slate-800 hover:bg-slate-100 transition shrink-0"
         >
           <ArrowLeft className="w-5 h-5" />
         </Link>
-        <div>
-          <h1 className="text-xl font-black text-slate-900 flex items-center gap-2">
-            <Users className="w-6 h-6 text-emerald-700" />
-            নতুন ভাড়াটিয়া নিবন্ধন (Onboarding)
+        <div className="min-w-0">
+          <h1 className="text-lg sm:text-xl font-bold text-slate-950 flex items-center gap-2">
+            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-700 shrink-0" />
+            <span>নতুন ভাড়াটিয়া নিবন্ধন</span>
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs sm:text-[13px] text-slate-700 font-medium mt-0.5">
             ভাড়াটিয়ার সকল তথ্য পুলিশ ভেরিফিকেশন ফরম ও ডিজিটাল রসিদের সাথে স্বয়ংক্রিয়ভাবে যুক্ত হবে।
           </p>
         </div>
       </div>
 
       {/* Main Form */}
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6">
+      <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-300 p-5 sm:p-6 shadow-[0_2px_10px_rgba(15,23,42,0.07)] space-y-6">
         {/* Section 1: Flat Selection */}
         <div>
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 pb-2 border-b border-slate-100">
-            <Building className="w-4 h-4 text-emerald-600" />
+          <h3 className="text-sm sm:text-[15px] font-bold text-slate-950 flex items-center gap-2 pb-2.5 border-b border-slate-200/80">
+            <Building className="w-4 h-4 text-emerald-700 shrink-0" />
             ১. ফ্ল্যাট ও ভাড়ার বিবরণ
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-3.5">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                ফ্ল্যাট নির্বাচন করুন <span className="text-red-500">*</span>
+              <label className="block text-[13px] font-bold text-slate-800 mb-1.5">
+                ফ্ল্যাট নির্বাচন করুন <span className="text-rose-600">*</span>
               </label>
               <select
                 required
                 value={flatId}
                 onChange={(e) => setFlatId(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white font-medium"
+                className="w-full px-3 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm text-slate-950 focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white font-semibold"
               >
                 {propertyFlats.length === 0 ? (
                   <option value="">কোনো ফ্ল্যাট নেই — আগে ফ্ল্যাট যুক্ত করুন</option>
                 ) : (
                   propertyFlats.map((f) => (
                     <option key={f.id} value={f.id}>
-                      {f.name} ({f.status === 'vacant' ? 'খালি আছে' : 'বর্তমান ভাড়াটিয়া আছে'}) — ৳{f.rent}
+                      {f.name} ({f.status === 'vacant' ? 'খালি আছে' : 'বর্তমান ভাড়াটিয়া আছে'}) — ৳ {toBn(f.rent)}
                     </option>
                   ))
                 )}
@@ -150,8 +151,8 @@ function NewTenantForm() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                ভাড়া শুরুর তারিখ <span className="text-red-500">*</span>
+              <label className="block text-[13px] font-bold text-slate-800 mb-1.5">
+                ভাড়া শুরুর তারিখ <span className="text-rose-600">*</span>
               </label>
               <input
                 type="date"
@@ -427,7 +428,7 @@ function NewTenantForm() {
                 placeholder="যেমন: 01812345678"
                 value={emergencyContactPhone}
                 onChange={(e) => setEmergencyContactPhone(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                className="vk-num w-full px-3 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-[15px] text-slate-950 font-semibold focus:ring-2 focus:ring-emerald-600 focus:outline-none"
               />
             </div>
 
@@ -445,18 +446,18 @@ function NewTenantForm() {
         </div>
 
         {/* Submit Actions */}
-        <div className="flex gap-4 pt-4 border-t border-slate-200">
+        <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-200/80">
           <Link
             href="/tenants"
-            className="px-6 py-2.5 border border-slate-300 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-50 transition text-center"
+            className="px-6 py-2.5 min-h-[44px] border border-slate-300 text-slate-800 rounded-xl text-sm font-bold hover:bg-slate-50 transition text-center flex items-center justify-center"
           >
             বাতিল
           </Link>
           <button
             type="submit"
-            className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow-md transition flex items-center justify-center gap-2"
+            className="flex-1 min-w-[200px] py-2.5 px-4 min-h-[44px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-sm font-bold shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
           >
-            <CheckCircle2 className="w-5 h-5" />
+            <CheckCircle2 className="w-5 h-5 shrink-0" />
             <span>ভাড়াটিয়া সংরক্ষণ ও পুলিশ ফরম প্রস্তুত করুন</span>
           </button>
         </div>

@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   Sparkles,
 } from 'lucide-react';
+import { toBn } from '@/lib/formatters';
 
 function ToLetContent() {
   const searchParams = useSearchParams();
@@ -67,29 +68,29 @@ function ToLetContent() {
   return (
     <div className="space-y-6">
       {/* Top Header (Hidden in Print) */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print:hidden">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-slate-300 shadow-[0_2px_10px_rgba(15,23,42,0.07)] print:hidden">
         <div>
-          <h1 className="text-xl font-black text-slate-900 flex items-center gap-2">
-            <FileText className="w-6 h-6 text-emerald-700" />
+          <h1 className="text-xl font-bold text-slate-950 flex items-center gap-2">
+            <FileText className="w-6 h-6 text-emerald-700 shrink-0" />
             টু-লেট (TO-LET) পোস্টার ও নোটিশ জেনারেটর
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs sm:text-[13px] text-slate-700 font-medium mt-1">
             গেটে লাগানোর জন্য আকর্ষণীয় প্রিন্ট পোস্টার অথবা ফেসবুকে পোস্ট করার টেক্সট এক ক্লিকে তৈরি করুন।
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 rounded-xl text-xs font-bold transition cursor-pointer"
           >
-            {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? 'পোস্ট কপি হয়েছে!' : 'ফেসবুক পোস্ট কপি'}</span>
           </button>
 
           <button
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition shadow"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition shadow-xs cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>পোস্টার প্রিন্ট করুন</span>
@@ -99,66 +100,66 @@ function ToLetContent() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 print:block">
         {/* Left Form Controls (Hidden in Print) */}
-        <div className="lg:col-span-5 space-y-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print:hidden">
-          <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2 pb-2 border-b border-slate-100">
-            <Sparkles className="w-4 h-4 text-emerald-600" />
+        <div className="lg:col-span-5 space-y-4 bg-white p-5 rounded-2xl border border-slate-300 shadow-[0_2px_10px_rgba(15,23,42,0.07)] print:hidden">
+          <h3 className="font-bold text-slate-950 text-sm flex items-center gap-2 pb-2.5 border-b border-slate-200/80">
+            <Sparkles className="w-4 h-4 text-emerald-700" />
             পোস্টারের তথ্য কাস্টমাইজ করুন
           </h3>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-[13px] font-bold text-slate-800 mb-1.5">
               ফ্ল্যাট নির্বাচন করুন
             </label>
             <select
               value={selectedFlatId}
               onChange={(e) => setSelectedFlatId(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold focus:outline-none bg-white"
+              className="w-full px-3 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm text-slate-950 font-semibold focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white"
             >
               {propertyFlats.map((f) => (
                 <option key={f.id} value={f.id}>
-                  {f.name} ({f.floor} তলা) — ৳{f.rent.toLocaleString()}
+                  {f.name} ({toBn(f.floor)} তলা) — ৳ {toBn(f.rent)}
                 </option>
               ))}
             </select>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">যাদের জন্য প্রযোজ্য</label>
+            <label className="block text-[13px] font-bold text-slate-800 mb-1.5">যাদের জন্য প্রযোজ্য</label>
             <input
               type="text"
               value={targetTenant}
               onChange={(e) => setTargetTenant(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:outline-none"
+              className="w-full px-3 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm text-slate-950 font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">কবে থেকে ভাড়া হবে</label>
+            <label className="block text-[13px] font-bold text-slate-800 mb-1.5">কবে থেকে ভাড়া হবে</label>
             <input
               type="text"
               value={rentAvailableFrom}
               onChange={(e) => setRentAvailableFrom(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:outline-none"
+              className="w-full px-3 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm text-slate-950 font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">যোগাযোগের মোবাইল নম্বর</label>
+            <label className="block text-[13px] font-bold text-slate-800 mb-1.5">যোগাযোগের মোবাইল নম্বর</label>
             <input
               type="text"
               value={contactPhone}
               onChange={(e) => setContactPhone(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-mono font-bold focus:outline-none"
+              className="vk-num w-full px-3 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-[15px] text-slate-950 font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">বিশেষ সুযোগ-সুবিধা</label>
+            <label className="block text-[13px] font-bold text-slate-800 mb-1.5">বিশেষ সুযোগ-সুবিধা</label>
             <textarea
               rows={3}
               value={specialFeatures}
               onChange={(e) => setSpecialFeatures(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:outline-none"
+              className="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm text-slate-950 font-medium focus:ring-2 focus:ring-emerald-600 focus:outline-none"
             />
           </div>
         </div>
@@ -188,25 +189,25 @@ function ToLetContent() {
 
             {/* Poster Features Grid */}
             <div className="my-6 bg-slate-50 border-2 border-black p-5 rounded-xl space-y-3 text-sm sm:text-base font-bold">
-              <div className="flex justify-between items-center border-b border-dashed border-slate-300 pb-2">
+              <div className="flex flex-wrap justify-between items-center border-b border-dashed border-slate-300 pb-2 gap-2">
                 <span>ফ্ল্যাট / তলা:</span>
-                <span className="text-xl font-black">{currentFlat?.name} ({currentFlat?.floor} তলা)</span>
+                <span className="vk-num text-xl font-bold">{currentFlat?.name} ({toBn(currentFlat?.floor || 1)} তলা)</span>
               </div>
-              <div className="flex justify-between items-center border-b border-dashed border-slate-300 pb-2">
+              <div className="flex flex-wrap justify-between items-center border-b border-dashed border-slate-300 pb-2 gap-2">
                 <span>বেডরুম ও বাথরুম:</span>
-                <span>{currentFlat?.bedrooms} টি বেডরুম, {currentFlat?.bathrooms} টি বাথরুম</span>
+                <span className="vk-num">{toBn(currentFlat?.bedrooms || 2)} টি বেডরুম, {toBn(currentFlat?.bathrooms || 2)} টি বাথরুম</span>
               </div>
-              <div className="flex justify-between items-center border-b border-dashed border-slate-300 pb-2">
+              <div className="flex flex-wrap justify-between items-center border-b border-dashed border-slate-300 pb-2 gap-2">
                 <span>বারান্দা:</span>
-                <span>{currentFlat?.balconies} টি খোলামেলা বারান্দা</span>
+                <span className="vk-num">{toBn(currentFlat?.balconies || 1)} টি খোলামেলা বারান্দা</span>
               </div>
-              <div className="flex justify-between items-center border-b border-dashed border-slate-300 pb-2">
+              <div className="flex flex-wrap justify-between items-center border-b border-dashed border-slate-300 pb-2 gap-2">
                 <span>কাদের জন্য:</span>
                 <span className="text-emerald-900">{targetTenant}</span>
               </div>
-              <div className="flex justify-between items-center pb-1">
+              <div className="flex flex-wrap justify-between items-center pb-1 gap-2">
                 <span>মাসিক ভাড়া:</span>
-                <span className="text-2xl font-black text-emerald-800">৳ {currentFlat?.rent.toLocaleString()} /-</span>
+                <span className="font-display text-2xl font-bold text-emerald-800">৳ {toBn(currentFlat?.rent || 0)} /-</span>
               </div>
             </div>
 

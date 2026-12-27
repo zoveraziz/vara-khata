@@ -447,20 +447,20 @@ export default function BillsPage() {
 
       {/* Bill Generator Modal */}
       {showGenModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 text-gray-900 border border-gray-100">
-            <h3 className="text-base font-bold text-gray-900 flex items-center gap-2 pb-3 border-b border-gray-100">
-              <Calendar className="w-5 h-5 text-emerald-600" />
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 text-slate-950 border border-slate-300">
+            <h3 className="text-base font-bold text-slate-950 flex items-center gap-2 pb-3 border-b border-slate-200/80">
+              <Calendar className="w-5 h-5 text-emerald-700 shrink-0" />
               নতুন মাসের ভাড়ার বিল তৈরি করুন
             </h3>
 
             <form onSubmit={handleCreateBills} className="mt-4 space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-gray-700 mb-1">মাস নির্বাচন করুন</label>
+                <label className="block text-[13px] font-bold text-slate-800 mb-1.5">মাস নির্বাচন করুন</label>
                 <select
                   value={genMonthNum}
                   onChange={(e) => setGenMonthNum(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none"
+                  className="w-full px-3 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-sm text-slate-950 font-semibold focus:ring-2 focus:ring-emerald-600 focus:outline-none bg-white"
                 >
                   {monthsList.map((m) => (
                     <option key={m.num} value={m.num}>
@@ -471,43 +471,43 @@ export default function BillsPage() {
               </div>
 
               <div>
-                <label className="block font-semibold text-gray-700 mb-1">বছর</label>
+                <label className="block text-[13px] font-bold text-slate-800 mb-1.5">বছর</label>
                 <input
                   type="number"
                   value={genYear}
                   onChange={(e) => setGenYear(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-semibold focus:outline-none"
+                  className="vk-num w-full px-3 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-[15px] text-slate-950 font-bold focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block font-semibold text-gray-700 mb-1">ভাড়া পরিশোধের শেষ তারিখ</label>
+                <label className="block text-[13px] font-bold text-slate-800 mb-1.5">ভাড়া পরিশোধের শেষ তারিখ</label>
                 <input
                   type="date"
                   value={genDueDate}
                   onChange={(e) => setGenDueDate(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none"
+                  className="vk-num w-full px-3 py-2.5 min-h-[42px] border border-slate-300 rounded-xl text-[15px] text-slate-950 font-semibold focus:ring-2 focus:ring-emerald-600 focus:outline-none"
                 />
               </div>
 
               {/* Only Base Rent Checkbox */}
-              <div className="flex items-start gap-2.5 p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <div className="flex items-start gap-2.5 p-3 bg-slate-50 rounded-xl border border-slate-300/80">
                 <input
                   type="checkbox"
                   id="genOnlyBaseRent"
                   checked={genOnlyBaseRent}
                   onChange={(e) => setGenOnlyBaseRent(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500 cursor-pointer"
+                  className="mt-0.5 w-4 h-4 text-emerald-700 rounded focus:ring-emerald-600 cursor-pointer"
                 />
-                <label htmlFor="genOnlyBaseRent" className="text-xs font-bold text-slate-800 cursor-pointer leading-tight">
+                <label htmlFor="genOnlyBaseRent" className="text-[13px] font-bold text-slate-900 cursor-pointer leading-tight">
                   শুরুতে শুধু মূল বাড়িভাড়ার বিল তৈরি করুন
-                  <span className="block text-xs font-normal text-slate-500 mt-0.5">
+                  <span className="block text-xs font-medium text-slate-700 mt-0.5">
                     গ্যাস, বিদ্যুৎ ও সার্ভিস চার্জ ০ থাকবে — পরবর্তীতে সুবিধা অনুযায়ী যোগ করবেন।
                   </span>
                 </label>
               </div>
 
-              <p className="text-xs text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200">
+              <p className="text-xs text-emerald-900 font-semibold bg-emerald-50 p-3 rounded-xl border border-emerald-200">
                 ✓ পূর্ববর্তী মাসের কোনো অপরিশোধিত বকেয়া থাকলে তা স্বয়ংক্রিয়ভাবে নতুন বিলে যোগ হয়ে যাবে।
               </p>
 
@@ -515,13 +515,13 @@ export default function BillsPage() {
                 <button
                   type="button"
                   onClick={() => setShowGenModal(false)}
-                  className="flex-1 py-2 border border-gray-300 text-gray-700 rounded-xl font-medium"
+                  className="flex-1 py-2.5 min-h-[42px] border border-slate-300 text-slate-800 hover:bg-slate-50 rounded-xl text-sm font-bold cursor-pointer"
                 >
                   বাতিল
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold shadow"
+                  className="flex-1 py-2.5 min-h-[42px] bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-sm font-bold shadow cursor-pointer"
                 >
                   বিল তৈরি করুন
                 </button>
