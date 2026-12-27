@@ -59,6 +59,13 @@ html:not(.dark) .text-gray-500:not(.printable-receipt-card *) {
 .font-display {
   font-family: var(--vk-display);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+}
+
+.vk-num {
+  font-family: var(--vk-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.025em;
 }
 
 .font-taka {

@@ -117,7 +117,7 @@ export default function TenantsPage() {
                       {flat?.name || 'ফ্ল্যাট নির্ধারিত হয়নি'}
                     </span>
                     <span className="text-xs text-slate-700 font-semibold">
-                      শুরু: <strong className="font-bold text-slate-950">{toBn(tenant.startDate)}</strong>
+                      শুরু: <strong className="vk-num text-[14px] font-bold text-slate-950">{toBn(tenant.startDate)}</strong>
                     </span>
                   </div>
 
@@ -131,7 +131,7 @@ export default function TenantsPage() {
                         {tenant.name}
                       </h3>
                       <p className="text-xs text-slate-700 font-semibold mt-0.5 break-words">{tenant.occupation}</p>
-                      <p className="text-xs text-emerald-900 font-mono font-bold mt-1">
+                      <p className="vk-num text-[15px] text-emerald-900 font-bold mt-1">
                         {toBn(tenant.phone)}
                       </p>
                     </div>
@@ -139,25 +139,25 @@ export default function TenantsPage() {
 
                   {/* Direct Flush Hairline Details Rows (No Nested Gray Box & Zoom-Safe Wrapping) */}
                   <div className="border-t border-slate-200/80 divide-y divide-slate-200/65 text-[13px]">
-                    <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-slate-50/55">
+                    <div className="px-4 sm:px-5 py-2.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-slate-50/55">
                       <span className="text-slate-700 font-medium">এনআইডি (NID)</span>
-                      <strong className="text-slate-950 font-mono font-semibold break-all">{toBn(tenant.nid)}</strong>
+                      <strong className="vk-num text-[14.5px] text-slate-950 font-bold break-all">{toBn(tenant.nid)}</strong>
                     </div>
-                    <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-white">
+                    <div className="px-4 sm:px-5 py-2.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-white">
                       <span className="text-slate-700 font-medium">অগ্রিম/জামানত</span>
-                      <strong className="font-display text-emerald-900 font-bold">৳ {toBn(tenant.advanceDeposit)}</strong>
+                      <strong className="font-display text-[16px] text-emerald-900 font-bold">৳ {toBn(tenant.advanceDeposit)}</strong>
                     </div>
                     {tenant.hasParking && (tenant.parkingRent || 0) > 0 && (
-                      <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-slate-50/55">
+                      <div className="px-4 sm:px-5 py-2.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-slate-50/55">
                         <span className="text-slate-700 font-medium">
                           পার্কিং ({tenant.parkingVehicleType === 'bike' ? 'বাইক' : 'কার'})
                         </span>
-                        <strong className="font-display text-emerald-900 font-bold">৳ {toBn(tenant.parkingRent || 0)}/মাস</strong>
+                        <strong className="font-display text-[15.5px] text-emerald-900 font-bold">৳ {toBn(tenant.parkingRent || 0)}/মাস</strong>
                       </div>
                     )}
-                    <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-slate-50/55">
+                    <div className="px-4 sm:px-5 py-2.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 bg-slate-50/55">
                       <span className="text-slate-700 font-medium">মোট হিসাবকৃত মাস</span>
-                      <strong className="text-slate-950 font-semibold">{toBn(tenantBills.length)} মাস</strong>
+                      <strong className="vk-num text-[14.5px] text-slate-950 font-bold">{toBn(tenantBills.length)} মাস</strong>
                     </div>
                     <div
                       className={`px-4 sm:px-5 py-2.5 flex flex-wrap justify-between items-center gap-x-3 gap-y-0.5 ${
@@ -166,9 +166,9 @@ export default function TenantsPage() {
                     >
                       <span className="text-slate-900 font-semibold">বর্তমান বকেয়া</span>
                       {totalDue > 0 ? (
-                        <strong className="font-display text-rose-700 font-bold text-sm">৳ {toBn(totalDue)}</strong>
+                        <strong className="font-display text-rose-700 font-bold text-[16.5px]">৳ {toBn(totalDue)}</strong>
                       ) : (
-                        <span className="text-emerald-900 font-bold">পরিশোধিত ✓</span>
+                        <span className="text-emerald-900 font-bold text-[14px]">পরিশোধিত ✓</span>
                       )}
                     </div>
                   </div>

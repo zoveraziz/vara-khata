@@ -275,7 +275,7 @@ export default function NoticesAndParkingPage() {
                         <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${cat.style}`}>
                           {cat.label}
                         </span>
-                        <span className="text-xs text-slate-600 font-bold flex items-center gap-1">
+                        <span className="vk-num text-[13px] text-slate-700 font-bold flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5" />
                           {toBnRaw(notice.date)}
                         </span>
@@ -460,8 +460,8 @@ export default function NoticesAndParkingPage() {
                       {/* Smooth Uniform 1px Soft-Ledger Box */}
                       <div className="rounded-xl border border-slate-200/80 overflow-hidden divide-y divide-slate-200/60 text-[13.5px]">
                         <div className="flex justify-between items-center px-3 py-2 bg-white">
-                          <span className="text-slate-600 font-medium">মাসিক পার্কিং ভাড়া</span>
-                          <span className="font-display font-bold text-[15px] text-slate-950">
+                          <span className="text-slate-700 font-medium">মাসিক পার্কিং ভাড়া</span>
+                          <span className="font-display font-bold text-[16.5px] text-slate-950">
                             ৳ {toBn(slot.monthlyRent)}
                           </span>
                         </div>
@@ -487,8 +487,8 @@ export default function NoticesAndParkingPage() {
                             )}
                             {slot.phone && (
                               <div className="flex justify-between items-center px-3 py-2 gap-2 bg-white">
-                                <span className="text-slate-600 font-medium shrink-0">মোবাইল</span>
-                                <span className="font-semibold text-slate-900">{toBnRaw(slot.phone)}</span>
+                                <span className="text-slate-700 font-medium shrink-0">মোবাইল</span>
+                                <span className="vk-num text-[14.5px] font-bold text-slate-950">{toBnRaw(slot.phone)}</span>
                               </div>
                             )}
                           </>

@@ -210,7 +210,7 @@ export default function PaymentsPage() {
           {/* মালিক কত টাকা বুঝে পাইছেন */}
           <div className="bg-emerald-50 border border-emerald-200 px-3 sm:px-4 py-2 rounded-xl text-left sm:text-right">
             <span className="text-[11px] sm:text-xs text-emerald-800 font-bold block truncate">মালিক বুঝে পেয়েছেন</span>
-            <span className="font-display text-base sm:text-lg font-bold text-emerald-950">৳ {toBn(totalHandedOver)}</span>
+            <span className="font-display text-[18px] sm:text-[20px] font-bold text-emerald-950">৳ {toBn(totalHandedOver)}</span>
           </div>
 
           {/* ম্যানেজার থেকে ক্যাশ গ্রহণ বাটন */}
@@ -298,10 +298,10 @@ export default function PaymentsPage() {
                         {flat?.name} • {tenant?.name}
                       </div>
                       <div className="text-[13px] text-slate-700 font-semibold mt-0.5">
-                        রসিদ: {toBnRaw(pay.receiptNo)} • {toBnRaw(pay.date)}
+                        রসিদ: <span className="vk-num text-[14px] font-bold text-slate-900">{toBnRaw(pay.receiptNo)}</span> • <span className="vk-num text-[14px]">{toBnRaw(pay.date)}</span>
                       </div>
                     </div>
-                    <span className="font-display font-bold text-[16.5px] text-emerald-700 whitespace-nowrap shrink-0">
+                    <span className="font-display font-bold text-[18px] text-emerald-800 whitespace-nowrap shrink-0">
                       + ৳ {toBn(pay.amount)}
                     </span>
                   </div>

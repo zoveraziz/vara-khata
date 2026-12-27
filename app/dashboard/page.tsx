@@ -232,16 +232,16 @@ export default function DashboardPage() {
               <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="font-display text-[clamp(18px,4.8vw,25px)] font-bold text-slate-950 mt-2 tracking-tight leading-tight break-words">
+          <p className="font-display text-[clamp(20px,5.3vw,27px)] font-bold text-slate-950 mt-2 leading-tight break-words">
             ৳ {toBn(totalCollected)}
           </p>
           <div className="mt-1.5 flex items-center gap-1 text-xs sm:text-[13px] text-emerald-800 font-semibold">
             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-            <span>আদায়: {toBn(collectionRate)}%</span>
+            <span>আদায়: <span className="vk-num text-[14px] font-bold">{toBn(collectionRate)}%</span></span>
           </div>
           {externalParkingIncome > 0 && (
-            <p className="mt-1 text-[12px] sm:text-xs text-emerald-800 font-semibold">
-              + বহিরাগত পার্কিং: ৳ {toBn(externalParkingIncome)}
+            <p className="mt-1 text-[12.5px] sm:text-xs text-emerald-800 font-semibold">
+              + বহিরাগত পার্কিং: <span className="vk-num text-[13.5px] font-bold">৳ {toBn(externalParkingIncome)}</span>
             </p>
           )}
         </div>
@@ -254,11 +254,11 @@ export default function DashboardPage() {
               <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="font-display text-[clamp(18px,4.8vw,25px)] font-bold text-rose-700 mt-2 tracking-tight leading-tight break-words">
+          <p className="font-display text-[clamp(20px,5.3vw,27px)] font-bold text-rose-700 mt-2 leading-tight break-words">
             ৳ {toBn(totalDue)}
           </p>
           <p className="mt-1.5 text-xs sm:text-[13px] text-slate-700 font-medium">
-            {unpaidBillsCount > 0 ? `${toBn(unpaidBillsCount)}টি ফ্ল্যাট বাকি` : 'কোনো বকেয়া নেই'}
+            {unpaidBillsCount > 0 ? <><span className="vk-num text-[14px] font-bold">{toBn(unpaidBillsCount)}</span>টি ফ্ল্যাট বাকি</> : 'কোনো বকেয়া নেই'}
           </p>
         </div>
 
@@ -271,11 +271,11 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="flex flex-wrap items-baseline gap-1 mt-2">
-            <span className="font-display text-[clamp(18px,4.8vw,25px)] font-bold text-slate-950 leading-tight">{toBn(occupiedCount)}</span>
-            <span className="text-xs sm:text-sm font-semibold text-slate-700">/ {toBn(propertyFlats.length)} ভাড়া</span>
+            <span className="font-display text-[clamp(20px,5.3vw,27px)] font-bold text-slate-950 leading-tight">{toBn(occupiedCount)}</span>
+            <span className="vk-num text-[14px] sm:text-[15px] font-semibold text-slate-700">/ {toBn(propertyFlats.length)} ভাড়া</span>
           </div>
           <p className="mt-1.5 text-xs sm:text-[13px] text-amber-800 font-semibold">
-            {toBn(vacantCount)}টি ফ্ল্যাট খালি
+            <span className="vk-num text-[14px] font-bold">{toBn(vacantCount)}</span>টি ফ্ল্যাট খালি
           </p>
         </div>
 
@@ -287,7 +287,7 @@ export default function DashboardPage() {
               <Receipt className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-          <p className="font-display text-[clamp(18px,4.8vw,25px)] font-bold text-slate-950 mt-2 tracking-tight leading-tight break-words">
+          <p className="font-display text-[clamp(20px,5.3vw,27px)] font-bold text-slate-950 mt-2 leading-tight break-words">
             ৳ {toBn(totalBilled)}
           </p>
         </div>
@@ -389,26 +389,26 @@ export default function DashboardPage() {
                   <div className="border-t border-slate-200/80 divide-y divide-slate-200/65">
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-white">
                       <span className="font-medium text-slate-700">মূল ভাড়া</span>
-                      <span className="font-display font-semibold text-[14.5px] text-slate-950">
+                      <span className="font-display font-semibold text-[16px] text-slate-950">
                         ৳ {toBn(bill.baseRent)}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-slate-50/75">
                       <span className="font-medium text-slate-700">বিদ্যুৎ</span>
-                      <span className="font-display font-semibold text-[14.5px] text-slate-950">
+                      <span className="font-display font-semibold text-[16px] text-slate-950">
                         ৳ {toBn(bill.electricityBill)}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-white">
                       <span className="font-medium text-slate-700">গ্যাস ও কমন</span>
-                      <span className="font-display font-semibold text-[14.5px] text-slate-950">
+                      <span className="font-display font-semibold text-[16px] text-slate-950">
                         ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
                       </span>
                     </div>
                     {(bill.parkingBill || 0) > 0 && (
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-slate-50/75">
                         <span className="font-medium text-slate-700">পার্কিং ভাড়া</span>
-                        <span className="font-display font-semibold text-[14.5px] text-slate-950">
+                        <span className="font-display font-semibold text-[16px] text-slate-950">
                           ৳ {toBn(bill.parkingBill || 0)}
                         </span>
                       </div>
@@ -416,20 +416,20 @@ export default function DashboardPage() {
                     {bill.previousDue > 0 && (
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-rose-50/45">
                         <span className="font-medium text-rose-800">পূর্বের বকেয়া</span>
-                        <span className="font-display font-semibold text-[14.5px] text-rose-800">
+                        <span className="font-display font-semibold text-[16px] text-rose-800">
                           + ৳ {toBn(bill.previousDue)}
                         </span>
                       </div>
                     )}
-                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[14px] bg-slate-50/90">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2.5 text-[14px] bg-slate-50/90">
                       <span className="font-semibold text-slate-900">মোট বিল</span>
-                      <span className="font-display font-bold text-[15.5px] text-slate-950">
+                      <span className="font-display font-bold text-[17px] text-slate-950">
                         ৳ {toBn(bill.totalAmount)}
                       </span>
                     </div>
-                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[14px] bg-white">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2.5 text-[14px] bg-white">
                       <span className="font-semibold text-slate-900">আদায়</span>
-                      <span className="font-display font-bold text-[15.5px] text-emerald-800">
+                      <span className="font-display font-bold text-[17px] text-emerald-800">
                         ৳ {toBn(bill.paidAmount)}
                       </span>
                     </div>
@@ -440,7 +440,7 @@ export default function DashboardPage() {
                     >
                       <span className="font-semibold text-slate-950">বাকি</span>
                       <span
-                        className={`font-display font-bold text-[16.5px] ${
+                        className={`font-display font-bold text-[18px] ${
                           bill.dueAmount > 0 ? 'text-rose-700' : 'text-emerald-800'
                         }`}
                       >
@@ -520,19 +520,19 @@ export default function DashboardPage() {
                       {/* Flat & Tenant Info */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex items-center gap-2.5">
-                          <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-black text-xs flex items-center justify-center shrink-0">
+                          <span className="vk-num w-9 h-9 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-bold text-[13.5px] flex items-center justify-center shrink-0">
                             {toBnFlatBadge(flat?.name)}
                           </span>
                           <div>
-                            <div className="font-extrabold text-sm text-slate-900">{flat?.name}</div>
-                            <div className="text-[13px] text-slate-800 font-bold">{tenant?.name}</div>
-                            <div className="text-xs text-slate-600 font-semibold">{toBnRaw(tenant?.phone)}</div>
+                            <div className="font-bold text-sm text-slate-950">{flat?.name}</div>
+                            <div className="text-[13px] text-slate-800 font-semibold">{tenant?.name}</div>
+                            <div className="vk-num text-[13px] text-slate-700 font-semibold">{toBnRaw(tenant?.phone)}</div>
                           </div>
                         </div>
                       </td>
 
                       {/* Base Rent */}
-                      <td className="py-3.5 px-4 font-bold text-sm text-slate-900 whitespace-nowrap">
+                      <td className="py-3.5 px-4 font-display font-bold text-[15.5px] text-slate-950 whitespace-nowrap">
                         ৳ {toBn(bill.baseRent)}
                       </td>
 
@@ -540,10 +540,10 @@ export default function DashboardPage() {
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex items-center gap-1.5 whitespace-nowrap">
                           <div>
-                            <div className="font-bold text-sm text-slate-900">
+                            <div className="font-display font-bold text-[15.5px] text-slate-950">
                               ৳ {toBn(bill.electricityBill)}
                             </div>
-                            <div className="text-xs text-slate-700 font-medium">
+                            <div className="vk-num text-[12.5px] text-slate-700 font-medium">
                               {toBn(bill.electricityUnits)} ইউনিট (৳{toBn(bill.unitPrice)}/ইউনিট)
                             </div>
                           </div>
@@ -559,15 +559,15 @@ export default function DashboardPage() {
 
                       {/* Total Bill Breakdown */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="font-display font-bold text-[15px] text-slate-950">
+                        <div className="font-display font-bold text-[16.5px] text-slate-950">
                           ৳ {toBn(bill.totalAmount)}
                         </div>
                         {bill.previousDue > 0 && (
-                          <div className="text-xs text-rose-700 font-semibold">
+                          <div className="vk-num text-[12.5px] text-rose-700 font-semibold">
                             (বকেয়া: + ৳ {toBn(bill.previousDue)})
                           </div>
                         )}
-                        <div className="text-xs text-slate-600 font-medium">
+                        <div className="vk-num text-[12.5px] text-slate-700 font-medium">
                           গ্যাস: ৳ {toBn(bill.gasBill)} | কমন: ৳ {toBn(bill.waterBill + bill.serviceCharge)}
                           {(bill.parkingBill || 0) > 0 ? ` | পার্কিং: ৳ ${toBn(bill.parkingBill || 0)}` : ''}
                         </div>
@@ -575,15 +575,15 @@ export default function DashboardPage() {
 
                       {/* Paid & Due */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="font-display text-emerald-700 font-semibold text-[13.5px]">
+                        <div className="font-display text-emerald-800 font-bold text-[15px]">
                           আদায়: ৳ {toBn(bill.paidAmount)}
                         </div>
                         {bill.dueAmount > 0 ? (
-                          <div className="font-display text-rose-600 font-bold text-[13.5px]">
+                          <div className="font-display text-rose-700 font-bold text-[15px]">
                             বাকি: ৳ {toBn(bill.dueAmount)}
                           </div>
                         ) : (
-                          <div className="text-slate-500 font-medium text-xs">কোনো বাকি নেই</div>
+                          <div className="text-slate-600 font-medium text-xs">কোনো বাকি নেই</div>
                         )}
                       </td>
 
@@ -690,7 +690,7 @@ export default function DashboardPage() {
                         {methodDetails.label}
                       </span>
                     </div>
-                    <span className="font-display font-bold text-[17px] text-emerald-800 shrink-0">
+                    <span className="font-display font-bold text-[18px] text-emerald-800 shrink-0">
                       + ৳ {toBn(pay.amount)}
                     </span>
                   </div>
@@ -698,11 +698,11 @@ export default function DashboardPage() {
                   <div className="border-t border-slate-200/80 divide-y divide-slate-200/65 text-[13px]">
                     <div className="flex flex-wrap items-center justify-between px-4 py-2 gap-x-2 gap-y-0.5 bg-white">
                       <span className="font-medium text-slate-700">রসিদ নং</span>
-                      <span className="font-semibold text-slate-950">{toBnRaw(pay.receiptNo)}</span>
+                      <span className="vk-num text-[14px] font-bold text-slate-950">{toBnRaw(pay.receiptNo)}</span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between px-4 py-2 gap-x-2 gap-y-0.5 bg-slate-50/75">
                       <span className="font-medium text-slate-700">তারিখ ও গ্রহণকারী</span>
-                      <span className="font-semibold text-slate-950">{toBnRaw(pay.date)} • {pay.collectedBy}</span>
+                      <span className="vk-num text-[14px] font-semibold text-slate-950">{toBnRaw(pay.date)} • {pay.collectedBy}</span>
                     </div>
                     {pay.remarks && (
                       <div className="px-4 py-2 text-[12.5px] text-slate-700 font-medium leading-relaxed bg-white">

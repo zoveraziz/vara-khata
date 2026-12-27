@@ -235,12 +235,12 @@ export default function FlatsPage() {
                 <div className="border-t border-slate-200/80 grid grid-cols-2 text-xs bg-slate-50/60">
                   <div className="px-4 py-2.5 border-r border-b border-slate-200/75 min-w-0">
                     <span className="text-slate-600 block text-xs font-medium">বেডরুম</span>
-                    <strong className="text-slate-950 font-bold text-sm block mt-0.5">{toBn(flat.bedrooms)} টি</strong>
+                    <strong className="vk-num text-slate-950 font-bold text-[15.5px] block mt-0.5">{toBn(flat.bedrooms)} টি</strong>
                   </div>
 
                   <div className="px-4 py-2.5 border-b border-slate-200/75 min-w-0">
                     <span className="text-slate-600 block text-xs font-medium">বাথরুম</span>
-                    <strong className="text-slate-950 font-bold text-xs block mt-0.5 leading-snug break-words">
+                    <strong className="vk-num text-slate-950 font-bold text-[13.5px] block mt-0.5 leading-snug break-words">
                       {flat.attachedBaths !== undefined ? `${toBn(flat.attachedBaths)} অ্যাটাচড` : '১ অ্যাটাচড'}
                       {' • '}
                       {flat.commonBaths !== undefined ? `${toBn(flat.commonBaths)} কমন` : '১ কমন'}
@@ -249,7 +249,7 @@ export default function FlatsPage() {
 
                   <div className="px-4 py-2.5 border-r border-slate-200/75 min-w-0">
                     <span className="text-slate-600 block text-xs font-medium">ডাইনিং</span>
-                    <strong className="text-slate-950 font-bold text-xs block mt-0.5 leading-snug break-words">
+                    <strong className="text-slate-950 font-bold text-[13.5px] block mt-0.5 leading-snug break-words">
                       {flat.diningSpace === 'dining'
                         ? 'আলাদা ডাইনিং'
                         : flat.diningSpace === 'none'
@@ -260,7 +260,7 @@ export default function FlatsPage() {
 
                   <div className="px-4 py-2.5 min-w-0">
                     <span className="text-slate-600 block text-xs font-medium">বারান্দা</span>
-                    <strong className="text-slate-950 font-bold text-sm block mt-0.5">{toBn(flat.balconies)} টি</strong>
+                    <strong className="vk-num text-slate-950 font-bold text-[15.5px] block mt-0.5">{toBn(flat.balconies)} টি</strong>
                   </div>
                 </div>
 
@@ -268,21 +268,21 @@ export default function FlatsPage() {
                 <div className="border-t border-slate-200/80 divide-y divide-slate-200/65 text-[13px]">
                   <div className="px-4 sm:px-5 py-2.5 flex flex-wrap justify-between items-center gap-x-2 gap-y-0.5 bg-white">
                     <span className="text-slate-900 font-semibold text-xs sm:text-sm">মূল বাড়িভাড়া</span>
-                    <strong className="font-display text-emerald-900 font-bold text-base sm:text-lg tracking-tight">
+                    <strong className="font-display text-emerald-900 font-bold text-[18px] sm:text-[19px]">
                       ৳ {toBn(flat.rent)}
                     </strong>
                   </div>
 
                   <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-2 gap-y-0.5 bg-slate-50/50">
                     <span className="text-slate-700 font-medium">গ্যাস ও পানি বিল</span>
-                    <span className="font-display text-slate-950 font-semibold">
+                    <span className="font-display text-[15.5px] text-slate-950 font-semibold">
                       ৳ {toBn(flat.gasBill + flat.waterBill)}
                     </span>
                   </div>
 
                   <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-2 gap-y-0.5 bg-white">
                     <span className="text-slate-700 font-medium">সার্ভিস চার্জ</span>
-                    <span className="font-display text-slate-950 font-semibold">
+                    <span className="font-display text-[15.5px] text-slate-950 font-semibold">
                       ৳ {toBn(flat.serviceCharge)}
                     </span>
                   </div>
@@ -290,7 +290,7 @@ export default function FlatsPage() {
                   {(flat.parkingBill || 0) > 0 && (
                     <div className="px-4 sm:px-5 py-2 flex flex-wrap justify-between items-center gap-x-2 gap-y-0.5 bg-slate-50/50">
                       <span className="text-slate-700 font-medium">পার্কিং ভাড়া</span>
-                      <span className="font-display text-emerald-800 font-semibold">
+                      <span className="font-display text-[15.5px] text-emerald-800 font-semibold">
                         ৳ {toBn(flat.parkingBill || 0)}
                       </span>
                     </div>
@@ -300,8 +300,8 @@ export default function FlatsPage() {
                     <span className="text-slate-700 font-medium flex items-center gap-1">
                       <Zap className="w-3.5 h-3.5 text-amber-600 fill-amber-500 shrink-0" /> সাব-মিটার
                     </span>
-                    <span className="font-mono text-slate-950 font-semibold text-xs break-all">
-                      {flat.meterNo} <span className="text-slate-600 font-normal">(রিডিং: {toBn(flat.lastMeterReading)})</span>
+                    <span className="vk-num text-slate-950 font-bold text-[14px] break-all">
+                      {flat.meterNo} <span className="text-slate-700 font-medium text-[13.5px]">(রিডিং: {toBn(flat.lastMeterReading)})</span>
                     </span>
                   </div>
                 </div>
@@ -315,9 +315,9 @@ export default function FlatsPage() {
                       </span>
                       <a
                         href={`tel:${tenant.phone}`}
-                        className="text-xs text-emerald-900 hover:text-emerald-950 font-bold flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-emerald-200"
+                        className="vk-num text-[13.5px] text-emerald-900 hover:text-emerald-950 font-bold flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-emerald-200"
                       >
-                        <Phone className="w-3 h-3 shrink-0" /> {tenant.phone}
+                        <Phone className="w-3 h-3 shrink-0" /> {toBn(tenant.phone)}
                       </a>
                     </div>
                     <div className="font-bold text-slate-950 text-sm pt-0.5 break-words">{tenant.name}</div>

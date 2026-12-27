@@ -182,28 +182,28 @@ export default function BillsPage() {
                   <div className="border-t border-slate-200/80 divide-y divide-slate-200/65">
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-white">
                       <span className="font-medium text-slate-700">মূল ভাড়া</span>
-                      <span className="font-display font-semibold text-[14.5px] text-slate-950">
+                      <span className="font-display font-semibold text-[16px] text-slate-950">
                         ৳ {toBn(bill.baseRent)}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-slate-50/75">
                       <span className="font-medium text-slate-700">
-                        বিদ্যুৎ ({toBn(bill.electricityUnits)} ইউনিট)
+                        বিদ্যুৎ (<span className="vk-num font-semibold">{toBn(bill.electricityUnits)}</span> ইউনিট)
                       </span>
-                      <span className="font-display font-semibold text-[14.5px] text-slate-950">
+                      <span className="font-display font-semibold text-[16px] text-slate-950">
                         ৳ {toBn(bill.electricityBill)}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-white">
                       <span className="font-medium text-slate-700">গ্যাস ও কমন</span>
-                      <span className="font-display font-semibold text-[14.5px] text-slate-950">
+                      <span className="font-display font-semibold text-[16px] text-slate-950">
                         ৳ {toBn(bill.gasBill + bill.waterBill + bill.serviceCharge)}
                       </span>
                     </div>
                     {(bill.parkingBill || 0) > 0 && (
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-slate-50/75">
                         <span className="font-medium text-slate-700">পার্কিং ভাড়া</span>
-                        <span className="font-display font-semibold text-[14.5px] text-slate-950">
+                        <span className="font-display font-semibold text-[16px] text-slate-950">
                           ৳ {toBn(bill.parkingBill || 0)}
                         </span>
                       </div>
@@ -211,20 +211,20 @@ export default function BillsPage() {
                     {bill.previousDue > 0 && (
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[13.5px] bg-rose-50/45">
                         <span className="font-medium text-rose-800">পূর্বের বকেয়া</span>
-                        <span className="font-display font-semibold text-[14.5px] text-rose-800">
+                        <span className="font-display font-semibold text-[16px] text-rose-800">
                           + ৳ {toBn(bill.previousDue)}
                         </span>
                       </div>
                     )}
-                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[14px] bg-slate-50/90">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2.5 text-[14px] bg-slate-50/90">
                       <span className="font-semibold text-slate-900">মোট বিল</span>
-                      <span className="font-display font-bold text-[15.5px] text-slate-950">
+                      <span className="font-display font-bold text-[17px] text-slate-950">
                         ৳ {toBn(bill.totalAmount)}
                       </span>
                     </div>
-                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2 text-[14px] bg-white">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2.5 text-[14px] bg-white">
                       <span className="font-semibold text-slate-900">আদায়</span>
-                      <span className="font-display font-bold text-[15.5px] text-emerald-800">
+                      <span className="font-display font-bold text-[17px] text-emerald-800">
                         ৳ {toBn(bill.paidAmount)}
                       </span>
                     </div>
@@ -235,7 +235,7 @@ export default function BillsPage() {
                     >
                       <span className="font-semibold text-slate-950">বাকি</span>
                       <span
-                        className={`font-display font-bold text-[16.5px] ${
+                        className={`font-display font-bold text-[18px] ${
                           bill.dueAmount > 0 ? 'text-rose-700' : 'text-emerald-800'
                         }`}
                       >
